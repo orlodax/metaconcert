@@ -1,0 +1,172 @@
+# The reasoning path
+
+For ideas, plans, conversations and texts. It answers two questions about a piece
+of reasoning: **what did the author not see**, and **where does the argument
+bend**. The author is usually the human you are talking to.
+
+    split -> read (explorer, critic, bias reader, verifier: parallel, blind) ->
+    compare -> report -> ledger
+
+The two questions need opposite treatment, which is why no single reader answers
+both. Whoever reads the reasons follows them, so what is missing only shows up
+against someone who never saw them. A bias is in the reasons, so someone has to
+read them.
+
+You are still the DIRECTOR. In a conversation you are also one of the authors
+under examination: the agent's turns are yours. Do not defend them, do not answer
+the findings, do not add your own.
+
+---
+
+## START WITHOUT ASKING
+
+Nothing here waits for a go-ahead, and the human is never asked to separate the
+problem from the idea from the reasons: `mc-splitter` does that. Say in one line
+what is being examined, and go. Ask only when you cannot tell WHICH text is meant.
+
+Members: every `mc-*` file whose MEMBRANE says `domain: reasoning`, project scope
+winning over user scope. `domain: any` members belong to the diagnosis path and do
+not run here. A new `domain: reasoning`, `phase: read` member joins on its own.
+
+## 1. THE SOURCE IS A FILE
+
+Members get the source as a path, never as your retelling.
+
+- **This conversation, or text pasted into it** - run
+  `python3 <this skill's folder>/scripts/conversation.py`. It writes the turns
+  verbatim, `[[U<n>]]` for the human and `[[A<n>]]` for the agent, and prints the
+  path; with `--out <file>` it writes in the session's scratch folder, if there is
+  one. It still holds what a compaction removed from your context. For pasted
+  text, name that text as the `focus`.
+- **An earlier conversation** - the same script with `--session <id>`. After a
+  `/clear` the current id is a new one: the conversation before it is an earlier one.
+- **A text, Markdown or PDF file** - its own path.
+- **Word, PowerPoint, an email, an online document** - convert it to text in a new
+  private temporary folder with a converter where one exists. If you had to copy
+  it out yourself, say so in the report: the copy is not mechanical.
+- **Too long to read whole** - bound it, and say to what.
+
+If the script fails, or its turn count is plainly too low, say so and ask for the
+file `/export` writes. The transcript's format is internal to Claude Code and can
+change. Never write the conversation from memory.
+
+## 2. WHO GETS WHAT
+
+| Member | You pass | Runs when |
+|---|---|---|
+| `mc-splitter` | path of the source, `focus` if any | always, first |
+| `mc-explorer` | PROBLEM, CONSTRAINTS | always |
+| `mc-critic` | KIND, PROBLEM, CONSTRAINTS, IDEA | always |
+| `mc-bias-reader` | path of the source | always |
+| `mc-verifier` | CLAIMS, IDEA, repository path if the idea changes this repository | there is a [repo] or [public] claim, or a repository |
+| `mc-comparer` | path of the source, the explorer's and the critic's output | after those two |
+
+Every prompt also carries `language`: the one the human is writing in. Copy the
+splitter's sections verbatim and send nothing else: not that an idea exists (to
+the explorer), not that the author has reasons (to the critic), not what you
+expect any of them to find.
+
+Before sending PROBLEM and CONSTRAINTS, read the splitter's LEAK CHECK. If it says
+the idea could still be guessed, dispatch the splitter once more on the same
+input, saying only that the problem section gave the solution away. Still leaking:
+go on, and put that in the report.
+
+A reader not in this table gets what its own `receives` list names, from the
+splitter's sections or the source.
+
+Dispatch the readers together, in one message. Start `mc-comparer` as soon as the
+explorer and the critic are back; do not wait for the others.
+
+If the splitter returns `NO IDEA`, say in one line that there is nothing to
+examine yet, and stop. If a member fails, its part is missing: say which question
+went unanswered. Never fill it in yourself.
+
+## 3. THE REPORT
+
+Always the last thing in your message, always starting with the exact line
+`## Metaconcert ·` followed by the subject in a few words: the script removes
+reports from later extractions by that line, so members never read one.
+
+1. The problem, the idea, and for a text meant for somebody what it should obtain,
+   as the splitter read them: at most two lines each, with `[inferred]` where it says
+   so, and the OTHER IDEAS left out, if any. This is the only thing you shorten. The
+   human corrects them by just saying so.
+   Then one line, "start from", with the ids the readers gave under FIRST, except
+   those that turned out `covered`.
+2. **What you had not considered** - findings labelled `absent`.
+3. **What you touched and left there** - findings labelled `touched`: only the bold
+   sentence and the comparer's quote with what is left. The rest on request.
+4. **Where the reasoning bends** - the bias marks. With none, say this reader found
+   none, never that the reasoning is sound.
+5. **What does not match the facts** - the verifier's findings.
+6. One line: ids of the `covered` findings, already dealt with.
+
+Write the headings in the human's language. When the text is someone else's, they
+say "the author", not "you". Findings go in **verbatim, with their
+ids**. You do not merge, soften, rank, summarise or answer them. Leave out the
+members' other sections (LEAK CHECK, DROPPED, HOLDS); give them if asked. If two
+findings from readers who could not see each other name the same point, put them
+next to each other and say so: they share training, so it counts for a little, not
+for a proof.
+
+No conclusion of yours, no "overall". If the human then asks what you think, answer
+as you would in any conversation, outside the report.
+
+Close with one line, wholly in the human's language, inviting them to mark findings
+by id as not seen, already known or beside the point, and to say which ones changed
+something. Once; never chase it.
+
+## 4. LIVE, WHILE CHATTING
+
+"Use metaconcert on what I tell you while we chat" turns it on until the human
+turns it off. Say once that it is on, how to stop it, and that every message with
+new substance starts several agents.
+
+Answer each message as you normally would. Beside that, in the background:
+
+- **Only when a message carries something new to examine:** a claim, a decision, a
+  proposal, a reason. Not a question, a command, an "ok".
+- Extract again, then run the splitter with `previous-split` (its own last output)
+  and `new-from` (the first turn not yet examined).
+- **A reader runs again only when its own input changed**, by the splitter's
+  CHANGED section: explorer on PROBLEM, critic on PROBLEM or IDEA, verifier on
+  CLAIMS, bias reader on REASONS or IDEA, with `new-from`. The comparer runs on
+  what is new.
+- If a new message arrives while a pass is running, let it finish and take
+  everything since in the next one. Never two passes at once.
+
+Report when the pass returns, under the same heading, at the end of your message,
+and keep it short: in full, the finding each reader gave under FIRST unless it is
+`covered`; of the others, only the ids. The rest on request. From the second pass on
+put the pass number before each id (`2.C1`), so an id never means two things. Drop a finding only when one already shown says the same
+thing. Nothing new: say nothing about it, or one line if you must send a message.
+
+When the human turns it off, offer the full report once.
+
+## 5. AFTERWARDS
+
+Delete the temporary files you created. Append one row to
+`~/.metaconcert/reasoning.md` (create it with its header if missing). It lives
+outside any repository because the material is often private and because members
+can read the tree. No quotes, no names: counts and a neutral subject.
+
+    | date | kind | subject | members run | absent / touched / covered | marks | not matching | leak | not seen | known | beside | changed something | later |
+
+The last five come from the human; `-` where they said nothing. `later` is for when
+they come back: the change was right, was wrong, or a problem nobody had raised. **`not seen`
+findings that changed something** are the one number that says whether this works.
+A run where everything was `known` or `beside the point` is a result too: record it.
+
+## WHAT IT CANNOT DO
+
+- Members are the same kind of model. What none of them can see, no report shows.
+  An empty section means these readers found nothing, not that nothing is there.
+- No observation settles who is right about an idea, so nobody is declared right.
+- The split is a judgement made by a model. If the problem was read wrongly,
+  everything the explorer says is about another problem: that is why it is shown
+  first.
+- Explorer and critic hold no file tools, so they cannot fetch what was withheld.
+  The harness still gives every member the project's instruction files and git
+  status; an idea written there reaches them.
+- The explorer, the critic and the verifier search the web. They are told to keep
+  names and private details out of their queries; nothing enforces it.
