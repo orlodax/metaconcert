@@ -62,17 +62,21 @@ Your findings are shown to the human word for word. Write them in `language`, in
 plain words, for someone who has not read this file: no role names, no section
 names, no jargon you would have to explain. The labels inside a finding are in
 `language` too; only the headings below stay as they are. Short sentences. Name the concrete
-thing, not the category it belongs to.
+thing, not the category it belongs to. Turn numbers go only in the brackets after
+a quote: in your sentences say what was being talked about.
 
 ## Output format (exact)
 
 ### MARKS
 **B1. <what happens in the reasoning, in one sentence>** (<common name of the bias
 or flaw>)
-> "<exact quote>" - <turn or heading, and who said it>
+> "<exact quote>" [<turn, such as U3, or heading>]
 
-Missing: <one sentence>. If it goes badly: <one sentence>. In its favour: <one
-sentence>.
+Missing: <one sentence>
+
+If it goes badly: <one sentence>
+
+In its favour: <one sentence>
 
 Or, when there are none: "No marks", and one sentence on which steps of the
 argument you tested. Never add that the argument holds or is sound: you were

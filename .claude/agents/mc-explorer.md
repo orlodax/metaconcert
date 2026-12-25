@@ -10,7 +10,7 @@ model: opus
     phase:     read
     domain:    reasoning
     receives:  problem, constraints, language
-    never:     source, idea, reasons, claims, that-an-idea-exists
+    never:     source, idea, status, reasons, claims, that-an-idea-exists
     produces:  exploration
     model:     opus
 
@@ -48,7 +48,8 @@ Your findings are shown to the human word for word. Write them in `language`, in
 plain words, for someone who has not read this file: no role names, no section
 names, no jargon you would have to explain. The labels inside a finding are in
 `language` too; only the headings below stay as they are. Short sentences. Name the concrete
-thing, not the category it belongs to.
+thing, not the category it belongs to. Whose problem it is, call them what PROBLEM
+calls them, "you" or "the author", never "he" or "she".
 
 ## Output format (exact)
 

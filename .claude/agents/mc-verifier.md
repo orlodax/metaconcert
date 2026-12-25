@@ -10,7 +10,7 @@ model: sonnet
     phase:     read
     domain:    reasoning
     receives:  claims, idea, repo-path, language
-    never:     source, reasons, exploration, critique
+    never:     source, reasons, status, exploration, critique
     produces:  verification
     model:     sonnet
 
@@ -53,8 +53,9 @@ thing, not the category it belongs to.
 ## Output format (exact)
 
 ### WRONG OR SHAKY
-**V1. <what is not as stated, in one sentence>** - claim K<n>, <false | partly |
-not settled>. What the file or page says, and where.
+**V1. <what is not as stated, in one sentence>** - <false | partly | not settled>.
+What had been said, in a few words; what the file or page says, and where. No claim
+numbers: the human has never seen them.
 
 ### NOT MENTIONED
 **V3. <what the plan leaves out, in one sentence>** - file:line. Omit the section
