@@ -1,8 +1,20 @@
 # Integrating Metaconcert with existing project agents
 
-## How to actually run it
+## The reasoning path runs anywhere
 
-**Metaconcert must open a clean session.** This is the part that is easy to get
+For ideas, plans, conversations and documents there is nothing to prepare. Ask in
+the middle of a session: the members start fresh, and the conversation reaches the
+ones entitled to it as a file copied from the transcript, not as the session's own
+account of it. A plan you made with an architect is a normal input: ask for the
+conversation, or for the plan's file. The rules below are for the diagnosis path,
+where your belief has to be withheld before it is spoken.
+
+It does not replace the diagnosis path's clean session: the agent you were talking
+to is one of the authors under examination, and it is told not to answer back.
+
+## How to actually run a diagnosis
+
+**A diagnosis must open a clean session.** This is the part that is easy to get
 wrong and fatal when you do.
 
 If you spend a session working normally and *then* invoke the skill, the main
@@ -30,8 +42,9 @@ There is no required format. The director resolves the reference the way any
 session would, echoes back what it resolved to, and waits for you to confirm
 before spending anything.
 
-**Wrong:** brief your coordinator agent first, let it plan, then invoke the skill.
-You have pre-committed every downstream member to a frame.
+**Wrong:** brief your coordinator agent first, let it plan, then ask for a
+diagnosis. You have pre-committed every downstream member to a frame. (To have the
+plan itself examined, that is the reasoning path, and it is right.)
 
 **Wrong:** ask a subagent to run Metaconcert. Triggers flow downward; a subagent
 has no slash-command interface, and an architect-as-director is the failure mode
@@ -75,12 +88,8 @@ fabricated divergence, and the ledger becomes worse than empty.
 Routine work. This costs many multiples of a normal session in tokens and in
 your attention. It earns that on bugs where your first two fixes failed and on
 irreversible or cross-repo changes. Architectural decisions and drafts that are
-not working for reasons you cannot name are the weaker case, not an unqualified
-one: there is no causal hypothesis to falsify, so `falsify` has nothing decisive
-to run and no causal divergence is measured - an estimate you gave is still
-compared against the forecast. You pay in full and you get the map with
-its assumptions exposed, blind-authored criteria and adversarial review.
-Everything else, use your normal agents.
+not working for reasons you cannot name have no causal hypothesis to falsify:
+they go down the reasoning path. Everything else, use your normal agents.
 
 ## The rule that makes this cheap
 
@@ -165,7 +174,10 @@ of constraining an existing one. This is a real limitation, not a caveat.
 
 ## Measurement
 
-`.metaconcert/ledger.md`. One number matters.
+The diagnosis path writes `.metaconcert/ledger.md`. One number matters. (The
+reasoning path keeps its own, `~/.metaconcert/reasoning.md`, outside any
+repository; its number is how many findings you had not seen AND changed
+something.)
 
 **Divergence rate**: how often the independently derived diagnosis disagreed with
 the belief that was quarantined at intake, and - where a falsify observation

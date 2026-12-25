@@ -15,6 +15,17 @@ the member is just where it lives.
 | **mc-adversary** | Automation bias; IKEA effect; fluency illusion at review | No rationale in context; cannot return a clean verdict without enumerating checks and evidence; verifies by execution not by reading | High (Opus, different family) |
 | **Director** | Re-centralisation; consensus pressure; premature synthesis | Enforces the membrane, surfaces divergence unresolved, never forms a view | Free in dispatches, paid in main-session context (carries every artifact at least twice) |
 
+### Reasoning path
+
+| Member | Shows you | Is denied | Mechanism |
+|---|---|---|---|
+| **mc-splitter** | nothing directly | the findings | Separates problem, idea, reasons and checkable claims, so nobody has to ask you to; checks that the problem does not give the idea away |
+| **mc-explorer** | what else there was to consider | that an idea exists | Works from the problem alone, with no file tools to go and find the rest |
+| **mc-critic** | what must be true, and where it breaks | your reasons | Cannot be persuaded by an argument it has not read |
+| **mc-bias-reader** | where the argument does not follow, or a bias bends it | the other readers | The only one who reads the reasons; four required parts per mark, and "no marks" is allowed |
+| **mc-verifier** | facts that are wrong, and what a plan leaves out | your reasons | Opens the file or the source; memory is not evidence |
+| **mc-comparer** | which points you had really missed | the bias marks | Labels each point absent, touched or covered, with your own words as proof |
+
 ## The four cross-cutting rules
 
 1. **Independent, then compare. Never converge.** Agreement between members that
@@ -24,7 +35,9 @@ the member is just where it lives.
    by which one member's blind spot becomes everyone's.
 3. **The human reconciles.** Every divergence lands on you, unsmoothed. If the
    workflow ever hands you a tidy consensus, it has failed silently.
-4. **Verdicts trace to observations.** "Who was right" is decided at `falsify`
+4. **Verdicts trace to observations.** On the reasoning path nobody is declared
+   right; you mark what you had not seen. On the diagnosis path "who was right" is
+   decided at `falsify`
    by a pre-registered test, never at the divergence stop by judgement. Without
    a falsify observation the ledger reads `unresolved` (Modes A and B); a Mode
    C run, having nothing to compare, reads `no-comparison` whether or not
@@ -36,7 +49,8 @@ the member is just where it lives.
 
 Members are discovered at run time from `.claude/agents/mc-*.md`. Drop in a new
 one and it is adopted on the next run - the skill is never edited. See
-MEMBER-TEMPLATE.md. Domain is a free string; the shipped members declare `code` and `any`.
+MEMBER-TEMPLATE.md. Domain is a free string; the shipped members declare `code`,
+`any` and `reasoning`.
 
 ## Five ceilings
 

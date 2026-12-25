@@ -39,6 +39,31 @@ discipline at the director: once the director decides to withhold something,
 the withholding is mechanical — the deciding never is, and that weaker second
 guarantee is named here rather than hidden.
 
+## Two paths, one command
+
+What bias damages first is the forming of an idea, not the fixing of a bug. So
+`/metaconcert` takes both, and decides which one it is looking at.
+
+**The reasoning path** - ideas, plans, conversations, any text. It shows you what
+you did not see and where your argument bends:
+
+    split → explorer, critic, bias reader, verifier → compare → report
+
+You bring the material as it is. A member separates the problem, the idea and the
+reasons, because each reader must be denied something different:
+
+- the **explorer** gets the problem alone, and does not know you have an idea;
+- the **critic** gets the idea, without why you believe in it;
+- the **bias reader** gets everything, because a bias lives in the reasons;
+- the **verifier** checks the facts the idea leans on, in the code or in sources;
+- the **comparer** then establishes, with a quote, which of the points raised you
+  had already dealt with. What is left is what you had not seen.
+
+It is described in `.claude/skills/metaconcert/reasoning.md`.
+
+**The diagnosis path** - something is broken and nobody knows why. It is the
+original protocol, and the rest of this file is about it.
+
 ## The mechanism it rests on
 
 A subagent gets a **fresh conversational context**, and what the parent puts in
@@ -107,12 +132,19 @@ or into `~/.claude/`. Existing agents are untouched — the `mc-` prefix and the
 "never select proactively" clause in every description keep these out of normal
 routing, and the skill is `invocation: user`, so it runs only when called.
 
+    /metaconcert use it on what I tell you while we chat
+    /metaconcert analyse the conversation we just had
+    /metaconcert analyse docs/launch-plan.md
     /metaconcert i keep getting a 500 on retry uploads, only under load
     /metaconcert work on issues/backend-defects.md
     /metaconcert item 42 of issues/backend-defects.md
 
-No required format. The director resolves the reference, echoes back what it
-resolved to, and waits before spending anything.
+No required format, and asking for it by name in a sentence works too. On the
+diagnosis path the director resolves the reference, echoes back what it resolved
+to, and waits before spending anything. The reasoning path starts at once.
+
+The reasoning path needs Python 3, to copy the conversation out of Claude Code's
+own transcript word for word instead of having the agent retell it.
 
 ## Read next
 
@@ -126,8 +158,9 @@ resolved to, and waits before spending anything.
 
 ## When not to use it
 
-Almost always. This costs many multiples of a normal session in tokens and in
-attention. Architect/builder/tester exists to divide labour and optimises for
+Almost always, for the diagnosis path. It costs many multiples of a normal
+session in tokens and in attention.
+Architect/builder/tester exists to divide labour and optimises for
 information flowing *freely* downward — which is correct, and which Metaconcert
 deliberately breaks. It does not replace that pattern; it is `git bisect` for
 reasoning. Reach for it when the cheap loop has already failed twice, or when a
@@ -136,8 +169,23 @@ silent error would be expensive.
 Run it as your default and you will hate it inside a week, abandon it, and lose
 the data. That is the realistic failure mode — not that it does not work.
 
+The reasoning path has no stops and asks nothing, so it costs tokens rather than
+attention: one agent to split, up to four to read, one to compare. Use it when
+being wrong would cost more than that. Live, it does this again for every message
+that adds something, rerunning only the readers whose part changed.
+
 ## Honest limits
 
+- **The bias reader can invent.** A bias name can be pinned to any sentence. Every
+  mark therefore needs an exact quote, what is missing, what would change, and the
+  innocent reading; and "no marks" is a valid result. That narrows the problem, it
+  does not remove it.
+- **Nothing shows yet that the reasoning path beats asking one agent for a
+  critique.** In the one comparison made while building it, on a short plan with
+  six flaws planted in it, a single plain request found all six too, and most of
+  the blind spots, in a quarter of the time. What isolation should add shows where
+  flaws are not planted and the agent has helped to build the idea; that is still
+  to be measured.
 - The member/bias mapping is **design intent, not measurement**. Biases do not
   partition cleanly.
 - **Five ceilings on independence, not two.** Shared priors — isolation

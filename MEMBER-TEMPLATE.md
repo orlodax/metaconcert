@@ -14,7 +14,8 @@ model: sonnet
 ## MEMBRANE
 
     phase:     intake | map | hypothesise | falsify | specify | build | attack
-    domain:    code | any | <your-domain>
+               (reasoning path: split | read | compare)
+    domain:    code | any | reasoning | <your-domain>
     receives:  <artifact names, comma separated>
     never:     <artifact names this member must never see>
     produces:  <artifact name>
@@ -66,7 +67,13 @@ no member declares it or may claim it.
 
 ## Domains
 
-Domain is a free string. The shipped members declare `code` and `any`. Nothing
+`reasoning` is the one domain with its own path and phases (`reasoning.md`, next
+to the skill). A new reader there declares `domain: reasoning` and `phase: read`,
+takes only names `mc-splitter` produces or `source`, and answers one question the
+other readers do not. Members tagged `any` do not run on that path.
+
+For the diagnosis path, domain is a free string. The shipped members declare
+`code` and `any`. Nothing
 stops you adding others - the director selects by matching the run's domain plus
 everything tagged `any`, and a new domain needs no skill edit.
 
