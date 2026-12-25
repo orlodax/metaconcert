@@ -70,7 +70,8 @@ no member declares it or may claim it.
 `reasoning` is the one domain with its own path and phases (`reasoning.md`, next
 to the skill). A new reader there declares `domain: reasoning` and `phase: read`,
 takes only names `mc-splitter` produces or `source`, and answers one question the
-other readers do not. Members tagged `any` do not run on that path.
+other readers do not. It writes each finding as `**X1. <one sentence>**` with a letter
+no other reader uses: that is what the map picks up. Members tagged `any` do not run on that path.
 
 For the diagnosis path, domain is a free string. The shipped members declare
 `code` and `any`. Nothing

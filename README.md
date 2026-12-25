@@ -47,7 +47,7 @@ What bias damages first is the forming of an idea, not the fixing of a bug. So
 **The reasoning path** - ideas, plans, conversations, any text. It shows you what
 you did not see and where your argument bends:
 
-    split → explorer, critic, bias reader, verifier → compare → report
+    split → explorer, critic, bias reader, verifier → compare → map and report
 
 You bring the material as it is. A member separates the problem, the idea and the
 reasons, because each reader must be denied something different:
@@ -57,7 +57,15 @@ reasons, because each reader must be denied something different:
 - the **bias reader** gets everything, because a bias lives in the reasons;
 - the **verifier** checks the facts the idea leans on, in the code or in sources;
 - the **comparer** then establishes, with a quote, which of the points raised you
-  had already dealt with. What is left is what you had not seen.
+  had already dealt with, and in a conversation which ones only the agent did.
+  What is left is what you had not seen;
+- the **mapper** lays out the steps of your reasoning and hangs each finding on the
+  one it touches, with a name you can remember.
+
+You get a page to look at: your steps in the middle, what you did not see on one
+side, where it does not hold on the other. Click a finding for its text and quotes,
+mark it, and copy your marks back into the chat. The page stays on your machine, in
+`~/.metaconcert/maps/`.
 
 It is described in `.claude/skills/metaconcert/reasoning.md`.
 

@@ -5,7 +5,7 @@ of reasoning: **what did the author not see**, and **where does the argument
 bend**. The author is usually the human you are talking to.
 
     split -> read (explorer, critic, bias reader, verifier: parallel, blind) ->
-    compare -> report -> ledger
+    compare -> draw -> report -> ledger
 
 The two questions need opposite treatment, which is why no single reader answers
 both. Whoever reads the reasons follows them, so what is missing only shows up
@@ -60,11 +60,14 @@ change. Never write the conversation from memory.
 | `mc-bias-reader` | path of the source | always |
 | `mc-verifier` | CLAIMS, IDEA, repository path if the idea changes this repository | there is a [repo] or [public] claim, or a repository |
 | `mc-comparer` | path of the source, the explorer's and the critic's output | after those two |
+| `mc-mapper` | path of the collected findings | last, when every other member is back |
 
 Every prompt also carries `language`: the one the human is writing in. Copy the
 splitter's sections verbatim and send nothing else: not that an idea exists (to
 the explorer), not that the author has reasons (to the critic), not what you
-expect any of them to find.
+expect any of them to find. Of IDEA send the numbered lines only, whatever else
+the splitter wrote there. STATUS goes to no reader: whoever knows a proposal came
+from an agent, or was never answered, judges the proposer.
 
 Before sending PROBLEM and CONSTRAINTS, read the splitter's LEAK CHECK. If it says
 the idea could still be guessed, dispatch the splitter once more on the same
@@ -81,40 +84,50 @@ If the splitter returns `NO IDEA`, say in one line that there is nothing to
 examine yet, and stop. If a member fails, its part is missing: say which question
 went unanswered. Never fill it in yourself.
 
-## 3. THE REPORT
+## 3. THE MAP AND THE REPORT
 
-Always the last thing in your message, always starting with the exact line
-`## Metaconcert ·` followed by the subject in a few words: the script removes
-reports from later extractions by that line, so members never read one.
+The human gets a map they can look at and a short report with the same names. The
+ids (`E1`, `C2`, turn and claim numbers) are for the members: none reaches the
+human, in the report or in anything you say about it.
 
-1. The problem, the idea, and for a text meant for somebody what it should obtain,
-   as the splitter read them: at most two lines each, with `[inferred]` where it says
-   so, and the OTHER IDEAS left out, if any. This is the only thing you shorten. The
-   human corrects them by just saying so.
-   Then one line, "start from", with the ids the readers gave under FIRST, except
-   those that turned out `covered`.
-2. **What you had not considered** - findings labelled `absent`.
-3. **What you touched and left there** - findings labelled `touched`: only the bold
-   sentence and the comparer's quote with what is left. The rest on request.
-4. **Where the reasoning bends** - the bias marks. With none, say this reader found
-   none, never that the reasoning is sound.
-5. **What does not match the facts** - the verifier's findings.
-6. One line: ids of the `covered` findings, already dealt with.
+1. `python3 <this skill's folder>/scripts/map.py collect` takes what the readers
+   returned, verbatim, from their own transcripts and prints a path.
+2. Dispatch `mc-mapper` with that path (`collected`) and `language`. It names each
+   finding and attaches it to the step of the reasoning it touches.
+3. `python3 <this skill's folder>/scripts/map.py draw --lang <it|en>` prints the path
+   of the page and, under it, the report. Add `--not-mine` when the human did not
+   write the text.
+4. Show the page with the tool the harness has for showing an HTML file to the
+   human; with none, give its path to open in a browser. Never publish it: it holds
+   their words. It stays in `~/.metaconcert/maps/` until they delete it.
+5. **Paste the printed report as it is**, last thing in your message. It starts with
+   the exact line `## Metaconcert ·` and a subject: `conversation.py` removes reports
+   from later extractions by that line, so members never read one.
 
-Write the headings in the human's language. When the text is someone else's, they
-say "the author", not "you". Findings go in **verbatim, with their
-ids**. You do not merge, soften, rank, summarise or answer them. Leave out the
-members' other sections (LEAK CHECK, DROPPED, HOLDS); give them if asked. If two
-findings from readers who could not see each other name the same point, put them
-next to each other and say so: they share training, so it counts for a little, not
-for a proof.
+You do not reword, merge, soften, rank, summarise or answer what is printed. One
+change, and no other: translate the headings and fixed sentences when the language
+is neither Italian nor English.
+
+What it holds: the problem and the idea, which the human corrects by just saying so;
+what to start from; then the findings by kind - not considered, said only by the
+agent, touched and left there, where the reasoning bends, what does not match the
+facts - and what was already dealt with. Said only by the agent means it was on the
+human's screen and they never took it up; whether they saw it, only they can say.
+Nothing under a heading means these readers found nothing, never that the reasoning
+is sound.
+
+The texts, the quotes and the references are in the page. If the human asks for one
+here, give it verbatim. The members' other sections (LEAK CHECK, DROPPED, HOLDS)
+only on request.
 
 No conclusion of yours, no "overall". If the human then asks what you think, answer
-as you would in any conversation, outside the report.
+as you would in any conversation, outside the report. The invitation to mark the
+findings is printed with it: once, never chase it.
 
-Close with one line, wholly in the human's language, inviting them to mark findings
-by id as not seen, already known or beside the point, and to say which ones changed
-something. Once; never chase it.
+If the script cannot find the members' outputs, save each one as `mc-<member>.md` in
+a private temporary folder and pass `--from <folder>`. If the map cannot be made at
+all, write the report by hand in the same order: a short name, the bold sentence,
+and the quote.
 
 ## 4. LIVE, WHILE CHATTING
 
@@ -136,21 +149,22 @@ Answer each message as you normally would. Beside that, in the background:
   everything since in the next one. Never two passes at once.
 
 Report when the pass returns, under the same heading, at the end of your message,
-and keep it short: in full, the finding each reader gave under FIRST unless it is
-`covered`; of the others, only the ids. The rest on request. From the second pass on
-put the pass number before each id (`2.C1`), so an id never means two things. Drop a finding only when one already shown says the same
-thing. Nothing new: say nothing about it, or one line if you must send a message.
+and keep it short, with no map: in full, the finding each reader gave under FIRST
+unless it is `covered`; of the others, how many and a few words each. The rest on
+request. Drop a finding only when one already shown says the same thing. Nothing
+new: say nothing about it, or one line if you must send a message.
 
-When the human turns it off, offer the full report once.
+When the human turns it off, offer the map of the whole once: `collect` and `draw`
+with `--live`, which also takes readers that did not run again in the last pass.
 
 ## 5. AFTERWARDS
 
-Delete the temporary files you created. Append one row to
+Delete the temporary files you created, not the map. Append one row to
 `~/.metaconcert/reasoning.md` (create it with its header if missing). It lives
 outside any repository because the material is often private and because members
 can read the tree. No quotes, no names: counts and a neutral subject.
 
-    | date | kind | subject | members run | absent / touched / covered | marks | not matching | leak | not seen | known | beside | changed something | later |
+    | date | kind | subject | members run | absent / agent only / touched / covered | marks | not matching | leak | not seen | known | beside | changed something | later |
 
 The last five come from the human; `-` where they said nothing. `later` is for when
 they come back: the change was right, was wrong, or a problem nobody had raised. **`not seen`

@@ -24,7 +24,8 @@ the member is just where it lives.
 | **mc-critic** | what must be true, and where it breaks | your reasons | Cannot be persuaded by an argument it has not read |
 | **mc-bias-reader** | where the argument does not follow, or a bias bends it | the other readers | The only one who reads the reasons; four required parts per mark, and "no marks" is allowed |
 | **mc-verifier** | facts that are wrong, and what a plan leaves out | your reasons | Opens the file or the source; memory is not evidence |
-| **mc-comparer** | which points you had really missed | the bias marks | Labels each point absent, touched or covered, with your own words as proof |
+| **mc-comparer** | which points you had really missed | the bias marks | Labels each point absent, touched or covered, with a quote as proof; in a conversation, says whether it was you or only the agent |
+| **mc-mapper** | the map: your steps, and what touches each | the source | Names each finding and attaches it to a step; adds and drops nothing. The texts are put in by a script, not retyped |
 
 ## The four cross-cutting rules
 
