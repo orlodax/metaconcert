@@ -5,6 +5,8 @@ see, and where your reasoning bends.
 
 ![The map of an invented plan: its steps in the middle, what the author had not seen on one side, where it does not hold on the other](docs/map.png)
 
+[See it, and maps of well-known texts](https://orlodax.github.io/metaconcert/).
+
 It is a plugin for Claude Code. Several agents read the same material, each one
 denied something different - one does not know you have an idea, one does not know why
 you believe in it, one reads as if it had already gone badly - because an agent that
@@ -164,8 +166,8 @@ described in [DIAGNOSIS.md](DIAGNOSIS.md).
 
 ## Read next
 
-- `docs/index.html` — maps of an invented plan and of well-known texts, from a speech nobody quarrels with today to
-  two that still do; open it in a browser
+- [The site](https://orlodax.github.io/metaconcert/) (`docs/index.html`) — maps of an invented plan and of well-known texts, from a speech nobody quarrels with today to
+  two that still do
 - `benchmark/PROTOCOL.md` — how it was tested against a plain request, fixed before any result; cases,
   answers and judgements are beside it
 - `CHEATSHEET.md` — what each member shows you, what it is denied, and the honest limits of that
