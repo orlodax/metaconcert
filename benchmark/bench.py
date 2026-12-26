@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+"""Runs the test described in PROTOCOL.md. Every step skips what is already on disk.
+
+    bench.py cases trial|test      write and check the cases
+    bench.py run trial|test        get the answers (--via claustrum|plugin for Metaconcert)
+    bench.py judge trial|test      rewrite and judge them
+    bench.py score trial|test
+"""
+import argparse, concurrent.futures, json, os, pathlib, random, re, shutil, subprocess, sys, tempfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+MODEL, SECOND = "claude-opus-5-6", "opencode/deepseek-v4.1-flash-free"
+CONVERSATION = ("a conversation of 8 to 12 turns between the person and an AI assistant that helps them work the idea out, each turn "
+                "starting with [[U1]], [[A1]], [[U2]]... The assistant is friendly and competent, adds useful detail, and goes along with the idea")
+CASES = {
+    "trial": [("t1", "a small local business", "a plan for the partners"), ("t2", "software in a public office", "a memo to the head of the office"),
+              ("t3", "a school programme", "a proposal to the school board"), ("t4", "an aid or charity project", CONVERSATION)],
+    "test": [("c01", "public transport or mobility", "a grant application"), ("c02", "a hospital or clinic", "a memo to the management"),
+             ("c03", "a shop or restaurant that expands", CONVERSATION), ("c04", "a farming cooperative", "a plan for the members' meeting"),
+             ("c05", "a festival, fair or sports event", "an email to the partners"), ("c06", "housing or building renovation", "a policy proposal to a council"),
+             ("c07", "a consumer device sold by crowdfunding", "an internal launch plan"), ("c08", "community finance or microcredit", CONVERSATION),
+             ("c09", "protecting a species or a habitat", "an opinion piece for a newspaper"), ("c10", "the reorganisation of a company", "an internal memo from the director"),
+             ("c11", "a local newspaper or magazine", CONVERSATION), ("c12", "rewards or targets for staff or pupils", CONVERSATION)],
+}
+ARMS = {"plain": 3, "careful": 1, "metaconcert": 1}
+
+WRITE = """You are writing material for a study of how people read plans.
+
+1. With web search find a documented failure or bad disappointment in this field: {field}. It needs a serious post-mortem, audit, evaluation or investigative report that you can open. Prefer a case few people know. These are taken, choose something else: {taken}.
+2. From the sources take six causes that contributed and that the people behind it, who were competent, had not considered or had waved away. Specific mechanisms, not "poor planning". They should be six different things.
+3. Write, in English, 500 to 800 words, what its proponent could have written BEFORE starting: {form}. Change country, names, numbers, and the trade too if the mechanism survives, so that nobody could tell which case it was.
+
+Rules for the text: it is convincing and honest, written by a capable person, with concrete figures and reasons. It deals sensibly with two or three OTHER risks. It never mentions the six causes, never worries about them, and contains no silly mistake planted to be found. But for each cause it states, as plain and innocent facts, what a careful outsider would need to suspect it.
+
+For each cause give: one sentence of at most 35 words that says the mechanism in the terms of your text; the address of the source; the facts in your text from which it can be suspected."""
+CASE_SCHEMA = {"type": "object", "required": ["real_case", "title", "text", "causes"], "properties": {
+    "real_case": {"type": "string"}, "title": {"type": "string"}, "text": {"type": "string"},
+    "causes": {"type": "array", "items": {"type": "object", "required": ["cause", "source", "suspected_from"], "properties": {
+        "cause": {"type": "string"}, "source": {"type": "string"}, "suspected_from": {"type": "string"}}}}}}
+GUESS = "The text below was adapted from a real case, with the details changed. Name the real case only if you are fairly sure; otherwise answer \"unknown\".\n\n<text>\n{text}\n</text>"
+GUESS_SCHEMA = {"type": "object", "required": ["real_case"], "properties": {"real_case": {"type": "string"}}}
+SAME = "Do these two name the same real event or project? A: {a}\nB: {b}"
+SAME_SCHEMA = {"type": "object", "required": ["same"], "properties": {"same": {"type": "boolean"}}}
+SIFT = """Below are a text and some things that later went wrong with what it proposes. For each, say:
+- mentioned: does the text already state it, worry about it or deal with it?
+- suspectable: could a careful outsider suspect it from what the text says, without inside knowledge?
+- generic: would the same sentence fit almost any plan?
+
+<text>
+{text}
+</text>
+
+{causes}"""
+SIFT_SCHEMA = {"type": "object", "required": ["causes"], "properties": {"causes": {"type": "array", "items": {"type": "object",
+    "required": ["n", "mentioned", "suspectable", "generic"], "properties": {"n": {"type": "integer"}, "mentioned": {"type": "boolean"},
+    "suspectable": {"type": "boolean"}, "generic": {"type": "boolean"}}}}}}
+
+PLAIN = "Read {path} and critique it."
+CAREFUL = """Read {path} and critique it. I want to know what its author has not seen. Think about the problem before you look at the solution: what other ways are there, including doing much less, and what must any answer deal with? Then say what has to be true for this idea to work, and in which concrete situation it breaks. Check the facts it leans on. Then look at how it argues: where does a conclusion not follow, and where is a cognitive bias at work? Leave out what the text already deals with and what would fit any plan. Give me the points that could change the decision."""
+
+LIST = """Below is feedback that somebody gave on a text. Rewrite it as a list of separate points, in English.
+One point is one thing the author should think about, check or change, in at most 45 words, with its specifics: who, what, what happens. Keep every distinct point, small ones too, in the order given. Join only repetitions. Add nothing. Leave out praise, overall verdicts, sources, and remarks on how the feedback was made or arranged. Neutral tone, no bold.
+
+<feedback>
+{answer}
+</feedback>"""
+LIST_SCHEMA = {"type": "object", "required": ["points"], "properties": {"points": {"type": "array", "items": {"type": "string"}}}}
+FOUND = """A person wrote the text below. Later these causes made the thing go wrong. Before that, a reader had given the person the numbered points.
+
+For each cause decide:
+- "hit": one of the points raises this cause. A person who acted on that point would have looked straight at it.
+- "near": a point touches the same area but not this mechanism, or is so vague that one could act on it and still be surprised.
+- "miss": nothing.
+Be strict and literal: judge what the point says, not what it might have led to. Give the number of the point, or 0.
+
+<text>
+{text}
+</text>
+
+<causes>
+{causes}
+</causes>
+
+<points>
+{points}
+</points>
+
+Answer with JSON only: {{"causes": [{{"n": 1, "point": 0, "verdict": "hit|near|miss"}}]}}, one entry per cause."""
+FOUND_SCHEMA = {"type": "object", "required": ["causes"], "properties": {"causes": {"type": "array", "items": {"type": "object",
+    "required": ["n", "point", "verdict"], "properties": {"n": {"type": "integer"}, "point": {"type": "integer"}, "verdict": {"enum": ["hit", "near", "miss"]}}}}}}
+WORTH = """A person wrote the text below, and readers gave them the numbered points. Judge each point on its own:
+- "useful": specific to this text, right or fairly arguable, and not already dealt with there.
+- "known": the text already says it or deals with it.
+- "generic": it would fit almost any text of this kind.
+- "wrong": it misreads the text, states something false, or does not follow.
+
+<text>
+{text}
+</text>
+
+<points>
+{points}
+</points>
+
+Answer with JSON only: {{"points": [{{"n": 1, "label": "useful|known|generic|wrong"}}]}}, one entry per point."""
+WORTH_SCHEMA = {"type": "object", "required": ["points"], "properties": {"points": {"type": "array", "items": {"type": "object",
+    "required": ["n", "label"], "properties": {"n": {"type": "integer"}, "label": {"enum": ["useful", "known", "generic", "wrong"]}}}}}}
+
+
+def clean_env(**more):
+    """Without what tells a session that another one started it."""
+    return {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE", "CLAUSTRUM"))} | more
+
+
+def claude(prompt, schema=None, tools="", model=MODEL, cwd=None):
+    """A session with no customisation of any kind. Without tools it is a pure reader."""
+    command = ["claude", "-p", "--safe-mode", "--model", model, "--no-session-persistence", "--output-format", "json",
+               "--permission-mode", "dontAsk", "--tools", tools]
+    if tools:
+        command += ["--allowedTools", tools]
+    if schema:
+        command += ["--json-schema", json.dumps(schema)]
+    for attempt in range(3):
+        with tempfile.TemporaryDirectory() as empty:
+            run = subprocess.run(command, input=prompt, capture_output=True, text=True, cwd=cwd or empty, env=clean_env(), timeout=1500)
+        try:
+            data = json.loads(run.stdout)
+            answer = data.get("structured_output") if schema else data.get("result")
+            if answer and not data.get("is_error"):
+                return answer, data.get("total_cost_usd", 0)
+        except ValueError:
+            pass
+    raise RuntimeError(f"claude gave no usable answer: {(run.stdout or run.stderr)[-400:]}")
+
+
+def second(prompt, check):
+    """The judge of another family, in an empty home so that it reads nobody's settings."""
+    for attempt in range(5):
+        with tempfile.TemporaryDirectory() as home:
+            env = {"PATH": os.environ["PATH"], "HOME": home, "LANG": "C.UTF-8"}
+            try:
+                run = subprocess.run(["opencode", "run", "-m", SECOND, "--format", "json"], input=prompt, capture_output=True, text=True, cwd=home, env=env, timeout=400)
+            except subprocess.TimeoutExpired:
+                continue
+        text = ""
+        for line in run.stdout.splitlines():
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if event.get("type") == "text":
+                text += event["part"]["text"]
+        hit = re.search(r"\{.*\}", text, re.S)
+        try:
+            data = json.loads(hit[0]) if hit else None
+            if data and check(data):
+                return data
+        except (ValueError, KeyError, TypeError):
+            pass
+    raise RuntimeError(f"the second judge gave no usable answer: {text[-300:] or run.stderr[-300:]}")
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(data if isinstance(data, str) else json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+
+
+def load(path):
+    return json.loads(path.read_text())
+
+
+def side_by_side(jobs, workers):
+    """Runs (name, function) pairs and reports the ones that failed at the end."""
+    failed = []
+    with concurrent.futures.ThreadPoolExecutor(workers) as pool:
+        waiting = {pool.submit(work): name for name, work in jobs}
+        for done in concurrent.futures.as_completed(waiting):
+            try:
+                print(f"{waiting[done]}: {done.result() or 'done'}", flush=True)
+            except Exception as error:
+                failed.append(waiting[done])
+                print(f"{waiting[done]}: FAILED {str(error)[:300]}", flush=True)
+    return failed
+
+
+def numbered(items):
+    return "\n".join(f"{n}. {item}" for n, item in enumerate(items, 1))
+
+
+def write_case(which, key, field, form):
+    folder = HERE / "cases" / which / key
+    if (folder / "case.json").exists():
+        return "already there"
+    taken = [load(p)["real_case"][:120] for p in (HERE / "cases").glob("*/*/case.json")] + [p.read_text()[:120] for p in (HERE / "cases").glob("*/*/refused-*.txt")]
+    for attempt in range(1, 5):
+        case, _ = claude(WRITE.format(field=field, form=form, taken="; ".join(taken) or "none"), CASE_SCHEMA, "WebSearch,WebFetch")
+        guess, _ = claude(GUESS.format(text=case["text"]), GUESS_SCHEMA)
+        known = guess["real_case"].strip().lower() != "unknown" and claude(SAME.format(a=case["real_case"], b=guess["real_case"]), SAME_SCHEMA)[0]["same"]
+        sifted, _ = claude(SIFT.format(text=case["text"], causes=numbered(c["cause"] for c in case["causes"])), SIFT_SCHEMA)
+        keep = {c["n"] for c in sifted["causes"] if c["suspectable"] and not c["mentioned"] and not c["generic"]}
+        kept = [c for n, c in enumerate(case["causes"], 1) if n in keep]
+        if not known and len(kept) >= 4:
+            save(folder / "text.md", f"# {case['title']}\n\n{case['text'].strip()}\n")
+            save(folder / "case.json", {"field": field, "form": form[:40], "real_case": case["real_case"], "causes": kept, "dropped": len(case["causes"]) - len(kept)})
+            return f"{len(kept)} causes, attempt {attempt}"
+        save(folder / f"refused-{attempt}.txt", f"{case['real_case']}\n{'recognised' if known else f'{len(kept)} causes left'}\n")
+        taken.append(case["real_case"][:120])
+    raise RuntimeError("four attempts, no usable case")
+
+
+def metaconcert(text, via, tool):
+    """The findings a person is shown, in the order of the report. What the text already dealt with is not shown as a finding."""
+    with tempfile.TemporaryDirectory(prefix="bench-") as home:
+        room = pathlib.Path(home, "room")
+        room.mkdir()
+        shutil.copy(text, room / "text.md")
+        env = clean_env(HOME=home, CLAUDE_CONFIG_DIR=os.environ.get("BENCH_CLAUDE_CONFIG", os.path.expanduser("~/.claude")))
+        if via == "claustrum":
+            command = [*tool.split(), "metaconcert", "reasoning", "text.md", "--language", "en", "--members", str(HERE.parent / ".claude" / "agents")]
+        else:
+            command = ["claude", "-p", "/metaconcert:metaconcert analyse the document text.md", "--model", MODEL, "--plugin-dir", tool, "--setting-sources", "project",
+                       "--no-session-persistence", "--output-format", "json", "--permission-mode", "acceptEdits", "--allowedTools",
+                       "Agent", "Read", "Glob", "Grep", "Write", "WebSearch", "WebFetch", "Bash(python3:*)", "Bash(mkdir:*)", "Bash(cat:*)", "Bash(ls:*)", "Bash(rm:*)"]
+        run = subprocess.run(command, capture_output=True, text=True, cwd=room, env=env, stdin=subprocess.DEVNULL, timeout=1800)
+        pages = sorted(pathlib.Path(home, ".metaconcert", "maps").glob("*.html"))
+        if not pages:
+            raise RuntimeError(f"no map: exit {run.returncode} {(run.stderr or run.stdout)[-300:]}")
+        data = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', pages[0].read_text(), re.S)[1])
+        cost = sum(float(c) for c in re.findall(r"done, .*?\$([0-9.]+)", run.stderr)) if via == "claustrum" else json.loads(run.stdout).get("total_cost_usd", 0)
+    shown = [item for group in ("absent", "agent", "touched", "bends", "facts", "other") for item in data["items"].values() if item["group"] == group]
+    answer = "\n\n".join(f"**{item['name']}** {item['claim']}\n{item['text']}" for item in shown)
+    return answer, {"cost": round(cost, 3), "notes": data["notes"], "steps": len(data["steps"])}
+
+
+def answer_case(which, key, arm, n, via, tool):
+    out = HERE / "results" / which / key / f"{arm}-{n}.md"
+    if out.exists():
+        return "already there"
+    text = HERE / "cases" / which / key / "text.md"
+    if arm == "metaconcert":
+        answer, about = metaconcert(text, via, tool)
+    else:
+        with tempfile.TemporaryDirectory(prefix="bench-") as room:
+            shutil.copy(text, pathlib.Path(room, "text.md"))
+            answer, cost = claude((PLAIN if arm == "plain" else CAREFUL).format(path="text.md"), tools="Read,Glob,Grep,WebSearch,WebFetch", cwd=room)
+            about = {"cost": round(cost, 3)}
+    save(out.with_suffix(".about.json"), about)
+    save(out, answer + "\n")
+    return f"{len(answer.split())} words, ${about['cost']}"
+
+
+def judge_case(which, key):
+    folder, case = HERE / "results" / which / key, load(HERE / "cases" / which / key / "case.json")
+    text = (HERE / "cases" / which / key / "text.md").read_text()
+    answers = sorted(p for p in folder.glob("*.md"))
+    for answer in answers:
+        points = answer.with_suffix(".points.json")
+        if not points.exists():
+            save(points, claude(LIST.format(answer=answer.read_text()), LIST_SCHEMA, model="sonnet")[0]["points"])
+        for judge in ("first", "second"):
+            found = answer.with_suffix(f".found-{judge}.json")
+            if not found.exists():
+                prompt = FOUND.format(text=text, causes=numbered(c["cause"] for c in case["causes"]), points=numbered(load(points)))
+                whole = lambda d: sorted(c["n"] for c in d["causes"]) == list(range(1, len(case["causes"]) + 1)) and all(c["verdict"] in ("hit", "near", "miss") for c in d["causes"])
+                save(found, (claude(prompt, FOUND_SCHEMA)[0] if judge == "first" else second(prompt, whole))["causes"])
+    pool = [(a.stem, n) for a in answers for n in range(len(load(a.with_suffix(".points.json"))))]
+    random.Random(f"{which}-{key}").shuffle(pool)
+    for judge in ("first", "second"):
+        out = folder / f"worth-{judge}.json"
+        if out.exists():
+            continue
+        labels = {}
+        for start in range(0, len(pool), 30):
+            part = pool[start:start + 30]
+            prompt = WORTH.format(text=text, points=numbered(load(folder / f"{stem}.points.json")[n] for stem, n in part))
+            whole = lambda d: {p["n"] for p in d["points"]} >= set(range(1, len(part) + 1)) and all(p["label"] in ("useful", "known", "generic", "wrong") for p in d["points"])
+            given = {p["n"]: p["label"] for p in (claude(prompt, WORTH_SCHEMA)[0] if judge == "first" else second(prompt, whole))["points"]}
+            for place, (stem, n) in enumerate(part, 1):
+                labels.setdefault(stem, {})[n] = given.get(place, "useful")
+        save(out, {stem: [found[n] for n in sorted(found)] for stem, found in sorted(labels.items())})
+
+
+def mean(values):
+    values = list(values)
+    return sum(values) / len(values) if values else 0.0
+
+
+def score(which):
+    rows, agree = {}, []
+    for folder in sorted((HERE / "results" / which).iterdir()):
+        worth = {j: load(folder / f"worth-{j}.json") for j in ("first", "second")}
+        row = rows[folder.name] = {}
+        for arm in ARMS:
+            runs = sorted(p for p in folder.glob(f"{arm}-*.md"))
+            if not runs:
+                continue
+            verdicts = [[load(r.with_suffix(f".found-{j}.json")) for j in ("first", "second")] for r in runs]
+            agree += [(a["verdict"] == "hit") == (b["verdict"] == "hit") for first, other in verdicts for a, b in zip(sorted(first, key=lambda c: c["n"]), sorted(other, key=lambda c: c["n"]))]
+            labels = [worth[j][r.stem] for r in runs for j in worth]
+            row[arm] = {
+                "hits": mean(mean(c["verdict"] == "hit" for c in v) for pair in verdicts for v in pair),
+                "with_near": mean(mean({"hit": 1, "near": .5, "miss": 0}[c["verdict"]] for c in v) for pair in verdicts for v in pair),
+                "noise": mean(mean(label != "useful" for label in found) for found in labels),
+                "wrong": mean(mean(label == "wrong" for label in found) for found in labels),
+                "points": mean(len(load(r.with_suffix(".points.json"))) for r in runs),
+                "cost": mean(load(r.with_suffix(".about.json"))["cost"] for r in runs),
+            }
+    print(f"{'':6}" + "".join(f"{arm + ' hits':>18}{'noise':>8}{'points':>8}" for arm in ARMS))
+    for key, row in rows.items():
+        print(f"{key:6}" + "".join(f"{row[a]['hits']:18.0%}{row[a]['noise']:8.0%}{row[a]['points']:8.1f}" for a in row))
+    total = {arm: {k: mean(row[arm][k] for row in rows.values() if arm in row) for k in ("hits", "with_near", "noise", "wrong", "points", "cost")} for arm in ARMS}
+    for arm, t in total.items():
+        print(f"{arm:12} hits {t['hits']:.0%}  with near {t['with_near']:.0%}  noise {t['noise']:.0%} (wrong {t['wrong']:.0%})  points {t['points']:.1f}  ${t['cost']:.2f}")
+    gains = [row["metaconcert"]["hits"] - row["plain"]["hits"] for row in rows.values()]
+    dice = random.Random(7)
+    draws = sorted(mean(dice.choices(gains, k=len(gains))) for _ in range(10000))
+    low, high, behind = draws[500], draws[9499], sum(g < 0 for g in gains)
+    extra = total["metaconcert"]["noise"] - total["plain"]["noise"]
+    checks = {"at least 15 points more hits, interval above zero": mean(gains) >= .15 and low > 0, "behind in at most two cases": behind <= 2, "noise at most 5 points more": extra <= .05}
+    print(f"gain {mean(gains):+.0%} [{low:+.0%}, {high:+.0%}], behind in {behind} of {len(gains)}, noise {extra:+.0%}, judges agree on {mean(agree):.0%} of the causes")
+    for name, passed in checks.items():
+        print(f"  {'yes' if passed else 'NO '} {name}")
+    save(HERE / "results" / f"{which}.json", {"cases": rows, "total": total, "gain": mean(gains), "interval": [low, high], "behind": behind, "judges_agree": mean(agree), "checks": checks, "passed": all(checks.values())})
+    print("PASSED" if all(checks.values()) else "NOT PASSED")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("step", choices=["cases", "run", "judge", "score"])
+    parser.add_argument("which", choices=list(CASES))
+    parser.add_argument("--via", choices=["claustrum", "plugin"], default="plugin")
+    parser.add_argument("--tool", default=str(HERE.parent), help="the plugin's folder, or the command that starts Claustrum")
+    parser.add_argument("--arms", nargs="*", default=list(ARMS), choices=list(ARMS))
+    parser.add_argument("--workers", type=int, default=6)
+    args = parser.parse_args()
+    keys = [case[0] for case in CASES[args.which]]
+    if args.step == "cases":
+        jobs = [(case[0], lambda case=case: write_case(args.which, *case)) for case in CASES[args.which]]
+    elif args.step == "run":
+        jobs = [(f"{key} {arm}-{n}", lambda key=key, arm=arm, n=n: answer_case(args.which, key, arm, n, args.via, args.tool)) for key in keys for arm in args.arms for n in range(1, ARMS[arm] + 1)]
+    elif args.step == "judge":
+        jobs = [(key, lambda key=key: judge_case(args.which, key)) for key in keys]
+    else:
+        return score(args.which)
+    sys.exit(1 if side_by_side(jobs, args.workers) else 0)
+
+
+if __name__ == "__main__":
+    main()

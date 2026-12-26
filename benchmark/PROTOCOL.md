@@ -1,0 +1,68 @@
+# Does it beat just asking?
+
+The reasoning path costs about ten times a plain request. It is worth that only if it shows
+people more of what they had not seen. This page says how that is tested, and was committed
+before any result existed: `git log` on this folder shows the order.
+
+## The question
+
+Take a text whose author missed something that later mattered. Does Metaconcert point at it more
+often than a session that is simply asked for a critique, without burying it under wrong points?
+
+## Cases
+
+Planted mistakes do not answer that: in an early trial both found all six. So the cases come from
+real failures.
+
+- An agent that is told nothing about this project looks up a documented failure, takes from the
+  post-mortem up to six causes that the people involved had not considered, and writes what they
+  could have written *before*: a plan, a memo, a proposal, or a conversation with an assistant that
+  helps. Country, names, numbers and trade are changed.
+- A second agent, which sees only the text, tries to name the real event. A third says of each
+  cause whether the text already mentions it, whether an outsider could suspect it from the text,
+  and whether it would fit any plan at all. A cause stays if it is not mentioned, can be suspected
+  and is specific. A case stays if nobody recognised it and at least four causes are left.
+- Four cases are for trying things out. Twelve others are the test. The tool may be changed after
+  the first four and never after seeing the twelve. If it fails the twelve, they become trial cases
+  and a new twelve are written.
+
+## Who answers
+
+| | |
+|---|---|
+| **plain** | a new session, no customisation, web allowed: `Read <file> and critique it.` Three times per case, averaged |
+| **careful** | the same, with a request that asks for everything Metaconcert's readers look for. Once. It tells whether the gain comes from separate readers or from better questions, and decides nothing |
+| **metaconcert** | the reasoning path on the same file. Once |
+
+All on the same main model. A conversation is given to every arm as a file. That favours the plain
+session, which in real life would be the one that had just agreed with the idea.
+
+## Who judges
+
+Each answer is rewritten by one agent as a list of short points in one neutral style, so that length
+and headings do not say where it came from. Two judges from different model families, who are not
+told that there are arms, then read them:
+
+- for each cause: does a point raise it (*hit*), touch the area without the mechanism (*near*), or
+  not at all (*miss*)?
+- for each point, all arms shuffled together: *useful*, *known* (the text already deals with it),
+  *generic* (it would fit any plan) or *wrong*.
+
+The score of an answer is its share of hits, averaged over the two judges. *Near* counts nothing.
+
+## What counts as better enough
+
+All three, on the twelve:
+
+1. Metaconcert's share of hits is at least 15 points above plain's, and the 90% interval of the
+   difference (bootstrap over cases) stays above zero.
+2. It is behind plain in at most two cases.
+3. Its share of points that are known, generic or wrong is at most 5 points above plain's.
+
+Whatever comes out is published here, with the cases, the answers and the judgements.
+
+## What this cannot show
+
+Judges and writers are models, and share habits with what they judge; the second family of judge
+only softens that. Causes known in hindsight are not all that mattered. And finding a cause is not
+the same as a person taking it seriously.
