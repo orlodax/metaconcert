@@ -153,7 +153,8 @@ The trials ran the same members through Claustrum, where a program directs them,
 answer. The test ran the plugin, where a session does, at $4.51.
 
 Version 0.2.1 came after the test. It changes where a run keeps its working files and who deletes them,
-and nothing that a member or a person reads.
+and nothing that a member or a person reads. Version 0.2.2 makes one answer
+of `mc-falsify` plainer, a member of the bug path that no reading of a text starts.
 
 ## What this cannot show
 
