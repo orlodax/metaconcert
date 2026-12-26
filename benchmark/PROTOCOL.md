@@ -1,8 +1,32 @@
 # Does it beat just asking?
 
-The reasoning path costs about ten times a plain request. It is worth that only if it shows
-people more of what they had not seen. This page says how that is tested, and was committed
-before any result existed: `git log` on this folder shows the order.
+The reasoning path costs far more than a plain request. It is worth that only if it shows
+people more of what they had not seen. This page says how that is tested. All but the next section and
+the trials was committed before any result existed: `git log` on this folder shows the order.
+
+## The result
+
+On the twelve plans that nobody had seen, **it passed**. A cause is something that went wrong in
+reality and that the author of the plan had not thought of.
+
+| | causes found | beside the point or wrong | points made | words | cost |
+|---|---|---|---|---|---|
+| plain request | 9% | 14% | 22 | 600 | $0.07 |
+| three plain requests, put together | 14% | | 66 | 1,800 | $0.20 |
+| one careful request | 13% | 15% | 38 | | $0.61 |
+| **Metaconcert** | **32%** | **5%** | 48 | 3,550 | $4.51 |
+
+- 23 points more than plain, with a 90% interval from 17 to 30. The bar was 15, and the interval above
+  zero. It was behind plain in none of the twelve; in one, neither found anything.
+- It does not win by saying more: three plain requests together say more than it does, and find less than
+  half as much. Asked twice, it finds 41%.
+- Both judges see the gap: 8% and 28% for one, 10% and 36% for the other.
+- **It still misses two causes out of three.**
+- An answer took about ten minutes, with eight running side by side.
+
+On the ten texts whose clues are all on the page there is little to gain: plain finds 87%, careful 83%,
+Metaconcert 90%, and that difference is within chance. For a text that already says what is wrong with
+it, a plain request is enough.
 
 ## The question
 
@@ -124,6 +148,9 @@ After that one question was added for one reader (what happens when two parties 
 out), and the map learned to show findings that make the same point as one. Neither was tried again.
 
 Then the tool was frozen, in the commit that also holds the test cases, and only then were they run.
+
+The trials ran the same members through Claustrum, where a program directs them, at about $2.45 an
+answer. The test ran the plugin, where a session does, at $4.51.
 
 ## What this cannot show
 

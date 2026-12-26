@@ -1,0 +1,23 @@
+[
+ "The proposal never describes the course itself: members are asked for $14,000 without being told what a participant gets.",
+ "The body never gives the number of sessions per course, session length or group size, only that groups are \"small enough\". \"Ten sessions\" appears only in the title.",
+ "Readers must infer from 160 places, 160 sessions and the title that there are probably 16 courses of ten people.",
+ "It doesn't say whether participants pay, whether they can bring whoever cooks at home, or how the centres will refer them.",
+ "Little about the course is specific to diabetes, since \"Vegetables, pulses, fish and wholegrains\" suits any healthy cooking class. Say what is tailored: carbohydrates, portions, adapting familiar dishes.",
+ "Say what instructors do if someone has low blood sugar or asks a medical question. The risk section covers only food safety and allergies.",
+ "The questionnaire goes out a year after each course, yet members are told they can \"then judge\" whether to fund a second year. If that decision is due at next year's meeting, few or no results will be in.",
+ "The evaluation has no baseline or target. Ask the same questions at the start, the end and three months later, and set a success threshold, such as 75% completion.",
+ "The budget has no contingency: income exactly equals planned spending. The reserve would be only $3,000 above its floor.",
+ "The spring margin is $280, but the proposal's own 15% food-price rise would add about $840 that term, before any savings from cheaper dishes.",
+ "\"Tight but sufficient\" is generous for the budget. Add a contingency, or say what would be cut.",
+ "Low take-up and dropout, arguably the likeliest failures, aren't listed as risks. The survey shows interest, not commitment.",
+ "Filling 160 places means recruiting nearly a quarter of the centres' 700 annual patients. Explain how you will fill places and handle dropouts.",
+ "Details about labelled boxes, marked equipment and instructors' knowledge of store cupboards take up space that the course description needs.",
+ "A training weekend and a manual don't mean every group \"will therefore get the same course\". \"A consistent course\" is safer.",
+ "The dietitian, who checks recipes and leads training, isn't identified, and it's unclear whether they are paid from the training budget.",
+ "Section titles are plain text and need `##` to display as headings.",
+ "Put this at the start of \"What we will do\", correcting the inferred details and filling the blanks: \"Each course is ten weekly sessions of [two] hours for a group of ten.\"",
+ "Continue that paragraph: \"We will run sixteen courses, eight in spring and eight in autumn, across our four kitchens. Places are [free], and patients will be referred by [the centres].\"",
+ "End that paragraph: \"In each session participants cook [two dishes], eat together and learn one skill for managing diabetes through food, such as [judging portions of carbohydrate].\"",
+ "After adding that paragraph, fix the evaluation timing and add a contingency, since members are likely to question both."
+]

@@ -1,0 +1,27 @@
+[
+ {
+  "n": 1,
+  "point": 17,
+  "verdict": "near"
+ },
+ {
+  "n": 2,
+  "point": 0,
+  "verdict": "miss"
+ },
+ {
+  "n": 3,
+  "point": 1,
+  "verdict": "near"
+ },
+ {
+  "n": 4,
+  "point": 0,
+  "verdict": "miss"
+ },
+ {
+  "n": 5,
+  "point": 0,
+  "verdict": "miss"
+ }
+]

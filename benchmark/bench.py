@@ -363,13 +363,15 @@ def score(which):
                 "wrong": mean(mean(label == "wrong" for label in found) for found in labels),
                 "points": mean(len(load(r.with_suffix(".points.json"))) for r in runs),
                 "cost": mean(load(r.with_suffix(".about.json"))["cost"] for r in runs),
+                # What all the answers of this arm find put together: whether asking again would do as well.
+                "together": mean(mean(any(c["verdict"] == "hit" for c in same) for same in zip(*(sorted(pair[j], key=lambda c: c["n"]) for pair in verdicts))) for j in (0, 1)),
             }
     print(f"{'':6}" + "".join(f"{arm + ' hits':>18}{'noise':>8}{'points':>8}" for arm in ARMS))
     for key, row in rows.items():
         print(f"{key:6}" + "".join(f"{row[a]['hits']:18.0%}{row[a]['noise']:8.0%}{row[a]['points']:8.1f}" for a in row))
-    total = {arm: {k: mean(row[arm][k] for row in rows.values() if arm in row) for k in ("hits", "with_near", "noise", "wrong", "points", "cost")} for arm in ARMS}
+    total = {arm: {k: mean(row[arm][k] for row in rows.values() if arm in row) for k in ("hits", "together", "with_near", "noise", "wrong", "points", "cost")} for arm in ARMS}
     for arm, t in total.items():
-        print(f"{arm:12} hits {t['hits']:.0%}  with near {t['with_near']:.0%}  noise {t['noise']:.0%} (wrong {t['wrong']:.0%})  points {t['points']:.1f}  ${t['cost']:.2f}")
+        print(f"{arm:12} hits {t['hits']:.0%}  its answers together {t['together']:.0%}  with near {t['with_near']:.0%}  noise {t['noise']:.0%} (wrong {t['wrong']:.0%})  points {t['points']:.1f}  ${t['cost']:.2f}")
     gains = [row["metaconcert"]["hits"] - row["plain"]["hits"] for row in rows.values()]
     dice = random.Random(7)
     draws = sorted(mean(dice.choices(gains, k=len(gains))) for _ in range(10000))

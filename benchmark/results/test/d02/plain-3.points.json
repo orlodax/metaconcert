@@ -1,0 +1,23 @@
+[
+ "The assistant is too agreeable: it approves a plan with several gaps that a lender would spot quickly.",
+ "A4's downside test stops too early. After an €81,000 year-one loss, membership a third lower in year two loses about €58,000 more: roughly €139,000 total, leaving about €6,000 of €145,000.",
+ "Loan repayments are never mentioned: they are not in the listed overheads, and no term or interest rate is given. In the downside case, they could use up the remaining cash.",
+ "U3's packing labour looks too thin: 500 bouquets weekly over two days is 250 daily, about 21 hours at an assumed five minutes each, to finish before 2pm, plus trade orders.",
+ "The packing lead is the only dedicated packer, and year three more than doubles the volume.",
+ "In A2, the assistant counts 210 names as 42% of the customer target without asking who would pay €468. It should suggest deposits or a paid pilot.",
+ "The €90,000 grant, part of €220,000 funding, is treated as certain. The assistant should ask whether it is approved, and whether it is paid upfront or reimbursed.",
+ "A5's risk answers go unchallenged: one wet June could hit all three growers within 60 km.",
+ "A5's risk answers also miss that the month-24 lease break falls just before the first profitable year.",
+ "Questions are missing on VAT on the €18 price, member churn, off-season costs, legal structure and what growers earn.",
+ "The text never uses a strong selling point: on its figures, growers share about €226,000 in year one, roughly €8,700 each.",
+ "The praise is repetitive: \"The case starts well\", \"a strong start\", \"the sums hold\" and \"sensible answers\" open replies without testing anything.",
+ "A2 is a grab bag: photos, buckets, name tags, texts and cards crowd out the important question about demand.",
+ "The user's turns are too tidy: every answer arrives complete, so there is no uncertainty or pushback.",
+ "The lender opening gives the year-three surplus but omits the request: the €70,000 loan. It also omits the early losses.",
+ "The lender opening's last sentence, on tulips and dahlias, is decoration.",
+ "A stronger lender opening would be: \"We are seeking a €70,000 loan towards a €220,000 launch of a shared flower hub for twenty-six growers near Cork.\"",
+ "The suggested opening continues: \"The hub will grade, tie and deliver their flowers to households and the local trade.\"",
+ "The suggested opening ends: \"We forecast losses of €58,000 over the first two years and a surplus of about €44,000 in year three, before loan repayments.\"",
+ "Fix first: rewrite A4 to extend the downside case to year two, add loan repayments and ask about the grant.",
+ "Also fix first: have A3 challenge the packing hours."
+]
