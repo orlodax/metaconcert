@@ -22,6 +22,7 @@ h1{font-size:clamp(1.35rem,2.7vw,2rem);line-height:1.25;font-weight:700;letter-s
 h1 .ps{color:var(--g-2);font-weight:400}
 h1 .cur{display:inline-block;width:.55em;height:1em;margin-left:.2em;background:var(--g);vertical-align:-.12em}
 .idea{max-width:74ch;color:var(--ink-hi);margin:0 0 36px}
+.gap{max-width:74ch;color:var(--quiet);margin:-22px 0 36px}
 button{font:inherit;color:inherit;background:none;border:0;border-radius:0;cursor:pointer}
 :focus-visible{outline:1px solid var(--g);outline-offset:3px}
 
@@ -214,6 +215,7 @@ document.title = D.title;
   })(0);
 })(document.getElementById('title'), D.title);
 document.getElementById('idea').textContent = D.idea;
+if (D.notes.length) document.getElementById('idea').after($('p', 'gap', D.notes.join(' ')));
 const all = Object.keys(D.items), field = document.getElementById('field');
 const partner = {}; D.same.forEach(([a, b]) => { partner[b] = a; });
 const order = (groups, step) => {

@@ -2,8 +2,8 @@
 
 A design, not a description of something that exists. Written 2026-12-25 against Claustrum 0.7.0
 (`78e992a`). It replaces the conclusions of Claustrum's `docs/metaconcert-on-claustrum.html`
-(2026-10-25), written when only the diagnosis path existed. When the work starts, this page moves
-there and that note goes.
+(2026-10-25), written when only the diagnosis path existed. When the release is ready, this page
+moves there and that note goes. Steps 1 and 2 of the order of work below are built, on a branch.
 
 ## What it is
 
@@ -77,10 +77,10 @@ The director's remaining judgements, and what happens to each:
 |---|---|
 | derives `task-signature` from the symptom brief | a small new member, `mc-signature`, which receives that brief and nothing else |
 | picks the "relevant sections" of the map for `spec` | the whole map, plus the decision, each under a line naming its origin |
-| reads the splitter's LEAK CHECK | its first word becomes `LEAK` or `CLEAR`; `LEAK` means one more try, then the report says it |
+| reads the splitter's LEAK CHECK | its first word is `LEAK` or `CLEAR`. `LEAK`, or a passage of the idea copied into the problem, means one more try with the piece `leaked`; then the report says it |
 | relabels the test so that nobody knows which hypothesis it is for | only the test and its outcomes are sent. The diagnostician writes outcomes as `P` and `Q` from the start |
 | works out who was right | fixed rules, below |
-| decides whether the verifier needs the repository | it does when a claim is tagged `[repo]` |
+| decides whether the verifier needs the repository | it gets the one the person names with `--repo`. With none, claims tagged `[repo]` are reported as not checked, and the verifier runs only if one is tagged `[public]` |
 
 **Who was right**, in the ledger: `no-comparison` with no hunch and no earlier diagnosis;
 `unresolved` when no test ran; `agreed` when the person said the hunch and the first hypothesis are
@@ -138,7 +138,7 @@ from. `--members <folder>` uses another, such as a checkout of this repository. 
 repository under examination join only a diagnosis, where the start pause names them and their origin;
 the reasoning path has no such pause, so there they need `--members`.
 
-**The map** keeps one template: `map.html` and its fixed sentences ship with the members. The
+**The map** keeps one template: `map.html` and its fixed sentences, `words.json`, ship with the members. The
 collecting and drawing now in `map.py` is rewritten inside the binary, which cannot count on Python.
 
 **Another company's model** for a member is a setting the person makes, never a default: it sends that
@@ -168,7 +168,8 @@ their folder until the person turns it off.
 
 ## Changes here
 
-- `mc-signature`, new. `mc-splitter`: first word of LEAK CHECK. `mc-diagnostician`: outcomes as `P`
+- `mc-splitter`: first word of LEAK CHECK, and `leaked` among what it receives (done).
+- `mc-signature`, new. `mc-diagnostician`: outcomes as `P`
   and `Q`, each `kills` or `stands`. `mc-falsify`: first word of BRANCH MATCHED. `mc-builder`: a line
   saying whether the map was wrong, and `conventions` among what it receives.
 - `/metaconcert` in Claude Code keeps working without Claustrum, unchanged, until the two have been

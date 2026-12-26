@@ -54,7 +54,7 @@ change. Never write the conversation from memory.
 
 | Member | You pass | Runs when |
 |---|---|---|
-| `mc-splitter` | path of the source, `focus` if any | always, first |
+| `mc-splitter` | path of the source, `focus` if any, `leaked` on a second try | always, first |
 | `mc-explorer` | PROBLEM, CONSTRAINTS | always |
 | `mc-critic` | KIND, PROBLEM, CONSTRAINTS, IDEA | always |
 | `mc-bias-reader` | path of the source | always |
@@ -69,10 +69,9 @@ expect any of them to find. Of IDEA send the numbered lines only, whatever else
 the splitter wrote there. STATUS goes to no reader: whoever knows a proposal came
 from an agent, or was never answered, judges the proposer.
 
-Before sending PROBLEM and CONSTRAINTS, read the splitter's LEAK CHECK. If it says
-the idea could still be guessed, dispatch the splitter once more on the same
-input, saying only that the problem section gave the solution away. Still leaking:
-go on, and put that in the report.
+Before sending PROBLEM and CONSTRAINTS, read the first word of the splitter's LEAK
+CHECK. If it is `LEAK`, dispatch the splitter once more on the same input with
+`leaked: yes` and nothing else about it. Still `LEAK`: go on, the report will say it.
 
 A reader not in this table gets what its own `receives` list names, from the
 splitter's sections or the source.

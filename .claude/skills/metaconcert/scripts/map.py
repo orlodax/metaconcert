@@ -22,43 +22,8 @@ from conversation import find_transcript, rows  # noqa: E402
 READERS = {"mc-explorer": None, "mc-critic": None, "mc-bias-reader": "bends", "mc-verifier": "facts"}
 GROUPS = ("absent", "agent", "touched", "bends", "facts", "other")
 
-WORDS = {
-    "it": {
-        "problem": "Problema", "idea": "Idea", "start": "Parti da", "covered": "Già affrontati",
-        "left": "Che cosa non hai visto", "right": "Dove non regge",
-        "absent": "Non l'avevi considerato", "agent": "L'ha detto solo {agent}",
-        "touched": "L'hai toccato e lasciato lì", "bends": "Il ragionamento si piega",
-        "facts": "Non torna con i fatti", "other": "Altri rilievi",
-        "must": "Perché l'idea regga:",
-        "none": "Questi lettori non hanno trovato niente qui. Non vuol dire che non ci sia niente.",
-        "same": "Due lettori che non si vedevano hanno indicato lo stesso punto: {a} e {b}. "
-                "Sono modelli simili, quindi conta poco e non è una prova.",
-        "close": "Se vuoi, dimmi quali non avevi visto, quali sapevi già, quali sono fuori tema, "
-                 "e quali ti hanno fatto cambiare qualcosa: bastano i nomi, o i pulsanti nella mappa.",
-        "missing": "Manca una parte: {who} non ha risposto.",
-    },
-    "en": {
-        "problem": "Problem", "idea": "Idea", "start": "Start from", "covered": "Already dealt with",
-        "left": "What you did not see", "right": "Where it does not hold",
-        "absent": "You had not considered it", "agent": "Only {agent} said it",
-        "touched": "You touched it and left it there", "bends": "The reasoning bends",
-        "facts": "Does not match the facts", "other": "Other findings",
-        "must": "For the idea to hold:",
-        "none": "These readers found nothing here. That does not mean nothing is there.",
-        "same": "Two readers who could not see each other made the same point: {a} and {b}. "
-                "They are similar models, so it counts for a little and proves nothing.",
-        "close": "If you like, tell me which you had not seen, which you knew, which are beside the point, "
-                 "and which changed something: the names are enough, or the buttons in the map.",
-        "missing": "One part is missing: {who} did not answer.",
-    },
-}
-
-ABOUT_THE_AUTHOR = {  # the text is somebody else's, so nothing on the page says "you"
-    "it": {"left": "Che cosa l'autore non ha visto", "absent": "L'autore non l'ha considerato",
-           "touched": "L'autore l'ha toccato e lasciato lì"},
-    "en": {"left": "What the author did not see", "absent": "The author had not considered it",
-           "touched": "The author touched it and left it there"},
-}
+# The fixed sentences, shared with Claustrum's own version of this script. `author` replaces the ones that say "you" when the text is somebody else's.
+WORDS = json.loads(Path(__file__).with_name("words.json").read_text(encoding="utf-8"))
 
 
 def final_text(entries):
@@ -89,53 +54,136 @@ def outputs_from(folder):
     return {p.stem: p.read_text(encoding="utf-8") for p in sorted(folder.glob("mc-*.md"))}
 
 
+ID = r"[A-Z]\d{1,2}"
+# **E1. claim** - why, **E1.** **claim**, ### E1. claim, E1) claim; with a dash after the id only where the line is set out as a title.
+START = re.compile(rf"^ {{0,3}}(?:[-*+] +)?(?:(?:\#{{1,6}} +)?(\*\*)?({ID})(\*\*)?[.:)](?!\d)|(?:\#{{1,6}} +(\*\*)?|(\*\*))({ID})(\*\*)? *[-–—])(.*)$")
+HEADING = re.compile(rf"^ {{0,3}}#{{2,3}} +[*_]*(?!{ID}\b)([^\n:]+?)[*_ ]*(?::(.*))?$")
+LABEL = re.compile(rf"^[-+|* #_`]*({ID})[\s*_`.,:|()\[\]–—-]+(absent|touched|covered)\b[\s*_`.,:()\[\]–—-]*(?:by +)?(?:the +)?(human|agent)?", re.I)
+CLAIM = re.compile(r"^\W*(K\d{1,3})\b", re.M)
+ASIDE = ("FIRST", "DROPPED", "HOLDS", "NOT CHECKED")  # sections that name findings and hold none
+
+
+def something(text):
+    return not re.fullmatch(r"\W*(?:(?:none|nothing|n/a|no|nessun[oaie]?|niente|nulla)\b\W*)?", text or "", re.I)
+
+
 def sections(text):
-    parts = re.split(r"^### +(.+?) *$", text, flags=re.M)
-    return {parts[i].strip().upper(): parts[i + 1].strip() for i in range(1, len(parts), 2)}
+    """Every section under its heading, upper case; "" is what stands above the first one."""
+    result, title = {"": ""}, ""
+    for line in text.splitlines():
+        hit = HEADING.match(line)
+        if hit:
+            title = hit[1].strip().upper()
+            result[title] = (hit[2] or "").strip()
+        else:
+            result[title] += "\n" + line
+    return {name: body.strip() for name, body in result.items()}
+
+
+def claim_of(rest, bold):
+    """The bold sentence and what follows it; with nothing in bold, the whole line."""
+    rest = rest.strip()
+    if bold and rest.startswith("**"):
+        bold, rest = False, rest[2:].lstrip()
+    if not bold and rest.startswith("**"):
+        bold, rest = True, rest[2:]
+    if bold and "**" in rest:
+        claim, _, after = rest.partition("**")
+        return claim.strip(), after.strip()
+    return rest.strip(" *"), ""
 
 
 def findings_of(text):
     result = {}
     for title, body in sections(text).items():
-        starts = list(re.finditer(r"^(?:[-*] )?\*\*([A-Z]\d+)\. *(.+?)\*\*", body, re.M))
-        for n, hit in enumerate(starts):
-            end = starts[n + 1].start() if n + 1 < len(starts) else len(body)
-            rest = body[hit.end():end].strip()
-            result[hit[1]] = {"claim": hit[2].strip(), "text": re.sub(r"^[-–—] *", "", rest),
-                              "must": title == "MUST BE TRUE"}
+        if title in ASIDE:
+            if title == "FIRST":
+                break
+            continue
+        key = None
+        for line in body.splitlines():
+            hit = START.match(line)
+            if hit:
+                key = hit[2] or hit[6]
+                claim, after = claim_of(hit[8], (hit[1] or hit[4] or hit[5]) and not (hit[3] or hit[7]))
+                result[key] = {"claim": claim, "text": after, "must": title == "MUST BE TRUE"}
+            elif key:
+                result[key]["text"] += "\n" + line
+    for key, item in list(result.items()):
+        text = item["text"].strip()
+        if not item["claim"]:  # alone on the line after its number
+            claim, _, text = text.partition("\n")
+            item["claim"] = claim.strip(" *")
+        item["text"] = re.sub(r"^[-–—] *", "", text.strip())
+        if not item["claim"]:
+            del result[key]
     return result
+
+
+def garbled(text):
+    """True when it names a finding, or starts one, that could not be read."""
+    known, parts = findings_of(text), sections(text)
+    named = re.findall(rf"\b{ID}\b", parts.get("FIRST", ""))
+    letters = {key[0] for key in [*known, *named]}
+    bodies = "\n".join(body for title, body in parts.items() if title not in ASIDE)
+    started = [key for key in re.findall(rf"^\W*({ID})\b", bodies, re.M) if key[0] in letters]
+    return any(key not in known for key in named + started)
 
 
 def coverage_of(text):
-    result = {}
-    body = sections(text).get("COVERAGE", "")
-    heads = list(re.finditer(r"^#### +(.+)$", body, re.M))
-    for n, head in enumerate(heads):
-        words = re.sub(r"[*`,:]", " ", head[1]).split()
-        end = heads[n + 1].start() if n + 1 < len(heads) else len(body)
-        if len(words) > 1:
-            result[words[0].rstrip(".")] = (words[1].lower(), (words[2:] or ["-"])[0].lower(), body[head.end():end].strip())
-    return result
+    result, key = {}, None
+    for line in text.splitlines():
+        hit = LABEL.match(line)
+        if hit:
+            key = hit[1]
+            if key in result and result[key][0] != "covered":
+                key = None  # labelled twice: it keeps the label under which the human will look at it again
+                continue
+            result[key] = (hit[2].lower(), (hit[3] or "-").lower(), "")
+        elif re.match(r"^ {0,3}#{1,6} ", line):
+            key = None
+        elif key:
+            result[key] = (*result[key][:2], f"{result[key][2]}\n{line}".strip("\n"))
+    return {key: (label, who, proof.strip()) for key, (label, who, proof) in result.items()}
+
+
+def checkable(split):
+    """The numbers of the claims somebody else could settle: against sources, and in a repository. A tag nobody can read counts as the first."""
+    text = sections(split).get("CLAIMS", "")
+    public, repo = set(), set()
+    items = [(hit[1], hit.start()) for hit in CLAIM.finditer(text)] or ([("", 0)] if something(text) else [])
+    for n, (claim, start) in enumerate(items):
+        tags = " ".join(re.findall(r"\[[^\[\]\n]*\]", text[start:items[n + 1][1] if n + 1 < len(items) else None]))
+        if re.search(r"\brepo", tags, re.I):
+            repo.add(claim)
+        if re.search(r"\bpub", tags, re.I) or not re.search(r"\b(?:repo|aut)", tags, re.I):
+            public.add(claim)
+    return public, repo
 
 
 def group(kind, label, who):
     if kind in READERS and READERS[kind]:
         return READERS[kind]
-    if label == "touched":
-        return "agent" if who == "agent" else "touched"
-    return label if label in ("absent", "covered") else "other"
+    if label in ("touched", "covered") and who == "agent":
+        return "agent"  # only the human's own words cover a point, whatever the label says
+    return label if label in ("absent", "touched", "covered") else "other"
 
 
 def gather(found):
     coverage = coverage_of(found.get("mc-comparer", ""))
     everything, first = {}, []
-    for kind, text in found.items():
+    for kind in [*(k for k in READERS if k in found), *(k for k in found if k not in READERS)]:
         if kind in ("mc-splitter", "mc-comparer", "mc-mapper"):
             continue
+        text, ids = found[kind], {}
         for key, item in findings_of(text).items():
-            label, who, proof = coverage.get(key, ("", "-", ""))
-            everything[key] = {**item, "group": group(kind, label, who), "proof": proof}
-        first += [k for k in re.findall(r"\b[A-Z]\d+\b", sections(text).get("FIRST", "")) if k in everything][:1]
+            # Two readers can use the same letter; the comparer's label belongs to the one that used it first.
+            ids[key], n = key, 2
+            while ids[key] in everything:
+                ids[key], n = f"{key}-{n}", n + 1
+            label, who, proof = coverage.get(key, ("", "-", "")) if ids[key] == key else ("", "-", "")
+            everything[ids[key]] = {**item, "reader": kind, "group": group(kind, label, who), "proof": proof}
+        first += [ids[k] for k in re.findall(rf"\b{ID}\b", sections(text).get("FIRST", "")) if k in ids][:1]
     return everything, [k for k in first if everything[k]["group"] != "covered"]
 
 
@@ -144,16 +192,13 @@ def collect(found):
     blocks = [f"### {name}\n{split[name]}" for name in ("PROBLEM", "IDEA", "STATUS", "REASONS") if split.get(name)]
     everything, _ = gather(found)
     blocks.append("### FINDINGS")
-    for kind, text in found.items():
-        for key in findings_of(text) if kind not in ("mc-splitter", "mc-comparer", "mc-mapper") else ():
-            item = everything[key]
-            blocks.append(f"**{key}. {item['claim']}** (reader: {kind[3:]}{', condition' if item['must'] else ''})\n{item['text']}\n{item['proof']}".strip())
+    for key, item in everything.items():
+        blocks.append(f"**{key}. {item['claim']}** (reader: {item['reader'][3:]}{', condition' if item['must'] else ''})\n{item['text']}\n{item['proof']}".strip())
     return "\n\n".join(blocks) + "\n"
 
 
 def drawn(found, everything):
-    text = sections(found.get("mc-mapper", "")).get("MAP", "")
-    hit = re.search(r"\{.*\}", text, re.S)
+    hit = re.search(r"\{.*\}", found.get("mc-mapper", ""), re.S)
     if not hit:
         sys.exit("mc-mapper returned no map: run it again, or write the report without one")
     plan = json.loads(hit[0])
@@ -164,7 +209,8 @@ def drawn(found, everything):
             print(f"warning: the map left out or misplaced {key}", file=sys.stderr)
         item["name"] = given.get("name") or item["claim"]
         item["step"] = given["step"] if given.get("step") in steps else plan["steps"][0]["id"]
-    plan["same"] = [p for p in plan.get("same") or [] if len(p) == 2 and all(k in everything for k in p)]
+    plan["same"] = [p for p in plan.get("same") or [] if len(p) == 2 and all(k in everything for k in p)
+                    and everything[p[0]]["reader"] != everything[p[1]]["reader"]]
     return plan
 
 
@@ -180,18 +226,50 @@ def clean(text):
     return "\n".join(lines).strip()
 
 
-def report(plan, everything, first, words, agent):
+def gaps(found, everything, words):
+    """What this run could not say: sentences about the whole, sentences for one heading, and whether an empty "not considered" means anything."""
+    whole, under = [], {"bends": [], "facts": []}
+    add = lambda kind, text: under[READERS[kind]].append(text) if READERS.get(kind) else whole.append(text)
+    public, repo = checkable(found.get("mc-splitter", ""))
+    split = sections(found.get("mc-splitter", ""))
+    for kind in READERS:
+        text = found.get(kind, "")
+        own, parts, spoiled = [i for i in everything.values() if i["reader"] == kind], sections(text), garbled(text)
+        listed = set(re.findall(r"\bK\d{1,3}\b", parts.get("NOT CHECKED", "")))
+        left = bool(listed & (public | repo)) if listed else something(parts.get("NOT CHECKED"))
+        answered = own or (any(title and title not in ASIDE for title in parts) and not (left and not something(parts.get("HOLDS"))))
+        if spoiled:
+            add(kind, words["unread"])
+        elif kind == "mc-verifier" and not text and split.get("CLAIMS") and not public:
+            under["facts"].append(words["norepo" if repo else "uncheckable"])
+        elif not answered:
+            add(kind, words["missing"][kind])
+        elif left:
+            under["facts"].append(words["unchecked"])
+    blind = [k for k, i in everything.items() if not READERS.get(i["reader"])]
+    labelled = coverage_of(found.get("mc-comparer", ""))
+    if blind and not any(k in labelled for k in blind):
+        whole.append(words["missing"]["mc-comparer"])
+    if any(re.match(r"\W*LEAK\b", text) for text in (split.get("LEAK CHECK", ""), found.get("mc-explorer", ""))):
+        whole.append(words["leaked"])
+    return whole, under, bool(blind) and all(k in labelled for k in blind)
+
+
+def report(plan, everything, first, words, agent, whole, under, compared):
     name = lambda k: everything[k]["name"]
     out = [f"## Metaconcert · {plan['title']}", "",
            f"**{words['problem']}:** {plan['steps'][0]['text']}", "", f"**{words['idea']}:** {plan['idea']}", ""]
+    for text in whole:
+        out += [text, ""]
     if first:
         out += [f"**{words['start']}:** " + "; ".join(name(k) for k in first), ""]
     for key in GROUPS:
         members = [k for k, i in everything.items() if i["group"] == key]
-        if key in ("agent", "other") and not members:
-            continue
+        if not members and (key in ("agent", "other") or key in ("absent", "touched") and not compared):
+            continue  # an empty "not considered" when nothing was compared would say the opposite of what happened
         out.append(f"### {words[key].format(agent=agent)}")
-        out += [f"- **{name(k)}{'' if name(k)[-1] in '?!.' else '.'}** {everything[k]['claim']}" for k in members] or [words["none"]]
+        out += [f"- **{name(k)}{'' if name(k)[-1] in '?!.' else '.'}** {everything[k]['claim']}" for k in members]
+        out += under.get(key) or ([] if members else [words["none"]])
         out.append("")
     for a, b in plan["same"]:
         out += [words["same"].format(a=f"«{name(a)}»", b=f"«{name(b)}»"), ""]
@@ -227,14 +305,15 @@ def main():
         return
 
     lang = args.lang[:2].lower() if args.lang[:2].lower() in WORDS else "en"
-    words = {**WORDS[lang], **(ABOUT_THE_AUTHOR[lang] if args.not_mine else {})}
+    words = {**WORDS[lang], **(WORDS[lang]["author"] if args.not_mine else {})}
+    whole, under, compared = gaps(found, everything, words)
     plan = drawn(found, everything)
     for item in everything.values():
         if item["must"]:
             item["claim"] = f"{words['must']} {item['claim'][:1].lower()}{item['claim'][1:]}"
         item["text"], item["proof"] = clean(item["text"]), clean(item["proof"])
-    page = {**plan, "items": everything, "first": first, "agent": args.agent_name, "lang": lang,
-            "titles": {k: words[k].format(agent=args.agent_name) for k in ("left", "right", "covered", *GROUPS)}}
+    page = {**plan, "items": everything, "first": first, "agent": args.agent_name, "lang": lang, "notes": [*whole, *under["bends"], *under["facts"]],
+            "titles": {k: words[k].format(agent=args.agent_name) for k in ("left", "right", "covered", *GROUPS, *(("you", "open", "taken") if args.not_mine else ()))}}
     now = datetime.datetime.now()
     out = args.out or Path.home() / ".metaconcert" / "maps" / f"{now:%Y-%m-%d-%H%M}.html"
     out.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -242,10 +321,7 @@ def main():
     out.write_text(template.replace("__DATA__", json.dumps(page, ensure_ascii=False).replace("<", "\\u003c")), encoding="utf-8")
     out.chmod(0o600)
     print(f"{out}\n")
-    for kind in READERS:
-        if kind not in found:
-            print(words["missing"].format(who=kind) + "\n")
-    print(report(plan, everything, first, words, args.agent_name))
+    print(report(plan, everything, first, words, args.agent_name, whole, under, compared))
 
 
 if __name__ == "__main__":
