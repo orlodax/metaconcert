@@ -171,14 +171,28 @@ with `--live`, which also takes readers that did not run again in the last pass.
 the map. Append one row to
 `~/.metaconcert/reasoning.md` (create it with its header if missing). It lives
 outside any repository because the material is often private and because members
-can read the tree. No quotes, no names: counts and a neutral subject.
+can read the tree. No quotes, no names: counts, and as subject `map` with the name of the
+map's file without `.html`, then a neutral word or two.
 
     | date | kind | subject | members run | absent / agent only / touched / covered | marks | not matching | leak | not seen | known | beside | changed something | later |
 
-The last five come from the human; `-` where they said nothing. `later` is for when
+The last five come from the human; `-` until they say. `later` is for when
 they come back: the change was right, was wrong, or a problem nobody had raised. **`not seen`
 findings that changed something** are the one number that says whether this works.
 A run where everything was `known` or `beside the point` is a result too: record it.
+
+**When they mark the findings** - in words, or with the text the map's button copies, in this
+chat or in a new one days later:
+
+- Write the numbers in the row of that map, in `not seen`, `known`, `beside` and `changed
+  something`, and touch nothing else in the file. The copied text ends with the row and the
+  numbers; from words, count them. `changed something` also says how many of those they had not
+  seen: `2 (1 not seen)`. Marks sent again for the same map replace the earlier ones.
+- No row names that map: use the one of its date, if it is the only one. Otherwise say that there
+  is none, and write nothing.
+- Say in one line what you recorded. Then go on from the findings they had not seen, or that
+  changed something, as in any conversation. Do not argue for the ones they set aside, and do not
+  ask about the ones they left unmarked.
 
 ## WHAT IT CANNOT DO
 

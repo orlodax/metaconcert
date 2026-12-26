@@ -17,6 +17,8 @@ is worthless here by construction. Say so if pressed.
 - **An idea, a plan, a decision, this conversation, what the human is about to say,
   any document** -> the reasoning path, which is what this skill is for: read
   `reasoning.md` in this skill's folder and follow it INSTEAD of the rest of this file.
+- **Marks on a map** (a text that starts "My marks on the Metaconcert map", or the same in
+  the human's language) -> nothing to run: "When they mark the findings", in `reasoning.md`.
 - **Something is broken and the cause is unknown** (a symptom, a failing run, a
   filed defect to resolve) -> the diagnosis path: the rest of this file. It is older
   and kept as it was. When you print the plan, say in one line that a plain request

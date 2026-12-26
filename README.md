@@ -76,7 +76,9 @@ reasons, because each reader must be denied something different:
 
 You get a page to look at: your steps in the middle, what you did not see on one
 side, where it does not hold on the other. Click a finding for its text and quotes,
-mark it, and copy your marks back into the chat. The page stays on your machine, in
+mark it, and copy your marks back into the chat: the agent goes on from there, and notes in
+`~/.metaconcert/reasoning.md` how many you had not seen and how many changed something. That count is the
+only thing that says whether this is worth it to you. The page stays on your machine, in
 `~/.metaconcert/maps/`.
 
 The rules behind it:

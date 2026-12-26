@@ -7,41 +7,39 @@
 <title>Metaconcert: maps of well-known texts</title>
 <meta name="description" content="What the authors of famous texts did not consider, and where their reasoning bends, drawn by Metaconcert.">
 <style>
-/* Claustrum's look: its terminal splash and the cover of newsletter 008. Green is the
-   reasoning itself; every other colour is a kind of finding. */
+/* The look of the maps it leads to: sage is the reasoning itself, every other colour a kind of finding. */
 :root{
-  --bg:#05070a; --panel:#0b1118; --line:#153826; --line-hi:#1f6a3f;
-  --ink:#b9c8bd; --ink-hi:#e6f2e8; --quiet:#86a091; --g:#39ff88; --g-2:#21c55d; --g-dim:#0f3d24;
-  --absent:#ff6b6b; --agent:#5fd7ff; --touched:#b9a3ff; --bends:#ffb454; --facts:#ff8ad4; --other:#b9c8bd;
-  --mono:"JetBrains Mono","JetBrainsMono NF","JetBrainsMono Nerd Font",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#1a1d1f; --panel:#22272a; --line:#353c40; --line-hi:#4c555a;
+  --ink:#b7bfc2; --ink-hi:#e0e5e6; --quiet:#929ca0; --g:#98c5a8; --g-2:#6d957b;
+  --absent:#dd998e; --agent:#90b9ce; --touched:#b3aad8; --bends:#d7b480; --facts:#d49fbc; --other:#b7bfc2;
+  --sans:"Inter Variable",Inter,"Adwaita Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
 }
 *{box-sizing:border-box}
-html{background:var(--bg);color:var(--ink);font:15px/1.55 var(--mono);-webkit-font-smoothing:antialiased}
-body{margin:0 auto;max-width:1060px;padding:36px 24px 96px}
-h1{font-size:clamp(1.35rem,2.7vw,2rem);line-height:1.25;color:var(--g);text-shadow:0 0 10px rgba(57,255,136,.35);margin:0 0 14px;text-wrap:balance}
-h1 span{color:var(--g-2);font-weight:400}
-.lead{max-width:74ch;color:var(--ink-hi);margin:0 0 12px}
-.note{max-width:74ch;color:var(--quiet);margin:0 0 12px}
+html{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:1060px;padding:48px 28px 96px}
+h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;font-weight:640;letter-spacing:-.022em;color:var(--ink-hi);margin:0 0 16px;text-wrap:balance}
+.lead{max-width:68ch;font-size:1.06rem;margin:0 0 14px}
+.note{max-width:72ch;color:var(--quiet);margin:0 0 12px}
 a{color:var(--g);text-underline-offset:3px}
-:focus-visible{outline:1px solid var(--g);outline-offset:3px}
-ol{list-style:none;margin:36px 0;padding:0}
-ol>li{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:0 56px;align-items:center;padding-bottom:34px}
-ol>li:not(:last-child)::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1.5px;background:var(--g);box-shadow:0 0 6px rgba(57,255,136,.55)}
-.step{position:relative;display:block;background:var(--panel);border:1px solid var(--g-2);padding:15px 18px;color:var(--ink);text-decoration:none}
-.step:hover{border-color:var(--g);background:#0d1620}
-.step h2{font-size:1.05rem;line-height:1.35;color:var(--ink-hi);margin:0 0 3px;text-wrap:balance}
-.step p{margin:0 0 8px;font-size:.87rem}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+ol{list-style:none;margin:44px 0;padding:0}
+ol>li{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:0 56px;align-items:center;padding-bottom:36px}
+ol>li:not(:last-child)::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:var(--g-2)}
+.step{position:relative;display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px;color:var(--ink);text-decoration:none}
+.step:hover{border-color:var(--g-2)}
+.step h2{font-size:1.12rem;line-height:1.3;font-weight:620;letter-spacing:-.01em;color:var(--ink-hi);margin:0 0 3px;text-wrap:balance}
+.step p{margin:0 0 8px;font-size:.92rem}
 .step .by{color:var(--agent)}
 .step .count{margin:0;color:var(--quiet)}
-.side{font-size:.87rem}
+.side{font-size:.92rem}
 .side p{margin:0;color:var(--quiet)}
-.side ul{list-style:none;margin:4px 0 8px;padding:0}
-.side ul li{color:var(--ink-hi);padding:2px 0 2px 12px;border-left:2px solid var(--c);margin:4px 0}
-@media (max-width:760px){body{padding:24px 16px 64px}ol>li{display:block}.side{position:relative;background:var(--bg);margin:0 0 0 34px;padding:12px 0 0 16px}ol>li:not(:last-child)::before{left:18px}}
+.side ul{list-style:none;margin:6px 0 10px;padding:0}
+.side ul li{color:var(--ink-hi);padding:1px 0 1px 12px;border-left:2px solid var(--c);margin:6px 0}
+@media (max-width:760px){body{padding:28px 16px 64px}ol>li{display:block}.side{position:relative;background:var(--bg);margin:0 0 0 34px;padding:12px 0 0 16px}ol>li:not(:last-child)::before{left:18px}}
 </style>
 </head>
 <body>
-<h1><span aria-hidden="true">$ </span>What they did not see</h1>
+<h1>What they did not see</h1>
 <p class="lead">Metaconcert reads a text through several agents that each lack something: one does not know there is an idea, one does not know why its author believes in it, one reads as if it had already gone badly. A program puts what they find on a map. Below, an invented plan and four well-known texts, from the least to the most fought over.</p>
 <p class="note">A map does not say who is right. The last two disagree about nearly everything, and get the same treatment.</p>
 <p class="note">This is a showcase, not proof: a model has already read these texts, and what was written against them. What it is worth was measured with a <a href="https://github.com/orlodax/metaconcert/blob/main/benchmark/PROTOCOL.md">blind test on plans nobody had seen</a>. Each map is the first one the published version made of that text, untouched.</p>

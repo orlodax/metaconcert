@@ -316,10 +316,11 @@ def main():
         if item["must"]:
             item["claim"] = f"{words['must']} {item['claim'][:1].lower()}{item['claim'][1:]}"
         item["text"], item["proof"] = clean(item["text"]), clean(item["proof"])
-    page = {**plan, "items": everything, "first": first, "agent": args.agent_name, "lang": lang, "notes": [*whole, *under["bends"], *under["facts"]],
+    now, maps = datetime.datetime.now(), Path.home() / ".metaconcert" / "maps"
+    names = (f"{now:%Y-%m-%d-%H%M}{n}.html" for n in ("", *(f"-{i}" for i in range(2, 100))))  # never over another map of the same minute
+    out = args.out or next(maps / name for name in names if not (maps / name).exists())
+    page = {**plan, "map": out.stem, "items": everything, "first": first, "agent": args.agent_name, "lang": lang, "notes": [*whole, *under["bends"], *under["facts"]],
             "titles": {k: words[k].format(agent=args.agent_name) for k in ("left", "right", "covered", *GROUPS, *(("you", "open", "taken") if args.not_mine else ()))}}
-    now = datetime.datetime.now()
-    out = args.out or Path.home() / ".metaconcert" / "maps" / f"{now:%Y-%m-%d-%H%M}.html"
     out.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     template = Path(__file__).with_name("map.html").read_text(encoding="utf-8")
     out.write_text(template.replace("__DATA__", json.dumps(page, ensure_ascii=False).replace("<", "\\u003c")), encoding="utf-8")
