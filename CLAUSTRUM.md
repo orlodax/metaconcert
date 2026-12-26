@@ -58,14 +58,17 @@ Each `mc-*` file already declares `receives`, `never` and `produces`. The progra
 builds the message from `receives` only.
 
 - **Named pieces.** A piece is a section of a member's output, cut at its heading and copied as is. A
-  heading the member's file does not declare goes to nobody. A member whose pieces are not named like
-  its headings says which is which in a `sections` line.
+  heading the member's file does not declare goes to nobody, and so does what follows a line that only
+  looks like a heading. An answer whose sections cannot be told apart for sure is refused whole. A
+  member whose pieces are not named like its headings says which is which in a `sections` line.
   There is no code path that adds a sentence, so there is nothing to forget to leave out.
 - **Held pieces** (`quarantine`, `human-estimate`, `model-delta`) are stored apart. No member can be
   given one, whatever its file says. A member that asks for one, or whose `receives` and `never`
   overlap, is refused before the run starts.
 - **A check on the way out.** Before a message leaves it is searched for long passages copied from
-  what is withheld. This catches copies, not paraphrases, and the receipt says so.
+  what is withheld. This catches copies, not paraphrases, and the receipt says so. On the diagnosis
+  path the person must be able to look and go on: an error message quoted both as a fact and inside a
+  hunch is a copy too.
 - **A receipt per member:** which pieces it got, their size and hash, model, time, cost.
 
 The director's remaining judgements, and what happens to each:
