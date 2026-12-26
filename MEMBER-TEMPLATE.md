@@ -19,6 +19,8 @@ model: sonnet
     receives:  <artifact names, comma separated>
     never:     <artifact names this member must never see>
     produces:  <artifact name>
+    sections:  <only when it produces several and a name is not its heading:
+               artifact = HEADING, HEADING; artifact = HEADING>
     model:     <rationale for the model choice>
 
 The director parses this block to build the run plan. It is the contract. If

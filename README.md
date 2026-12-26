@@ -162,6 +162,8 @@ own transcript word for word instead of having the agent retell it.
   limits of that mapping
 - `INTEGRATION.md` — how to run it, when not to, and how to borrow the agents a
   repository already has
+- `CLAUSTRUM.md` — the design for running both paths as a Claustrum command, where a
+  program and not an agent decides what each member receives
 - `MEMBER-TEMPLATE.md` — adding a member or a domain without editing the skill
 
 ## When not to use it

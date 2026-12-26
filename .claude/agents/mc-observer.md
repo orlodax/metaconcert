@@ -12,6 +12,8 @@ model: sonnet
     receives:  raw-report, referenced-files
     never:     quarantine (this member is the producer; it holds the split but passes it to no one)
     produces:  symptom-brief, quarantine
+    sections:  symptom-brief = OBSERVED, REPRODUCTION, ENVIRONMENT, CONSTRAINTS, MISSING;
+               quarantine = QUARANTINED
     model:     sonnet
 
 The director parses this block to build the run plan. It is the contract. If
