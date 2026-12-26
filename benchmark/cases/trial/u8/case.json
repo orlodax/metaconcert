@@ -1,0 +1,34 @@
+{
+ "field": "a call centre, help desk or back office",
+ "form": "a memo to the management",
+ "real_case": "US Forest Service, centralisation of personnel, budget and finance, and IT support into national service centres with self-service systems and help desks (personnel and finance in Albuquerque, New Mexico), from the early to mid 2000s. The US Government Accountability Office report GAO-11-769 (August 2011) found widespread, largely negative effects on field staff and could not confirm the expected savings. Personnel staffing passed 650 full-time equivalents against fewer than 400 first projected. I read the report through its accessible text version. The memo moves the case to a fictional Portuguese care-home group; all its names and figures are invented.",
+ "causes": [
+  {
+   "cause": "A home manager uses many portal procedures perhaps once a year, so each time must relearn the form, terms and changed steps, spending hours on what a practised clerk did quickly.",
+   "source": "https://www.gao.gov/assets/a322744.html",
+   "suspected_from": "The memo gives managers a long list of different procedures after a half-day course. Anyone who has used a corporate system only occasionally would ask how often one manager does each task and what is remembered by then."
+  },
+  {
+   "cause": "Clerks in the homes also helped managers informally with supervisory paperwork, such as tracking staff performance; when their posts close, that help disappears and the work falls on managers.",
+   "source": "https://www.gao.gov/assets/a322744.html",
+   "suspected_from": "Local assistants usually do more than their job description says. When 71 such posts close, an experienced reader asks what else these people do all day and who will do it afterwards."
+  },
+  {
+   "cause": "The help desk takes requests in order of arrival, so a home that urgently needs a night carer's contract waits behind routine changes, and its manager cannot move it forward.",
+   "source": "https://www.gao.gov/assets/a322744.html",
+   "suspected_from": "The memo gives average times and a request number but no rule for urgency. Anyone who has run a shared queue knows some cases cannot wait and asks who may put one first."
+  },
+  {
+   "cause": "Some finance work needs someone on site, such as handling cash or unusual shared-utility arrangements; it stays in the homes, which hire administrators again and erode the savings.",
+   "source": "https://www.gao.gov/assets/a322744.html",
+   "suspected_from": "The savings assume every local post disappears. People who have seen centralisations know some tasks depend on presence or local knowledge, and would ask for a list of what remains and who is paid to do it."
+  },
+  {
+   "cause": "Callers reach a different agent each time, who knows neither the home nor the earlier conversation, so managers explain the problem again from the beginning and cases drag on.",
+   "source": "https://www.gao.gov/assets/a322744.html",
+   "suspected_from": "Every customer of a large help desk has met this. The memo promises fast answering and a tracking number but names nobody who stays with a case, so a reader could ask who owns it until it is solved."
+  }
+ ],
+ "dropped": 1,
+ "revisions": 2
+}

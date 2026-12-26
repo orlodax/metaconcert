@@ -1,0 +1,39 @@
+{
+ "field": "a sports club or public pool",
+ "form": "a plan for the members' meeting",
+ "real_case": "JACKPOT, a sports-club exercise programme in Styria, Austria. Study participants were recruited from October 2015 to February 2017. Inactive adults aged 30 to 65 on a health-resort stay received counselling and a coupon for 12 free sessions at a local sports club; continuing cost €80 per semester. It is a documented disappointment rather than a collapse. About half of those given the coupon never attended (90 of 183 came at least once in the process evaluation). Only 17% of health resorts' equivalents aside, the evaluation found that just 17 of 39 resorts delivered the starter package to at least 75% of participants. Only 17 of 85 attenders continued for another half-year after the free sessions. Activity rose at four months, but at twelve months there was no significant advantage over the comparison group. Sources, both peer-reviewed and opened as web pages: the 2018 process evaluation (https://www.mdpi.com/1660-4601/15/1/134/htm) and the 2019 effectiveness study (https://www.mdpi.com/1660-4601/16/13/2362/htm), both in IJERPH. The authors offer some of the causes as possible explanations, not proven ones; this is marked under each cause. The text moves the case to a cookery society in Nova Scotia, with invented names and figures.",
+ "causes": [
+  {
+   "cause": "The envelope depends on busy centre staff who were never properly briefed and decide for themselves whether, when and how to present it, so many suitable patients leave without it or without understanding it.",
+   "source": "https://www.mdpi.com/1660-4601/15/1/134/htm",
+   "suspected_from": "The directors have agreed, but the plan never says who hands over the envelope or how those staff learn about it. Anyone who has relied on another organisation's front line would ask. In the source, 17 of 39 resorts reached at least 75% of participants, 11 of 51 recruited nobody, and the briefing was judged insufficient."
+  },
+  {
+   "cause": "After the tenth free session people must start paying to stay with the society, and most stop there, so the habit and the hoped-for lasting place end with the voucher.",
+   "source": "https://www.mdpi.com/1660-4601/16/13/2362/htm",
+   "suspected_from": "The plan promises free sessions and hopes for a lasting place, but is silent on week eleven and its price. Free-trial schemes commonly lose people at that point. In the source, 17 of 85 attenders continued once a fee applied; the authors report the drop but do not prove that the fee caused it."
+  },
+  {
+   "cause": "Each kitchen runs only two groups, at whatever hours suit the kitchen and instructor, so people whose work or family commitments clash with both cannot use their voucher or soon drop out.",
+   "source": "https://www.mdpi.com/1660-4601/15/1/134/htm",
+   "suspected_from": "The plan counts groups and places but never gives a day or an hour. Anyone who has run classes for working adults would ask for the timetable first. The source names two weekly sessions at possibly inconvenient times as a likely limit, and lack of time was the most frequent recorded reason for dropping out."
+  },
+  {
+   "cause": "Instructors confident with recipes shorten or skip the closing conversation on planning meals, because the manual and training weekend give them little on how to lead it, so habits at home hardly change.",
+   "source": "https://www.mdpi.com/1660-4601/15/1/134/htm",
+   "suspected_from": "The manual's listed contents are recipes, quantities, shopping lists and timings, with nothing for the conversation. Experienced trainers know that practical teachers drop the soft part when time is short. In the source, 7 of 13 instructors gave time to behaviour change; the authors suspect thin guidance and a two-day course."
+  },
+  {
+   "cause": "Participants are recruited because they are ill; when their health worsens they miss sessions, and with no way to pause or rejoin a fixed ten-week course they are lost.",
+   "source": "https://www.mdpi.com/1660-4601/15/1/134/htm",
+   "suspected_from": "Everyone enrolled comes from a clinic, yet the plan treats ten consecutive weeks as normal and does not mention interruptions. Anyone who has run groups for patients would ask. In the source, poor health was the second most common recorded reason for dropping out (5 of 16); the lack of a way back is my inference."
+  },
+  {
+   "cause": "Two dishes, a shared meal, clearing up and a discussion make a long, demanding session for people who hardly cook, and those doubting they can manage it never start or soon withdraw.",
+   "source": "https://www.mdpi.com/1660-4601/15/1/134/htm",
+   "suspected_from": "The plan lists everything in a session but never its length, nor an easier first step for beginners. Anyone who has introduced novices to an activity would ask how the first visit feels. The source's authors speculate that some participants lacked the confidence to handle a full 90-minute session."
+  }
+ ],
+ "dropped": 0,
+ "revisions": 2
+}

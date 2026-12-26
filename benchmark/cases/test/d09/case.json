@@ -1,0 +1,34 @@
+{
+ "field": "water, sanitation or stoves in poor villages",
+ "form": "a grant application",
+ "real_case": "The Patsari improved wood-stove programme in six Purepecha communities in Michoacán, Mexico. Stoves were built in kitchens in 2005-2006 as part of a randomised community trial. Use peaked at about 70% four months after installation and fell to 55% by month eight. In 2012, of 257 participants, 15.5% still used the stove, 15.5% kept it unused and 69% had dismantled it. The evaluation is a peer-reviewed qualitative study made eight years after the intervention, published in PLOS ONE in 2018 (pone.0193238, PMC5821362). I read it through a web tool that returned excerpts and summaries, not the full page.",
+ "causes": [
+  {
+   "cause": "The stove is a fixed structure, but families rearrange their homes: when a son marries or a bedroom is needed, the kitchen is moved or converted and the stove is broken up.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5821362/",
+   "suspected_from": "The plan builds something permanent inside small homes and never says how rooms are used over the years. Anyone who knows extended-family housing could ask what happens to it when the household grows, splits or rebuilds."
+  },
+  {
+   "cause": "Households are registered through mothers' groups, yet husbands and fathers-in-law control the house; where they disapprove, or want meals cooked the old way, the stove is abandoned or destroyed.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5821362/",
+   "suspected_from": "Sign-up runs only through women, while the project alters a building. A person used to household programmes would ask who owns the house, who must agree, and whether anyone has spoken to them."
+  },
+  {
+   "cause": "The insulated firebox takes only small, dry pieces, whereas the open hearth burned green wood and whole logs; homes without a hatchet or someone to split wood return to the hearth.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5821362/",
+   "suspected_from": "The text gives the kilos of wood saved but not the form the wood must take. Efficient stoves commonly need prepared fuel, so one could ask who cuts and dries it, and with what tool."
+  },
+  {
+   "cause": "Many kitchens are flimsy shelters: rain comes in down the chimney, roofs collapse onto the stove and the stand rots, ruining a clay body that needed a sound, dry room first.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5821362/",
+   "suspected_from": "The plan describes the stove closely and the kitchen hardly at all. Someone with building experience would ask about the state of the roofs, how the chimney opening is sealed, and whether any kitchens are unfit."
+  },
+  {
+   "cause": "Women make flatbread sitting or kneeling at floor level, often in large batches for extended families and feasts; the raised stove makes them stand and cannot handle the quantity.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5821362/",
+   "suspected_from": "The test reports wood, smoke and evenly browned bread, but not how cooks work or what they cook for feasts. Anyone who has seen a kitchen tool rejected would ask about posture, batch size and big occasions."
+  }
+ ],
+ "dropped": 1,
+ "revisions": 2
+}

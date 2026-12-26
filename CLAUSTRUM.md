@@ -27,7 +27,8 @@ question.
 
 ## The two paths
 
-    reasoning    split -> explorer, critic, bias reader, verifier -> compare -> draw -> report
+    reasoning    split -> explorer, critic, precedent, premortem, ordinary day, groundwork,
+                 bias reader, verifier -> compare -> draw -> report
 
     diagnosis    [start] -> intake -> map -> hypotheses, forecast -> [divergence] -> test
                  -> criteria -> [open questions] -> build -> attack -> [reconcile] -> ledger
@@ -171,7 +172,9 @@ their folder until the person turns it off.
 - `mc-splitter`: first word of LEAK CHECK, and `leaked` among what it receives (done).
 - `mc-signature`, new. `mc-diagnostician`: outcomes as `P`
   and `Q`, each `kills` or `stands`. `mc-falsify`: first word of BRANCH MATCHED. `mc-builder`: a line
-  saying whether the map was wrong, and `conventions` among what it receives.
+  saying whether the map was wrong, and `conventions` among what it receives (done).
+- `mc-precedent`, `mc-premortem`, `mc-ordinary-day`, `mc-groundwork`, new, after the first trial against a plain
+  request (`benchmark/PROTOCOL.md`). A member may ask for an `effort` (done).
 - `/metaconcert` in Claude Code keeps working without Claustrum, unchanged, until the two have been
   compared on the same inputs. Whether the skill then always goes through Claustrum is decided on
   that comparison.

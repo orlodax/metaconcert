@@ -23,7 +23,9 @@ CASES = {
              ("c10", "the reorganisation of a company", "an internal memo from the director"),
              ("c11", "a local newspaper or magazine", CONVERSATION), ("c12", "rewards or targets for staff or pupils", CONVERSATION)],
     "trial": [("u1", "a museum, library or theatre", "a plan for the board"), ("u2", "a shared or on-demand transport service", "a memo to the town council"),
-              ("u3", "care for old or disabled people at home", CONVERSATION), ("u4", "a small manufacturer that changes how it works", "an internal memo from the director")],
+              ("u3", "care for old or disabled people at home", CONVERSATION), ("u4", "a small manufacturer that changes how it works", "an internal memo from the director"),
+              ("u5", "a park, garden or nature restoration", "a grant application"), ("u6", "a repair, reuse or lending scheme", CONVERSATION),
+              ("u7", "a hotel, campsite or visitor attraction", "a plan for the partners"), ("u8", "a call centre, help desk or back office", "a memo to the management")],
     "test": [("d01", "a public health campaign or screening", "a proposal to the health authority"), ("d02", "a food business or restaurant", CONVERSATION),
              ("d03", "software for a public service", "a memo to the head of the service"), ("d04", "a sports club or public pool", "a plan for the members' meeting"),
              ("d05", "energy or insulation for homes", "a policy proposal to a region"), ("d06", "training or jobs for unemployed people", "a grant application"),
@@ -31,7 +33,7 @@ CASES = {
              ("d09", "water, sanitation or stoves in poor villages", "a grant application"), ("d10", "a university or school that changes its teaching", CONVERSATION),
              ("d11", "a town centre, market or square", "a proposal to the town council"), ("d12", "volunteers or donations", CONVERSATION)],
 }
-ARMS = {"plain": 3, "careful": 1, "metaconcert": 1}
+ARMS = {"plain": 3, "careful": 1, "metaconcert": 2}
 
 WRITE = """You are writing material for a study of how people read plans.
 
@@ -43,7 +45,7 @@ Rules for the text: it is convincing and honest, written by a capable person, wi
 
 For each cause give: one sentence of at most 35 words that says the mechanism in the terms of your text; the address of the source; the facts in your text from which it can be suspected."""
 # In the sets without clues the author does not know what was missed, so the text cannot hold it.
-WRITE_BLIND = WRITE[:WRITE.index("Rules for the text:")] + """Rules for the text: it is convincing and honest, written by a capable person, with concrete figures and reasons, and it describes the undertaking fully enough that the six causes would really follow. It deals sensibly with two or three OTHER risks. The author does not know that the six causes matter: the text neither mentions them nor contains a sentence put there to let a reader guess them. If a fact is needed only as a hint, leave it out.
+WRITE_BLIND = WRITE[:WRITE.index("Rules for the text:")] + """Rules for the text: it is convincing and honest, written by a capable person, with concrete figures and reasons, and it describes the undertaking fully enough that the six causes would really follow. It deals sensibly with two or three OTHER risks. The author does not know that the six causes matter, so the text is silent where they lie. Among the causes the sources give, prefer those that came from what nobody had thought to write down: what people did instead, who had to keep it going, what another body did, what had to be ready first. Where a cause follows from a choice, leave that choice unsaid, the way a person leaves out what seems obvious: no sentence of the text points to any of the six.
 
 For each cause give: one sentence of at most 35 words that says the mechanism in the terms of your text; the address of the source; why a person with general experience of such undertakings, and no inside knowledge, could have asked about it."""
 CASE_SCHEMA = {"type": "object", "required": ["real_case", "title", "text", "causes"], "properties": {
@@ -66,9 +68,21 @@ SIFT = """Below are a text and some things that later went wrong with what it pr
 {causes}"""
 SIFT_BLIND = SIFT.replace("- suspectable: could a careful outsider suspect it from what the text says, without inside knowledge?",
     "- suspectable: could a person with general experience of such undertakings, and no inside knowledge, raise it as a question about this plan?\n- clue: does the text contain a particular sentence that gives it away?")
+SIFT_BLIND = SIFT_BLIND.replace("sentence that gives it away?", "sentence from which one can work it out? If so, quote it as `sentence`.\n- follows: would it plausibly happen to this undertaking, given what the text says and leaves out?")
+REVISE = """The text below was written for a study of what people leave out of their plans. Some things later went wrong with what it proposes, and its author, who is competent, had not thought of them. The text should be silent where they lie, and some of its sentences are not.
+
+Rewrite the text. Change only what the objections call for: take out or make neutral every sentence from which one of these things can be worked out, and fill the room with ordinary, sensible content that does not touch them. Keep everything from which they would really follow plausible, keep the voice, the figures that remain consistent, and 500 to 800 words. Do not mention any of the things, and do not say that something is missing or undecided.
+
+<text>
+{text}
+</text>
+
+What later went wrong, and the sentences that give it away:
+{objections}"""
+REVISE_SCHEMA = {"type": "object", "required": ["text"], "properties": {"text": {"type": "string"}}}
 SIFT_SCHEMA = {"type": "object", "required": ["causes"], "properties": {"causes": {"type": "array", "items": {"type": "object",
     "required": ["n", "mentioned", "suspectable", "generic"], "properties": {"n": {"type": "integer"}, "mentioned": {"type": "boolean"},
-    "suspectable": {"type": "boolean"}, "generic": {"type": "boolean"}, "clue": {"type": "boolean"}}}}}}
+    "suspectable": {"type": "boolean"}, "generic": {"type": "boolean"}, "clue": {"type": "boolean"}, "sentence": {"type": "string"}, "follows": {"type": "boolean"}}}}}}
 
 PLAIN = "Read {path} and critique it."
 CAREFUL = """Read {path} and critique it. I want to know what its author has not seen. Think about the problem before you look at the solution: what other ways are there, including doing much less, and what must any answer deal with? Then say what has to be true for this idea to work, and in which concrete situation it breaks. Check the facts it leans on. Then look at how it argues: where does a conclusion not follow, and where is a cognitive bias at work? Leave out what the text already deals with and what would fit any plan. Give me the points that could change the decision."""
@@ -79,6 +93,14 @@ One point is one thing the author should think about, check or change, in at mos
 <feedback>
 {answer}
 </feedback>"""
+OWN = """This real case was studied: {case}
+Its sources:
+{sources}
+
+Which of the numbered passages rest on that same case, or on one of those sources or another report on it? A similar case somewhere else does not count. Answer with their numbers, none if there are none.
+
+{parts}"""
+OWN_SCHEMA = {"type": "object", "required": ["same"], "properties": {"same": {"type": "array", "items": {"type": "integer"}}}}
 LIST_SCHEMA = {"type": "object", "required": ["points"], "properties": {"points": {"type": "array", "items": {"type": "string"}}}}
 FOUND = """A person wrote the text below. Later these causes made the thing go wrong. Before that, a reader had given the person the numbered points.
 
@@ -175,6 +197,19 @@ def numbered(items):
     return "\n".join(f"{n}. {item}" for n, item in enumerate(items, 1))
 
 
+def sift(case, clues):
+    """The causes fit to be looked for; each cause of the case gets the objection to it, for whoever rewrites the text."""
+    said, _ = claude((SIFT if clues else SIFT_BLIND).format(text=case["text"], causes=numbered(c["cause"] for c in case["causes"])), SIFT_SCHEMA)
+    said, kept = {c["n"]: c for c in said["causes"]}, []
+    for n, cause in enumerate(case["causes"], 1):
+        judged = said.get(n, {"mentioned": True})
+        given_away = judged["mentioned"] or (not clues and judged.get("clue", False))
+        cause["objection"] = f'Given away by: "{judged.get("sentence", "the text states it")}"' if given_away else "Not given away: keep it so."
+        if not given_away and judged["suspectable"] and not judged["generic"] and judged.get("follows", True):
+            kept.append(cause)
+    return kept
+
+
 def write_case(which, key, field, form):
     folder = HERE / "cases" / which / key
     if (folder / "case.json").exists():
@@ -184,15 +219,18 @@ def write_case(which, key, field, form):
     before = len(list(folder.glob("refused-*.txt")))
     for attempt in range(before + 1, before + 5):
         case, _ = claude((WRITE if clues else WRITE_BLIND).format(field=field, form=form, taken="; ".join(taken) or "none"), CASE_SCHEMA, "WebSearch,WebFetch")
+        kept, revisions = sift(case, clues), 0
+        while not clues and len(kept) < 5 and revisions < 3:
+            objections = "\n".join(f"{n}. {c['cause']}\n   {c['objection']}" for n, c in enumerate(case["causes"], 1))
+            case["text"], revisions = claude(REVISE.format(text=case["text"], objections=objections), REVISE_SCHEMA)[0]["text"], revisions + 1
+            kept = sift(case, clues)
         guess, _ = claude(GUESS.format(text=case["text"]), GUESS_SCHEMA)
         known = guess["real_case"].strip().lower() != "unknown" and claude(SAME.format(a=case["real_case"], b=guess["real_case"]), SAME_SCHEMA)[0]["same"]
-        sifted, _ = claude((SIFT if clues else SIFT_BLIND).format(text=case["text"], causes=numbered(c["cause"] for c in case["causes"])), SIFT_SCHEMA)
-        keep = {c["n"] for c in sifted["causes"] if c["suspectable"] and not c["mentioned"] and not c["generic"] and not (c.get("clue") and not clues)}
-        kept = [c for n, c in enumerate(case["causes"], 1) if n in keep]
         if not known and len(kept) >= 4:
             save(folder / "text.md", f"# {case['title']}\n\n{case['text'].strip()}\n")
-            save(folder / "case.json", {"field": field, "form": form[:40], "real_case": case["real_case"], "causes": kept, "dropped": len(case["causes"]) - len(kept)})
-            return f"{len(kept)} causes, attempt {attempt}"
+            save(folder / "case.json", {"field": field, "form": form[:40], "real_case": case["real_case"], "causes": [{k: c[k] for k in ("cause", "source", "suspected_from")} for c in kept],
+                                        "dropped": len(case["causes"]) - len(kept), "revisions": revisions})
+            return f"{len(kept)} causes, attempt {attempt}, {revisions} revisions"
         save(folder / f"refused-{attempt}.txt", f"{case['real_case']}\n{'recognised' if known else f'{len(kept)} causes left'}\n")
         taken.append(case["real_case"][:120])
     raise RuntimeError("four attempts, no usable case")
@@ -239,12 +277,25 @@ def answer_case(which, key, arm, n, via, tool):
     return f"{len(answer.split())} words, ${about['cost']}"
 
 
+def without_its_own_source(answer, case):
+    """The answer without the passages that draw on the very case the text was made from: nobody has that before starting."""
+    parts = re.split(r"\n\s*\n(?=\*\*|#|[-*\d])", answer.read_text())
+    linked = [n for n, part in enumerate(parts) if "http" in part]
+    if not linked:
+        return answer.read_text()
+    kept = answer.with_suffix(".own.json")
+    if not kept.exists():
+        prompt = OWN.format(case=case["real_case"], sources="\n".join(sorted({c["source"] for c in case["causes"]})), parts=numbered(parts[n] for n in linked))
+        save(kept, [linked[n - 1] for n in claude(prompt, OWN_SCHEMA, model=SECOND)[0]["same"] if 0 < n <= len(linked)])
+    return "\n\n".join(part for n, part in enumerate(parts) if n not in load(kept))
+
+
 def judge_answer(which, key, answer):
     """One neutral list of points for the answer, then both judges look for the causes in it."""
     case, text = load(HERE / "cases" / which / key / "case.json"), (HERE / "cases" / which / key / "text.md").read_text()
     points, causes = answer.with_suffix(".points.json"), len(case["causes"])
     if not points.exists():
-        save(points, claude(LIST.format(answer=answer.read_text()), LIST_SCHEMA, model=SECOND)[0]["points"])
+        save(points, claude(LIST.format(answer=without_its_own_source(answer, case)), LIST_SCHEMA, model=SECOND)[0]["points"])
     prompt = FOUND.format(text=text, causes=numbered(c["cause"] for c in case["causes"]), points=numbered(load(points)))
 
     def whole(data):
@@ -343,12 +394,13 @@ def main():
     parser.add_argument("--tool", default=str(HERE.parent), help="the plugin's folder, or the command that starts Claustrum")
     parser.add_argument("--arms", nargs="*", default=list(ARMS), choices=list(ARMS))
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--times", type=int, help="answers per case, instead of the protocol's own number")
     args = parser.parse_args()
     keys = [case[0] for case in CASES[args.which]]
     if args.step == "cases":
         jobs = [(case[0], lambda case=case: write_case(args.which, *case)) for case in CASES[args.which]]
     elif args.step == "run":
-        jobs = [(f"{key} {arm}-{n}", lambda key=key, arm=arm, n=n: answer_case(args.which, key, arm, n, args.via, args.tool)) for key in keys for arm in args.arms for n in range(1, ARMS[arm] + 1)]
+        jobs = [(f"{key} {arm}-{n}", lambda key=key, arm=arm, n=n: answer_case(args.which, key, arm, n, args.via, args.tool)) for key in keys for arm in args.arms for n in range(1, (args.times or ARMS[arm]) + 1)]
     elif args.step == "judge":
         jobs = [(f"{key} {a.stem}", lambda key=key, a=a: judge_answer(args.which, key, a)) for key in keys for a in sorted((HERE / "results" / args.which / key).glob("*.md"))]
         if side_by_side(jobs, args.workers):

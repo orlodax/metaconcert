@@ -1,0 +1,29 @@
+{
+ "field": "a repair, reuse or lending scheme",
+ "form": "a conversation of 8 to 12 turns between ",
+ "real_case": "Borrow Cup, Glasgow, Scotland, from January 2025: a multi-brand returnable-cup lending scheme run by the charity Hubbub with the reuse company Reposit. More than 50 outlets (Caffè Nero, Burger King, Costa, council-run Encore venues, independents) lent cups for a £1 deposit. The nine-month report (December 2025) counted 67,282 uses and 78% of cups returned, but average uptake of only about 3%: 0.7% at high-street brands against 33% at Encore venues. An earlier post cited a 10% goal. Some high-street businesses did not continue after the pilot. Access note: the report is a public PDF, but my fetch tool could not decode its text, so I read its findings through search extracts rather than in full. I also consulted a Packaging News analysis of 14 December 2026: https://www.packagingnews.co.uk/news/markets/coffee-and-paper-cups/news-analysis-the-reusable-cups-3-problem-14-12-2026",
+ "causes": [
+  {
+   "cause": "The bowl was only an option beside the usual free disposable one, so every loan needed a customer to break habit and ask, and most simply took what they were handed.",
+   "source": "https://hubbub-uk.files.svdcdn.com/production/assets/images/Hubbub-Borrow-Cup-9-month-report.pdf?dm=1765215392",
+   "suspected_from": "The plan never says what happens to the disposable bowl or what it costs the customer. Anyone who has introduced a voluntary alternative would ask what people get if they say nothing."
+  },
+  {
+   "cause": "Counter staff, employed by the chains and judged on queue speed and sales, stopped offering the bowl during the lunch rush, despite being trained and thinking it a good idea.",
+   "source": "https://hubbub-uk.files.svdcdn.com/production/assets/images/Hubbub-Borrow-Cup-9-month-report.pdf?dm=1765215392",
+   "suspected_from": "The scheme depends on other companies' employees at their busiest two hours, yet no one is named as offering the bowl. Experience with partner-run schemes prompts asking what those staff are measured on."
+  },
+  {
+   "cause": "Shopping-street customers were hurrying through and took lunch away, so bringing a bowl back was a chore; borrowing took hold mainly in museum and leisure-centre cafés where people stayed.",
+   "source": "https://hubbub-uk.files.svdcdn.com/production/assets/images/Hubbub-Borrow-Cup-9-month-report.pdf?dm=1765215392",
+   "suspected_from": "One uptake rate is applied to station counters and gallery cafés alike. Anyone who knows returnable-item schemes would ask where customers are when they finish eating, and whether they pass a counter again."
+  },
+  {
+   "cause": "With few loans, the van and washing shift ran well below capacity while per-loan fees shrank too, so running costs were no longer covered.",
+   "source": "https://hubbub-uk.files.svdcdn.com/production/assets/images/Hubbub-Borrow-Cup-9-month-report.pdf?dm=1765215392",
+   "suspected_from": "Income is counted per loan, while van and washing are weekly sums, and only one volume is calculated. A person used to service budgets would ask for the result at a third of that volume."
+  }
+ ],
+ "dropped": 2,
+ "revisions": 3
+}

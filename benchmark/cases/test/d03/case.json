@@ -1,0 +1,34 @@
+{
+ "field": "software for a public service",
+ "form": "a memo to the head of the service",
+ "real_case": "Tablet app giving staff mobile access to the electronic health record on home visits, Region Stockholm, Sweden. It was developed in 2014-2015 at one primary care centre, then introduced at three more centres and one municipal home care organisation (2015-2018). Most sites stopped using it, many municipal staff never started, planned 12-month follow-ups were cancelled, and the region ended support in 2020. Source: Jäderlund Hagstedt, Hvitfeldt and Hägglund, \"Failed Implementation of Mobile Access to Electronic Health Records in Home Care: Qualitative Study in Sweden\", JMIR mHealth and uHealth, 2026 (18 staff in focus groups and interviews). I read it through the US National Library of Medicine's text service, as extracts and not as a full read of the page. All six causes come from this one study. The study also gives great weight to poor rural network connections and unstable technology; the memo treats coverage openly as one of its \"other\" risks, so it is not among the six.",
+ "causes": [
+  {
+   "cause": "Marrow's officers work in their own council's record system, which the application does not reach, so every visit has to be entered twice and most of them never take it up.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829896/",
+   "suspected_from": "The memo brings in staff of a separate public body, yet names only the region's own database. Separate bodies usually keep separate records, so one would ask where Marrow's officers must file their visits today."
+  },
+  {
+   "cause": "When a tablet freezes or refuses a login, officers do not know whether to call the developer, the IT desk or the project lead, so faults go unresolved and the tablet stays in the drawer.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829896/",
+   "suspected_from": "The budget pays for devices, licence, data, training and a temporary project lead, but nobody is named to answer calls. With several organisations and a small supplier involved, who picks up the phone is a routine question."
+  },
+  {
+   "cause": "Senior scientists are used to dictating their reports, which is faster for them than typing on a small tablet keyboard, so they carry on dictating and leave the application aside.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829896/",
+   "suspected_from": "The time study followed only officers who write by hand and type up, but the rollout includes senior scientists. Different professions often record work differently, so one would ask how each group produces its notes now."
+  },
+  {
+   "cause": "Many staff at the other offices make only occasional farm visits, so they seldom have reason to open the application, gain little from it and never become fluent.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829896/",
+   "suspected_from": "Savings are stated per field day, measured on six officers at one office, with no count of field days for the other people. Anyone who has checked a business case would ask how often each person goes out."
+  },
+  {
+   "cause": "The application does not show the current consent conditions, the item officers most need to check on site, so they still print files or finish the job at the office.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829896/",
+   "suspected_from": "The memo lists what the application opens but never compares it with what is in the printed file. A first version rarely covers everything, and one missing essential keeps the paper alive, so one would ask what officers still print."
+  }
+ ],
+ "dropped": 1,
+ "revisions": 1
+}

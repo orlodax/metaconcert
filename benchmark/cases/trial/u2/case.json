@@ -1,0 +1,34 @@
+{
+ "field": "a shared or on-demand transport service",
+ "form": "a memo to the town council",
+ "real_case": "Kailua bike share pilot (Hawai'i B-cycle), Kailua, Oahu, Hawaii, USA, April 2011 to end of 2014. Under a US$100,000 contract from the state health department's Healthy Hawai'i Initiative, a Wisconsin supplier installed two stations with 12 bicycles as a proof of concept, hoping to add two to four more. Use averaged 41.5 rides a month for the whole system (1,868 rides in all) and fell to 10.6 a month in 2014. Most riders were tourists on day passes. No stations were added, and the supplier removed the system at the end of 2014. Source: the open-access review \"Insights in Public Health: Initiating Bicycle Sharing in Hawai'i: Lessons Learned from a Small Pilot Bike Share Program\", https://pmc.ncbi.nlm.nih.gov/articles/PMC4610262. The memo moves the case to Portugal and changes the vehicles, the purpose, the names and all the figures.",
+ "causes": [
+  {
+   "cause": "When the twelve-month contract with Radwerk ends, nobody has settled who owns the trikes and stands, so nobody is clearly responsible for running, repairing or deciding about them.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4610262",
+   "suspected_from": "The memo gives the supplier a one-year contract for equipment that lasts many years, and talks of expansion afterwards. Anyone who has seen grant-funded equipment outlive its contract would ask whose it is on the first day of month thirteen."
+  },
+  {
+   "cause": "Oficina Brandão closes down and the person handling the scheme leaves, so the trikes have no local contact and nobody in town looks after or promotes them.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4610262",
+   "suspected_from": "All the hands-on work in town falls to one small shop for €100 a week. General experience says small shops close, change hands or lose interest, so a reader could ask who would step in and at what price."
+  },
+  {
+   "cause": "Replacement parts have to travel between Austria and the town, so a broken stand or trike stays unusable for the whole wait and the small system is out of service.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4610262",
+   "suspected_from": "The equipment is specialised, the maker is in another country and there are just three stands. People who have run imported machinery routinely ask which spares are held locally and how long a repair takes when one is missing."
+  },
+  {
+   "cause": "The Saraiva estate redevelops one of its sites, and the stand there has to be moved, taking money and staff time that the scheme had not set aside.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4610262",
+   "suspected_from": "Two stands sit on private land lent as a favour, in prime central spots. Anyone used to borrowed premises would ask how long the offer lasts, what notice applies and who pays if the owner has other plans."
+  },
+  {
+   "cause": "Visitors take the trikes on day passes for outings of two or three hours, while residents hardly buy annual passes, so the short car trips to the shops continue.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4610262",
+   "suspected_from": "The town has a quay, one stand is on it, and anyone with a bank card can buy a day pass. The forecast counts only resident households. Someone who knows hire schemes in seaside towns would ask who will really be riding."
+  }
+ ],
+ "dropped": 1,
+ "revisions": 2
+}

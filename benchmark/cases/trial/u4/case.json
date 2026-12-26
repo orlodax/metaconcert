@@ -1,0 +1,29 @@
+{
+ "field": "a small manufacturer that changes how it works",
+ "form": "an internal memo from the director",
+ "real_case": "Overly Manufacturing Co., Greensburg, Pennsylvania, USA, early 1990s: a maker of custom doors and metal roofs with 115 employees. After two brothers bought it in 1991, it opened its accounts to staff and moved from top-down management to employee teams. One team designed a low-cost sound-retardant door line, and another worked on handling in the heavy-door shop. Newsweek's on-site report \"Playing With Fire\" describes the position about four months in: blown cost projections, stalled ideas, managers unsure they could still keep delivery promises, and some people ready to drop employee involvement. Caveats: the source is a magazine's investigative feature, not a formal audit. Its verdict is mixed rather than total failure, since communication improved, some costs fell and the door line did reach a first regular production run. I found no later evaluation. All six causes come from this one article, which I read through a page-extraction tool. The memo's country, trade, names and figures are invented.",
+ "causes": [
+  {
+   "cause": "Salespeople brought in orders for Tara counters longer than the bay and its equipment had been laid out for, so the crew faced work the line could not handle.",
+   "source": "https://www.newsweek.com/playing-fire-193828",
+   "suspected_from": "The memo lists what the plain counter leaves out but never says which sizes it covers. Anyone who has seen a standard product launched by a firm used to one-off work would ask what sales may accept, and who refuses the rest."
+  },
+  {
+   "cause": "The first Taras took far longer to assemble than 19 hours, because the crew was still learning an unfamiliar sequence, and the cost calculation behind the price collapsed.",
+   "source": "https://www.newsweek.com/playing-fire-193828",
+   "suspected_from": "The target is today's hours minus all the waste observed, and it carries the price from the first month. General experience says early units on any new line run slow, so one would ask what the first fifty will cost."
+  },
+  {
+   "cause": "Having press operators fit insulation in the shared bay crossed established job boundaries and strained relations with the union, which had not been consulted on who may do which work.",
+   "source": "https://www.newsweek.com/playing-fire-193828",
+   "suspected_from": "Six people from separate departments are to make a whole product in one bay. In an established metalworking factory, a reader would ask whether trades, grades or a union agreement govern who does what, and whether anyone has spoken to the union."
+  },
+  {
+   "cause": "The groups' proposals went up to management and stayed there: nobody had a deadline or clear authority to answer, so the heavy-shop group got requests for more data and lost faith.",
+   "source": "https://www.newsweek.com/playing-fire-193828",
+   "suspected_from": "The memo says the second group will bring forward proposals and stops there. Anyone who has seen suggestion schemes would ask who decides, within how many days, and with what budget, since the money listed covers only the bay, adviser and training."
+  }
+ ],
+ "dropped": 2,
+ "revisions": 3
+}

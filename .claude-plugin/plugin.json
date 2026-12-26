@@ -31,10 +31,15 @@
     "./.claude/agents/mc-diagnostician.md",
     "./.claude/agents/mc-explorer.md",
     "./.claude/agents/mc-falsify.md",
+    "./.claude/agents/mc-groundwork.md",
     "./.claude/agents/mc-historian.md",
     "./.claude/agents/mc-mapper.md",
     "./.claude/agents/mc-observer.md",
     "./.claude/agents/mc-oracle.md",
+    "./.claude/agents/mc-ordinary-day.md",
+    "./.claude/agents/mc-precedent.md",
+    "./.claude/agents/mc-premortem.md",
+    "./.claude/agents/mc-signature.md",
     "./.claude/agents/mc-splitter.md",
     "./.claude/agents/mc-verifier.md"
   ]

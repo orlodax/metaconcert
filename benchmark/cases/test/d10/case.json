@@ -1,0 +1,29 @@
+{
+ "field": "a university or school that changes its teaching",
+ "form": "a conversation of 8 to 12 turns between ",
+ "real_case": "Problem-based learning (PBL) in undergraduate health programmes at Addis Ababa University's College of Health Sciences, Ethiopia, from 2019. The curriculum prescribed eight four-hour sessions over 16 weeks in the second year. A later peer-reviewed interview study with 24 educators and leaders, published by Dove Medical Press, found implementation \"far from sufficient\", \"haphazard and currently only in the pilot stage\". One department had prepared no PBL sessions, and only two of its 21 staff were trained. This is a stalled reform, not a formally cancelled one. The evidence is staff testimony, not measured learning results. All six causes come from this one study. The text moves the case to an agricultural faculty in Uruguay, with invented figures.",
+ "causes": [
+  {
+   "cause": "Nobody in the faculty is charged with checking that the weekly sessions happen, so each programme runs them loosely or lets them lapse without anyone stepping in.",
+   "source": "https://www.dovepress.com/implementation-of-problem-based-learning-in-undergraduate-medical-educ-peer-reviewed-fulltext-article-AMEP",
+   "suspected_from": "The plan spans four programmes and 32 groups, yet names no one who runs it after approval. Anyone who has seen a cross-department change would ask who notices when a session is skipped."
+  },
+  {
+   "cause": "Most of the seventy lecturers have never been trained to tutor this way, so some programmes prepare no cases or marking tools and hold no sessions.",
+   "source": "https://www.dovepress.com/implementation-of-problem-based-learning-in-undergraduate-medical-educ-peer-reviewed-fulltext-article-AMEP",
+   "suspected_from": "Staff hours are counted carefully but staff skill is never mentioned. Guiding a group through a problem differs from lecturing, so an experienced reader would ask who has done it before and who will teach the rest."
+  },
+  {
+   "cause": "There are no small rooms equipped for groups of eight, so sessions end up back in ordinary classrooms and turn into classroom teaching again.",
+   "source": "https://www.dovepress.com/implementation-of-problem-based-learning-in-undergraduate-medical-educ-peer-reviewed-fulltext-article-AMEP",
+   "suspected_from": "Splitting 256 students into 32 groups multiplies the spaces needed at once. The budget covers kits and printing but no space, so anyone who has timetabled small groups would ask where they sit."
+  },
+  {
+   "cause": "Students get the new sessions without learning what they are for or what is expected of them, so they do little inquiry of their own between sessions.",
+   "source": "https://www.dovepress.com/implementation-of-problem-based-learning-in-undergraduate-medical-educ-peer-reviewed-fulltext-article-AMEP",
+   "suspected_from": "The method depends on self-directed study by students used to lectures, but the plan speaks only of marks and groups. An experienced teacher would ask how students learn the new role before the first case."
+  }
+ ],
+ "dropped": 2,
+ "revisions": 3
+}

@@ -1,0 +1,39 @@
+{
+ "field": "training or jobs for unemployed people",
+ "form": "a grant application",
+ "real_case": "Group Work (the JOBS II course), a job-search and confidence course for unemployed benefit claimants. The UK Department for Work and Pensions trialled it from January 2017 to March 2018 in five Jobcentre Plus districts in England. Jobcentre Work Coaches identified claimants, and contracted providers ran the week-long group course.\n\nOutcome: Work Coaches identified 16,193 people against an expected 26,000 (62%). Of the 11,900 offered a place, 45% accepted, 34% came to the introductory meeting, 22% (2,596) started and 1,922 completed. Participants gained in job-search confidence, but the difference in paid work was not statistically significant at 6 or 12 months (23% against 20% at 12 months). For participants as a whole, costs outweighed the monetised benefits, with a societal benefit-cost ratio of 0 to 0.67. It was a serious disappointment rather than a total failure: people with low self-efficacy or probable anxiety did benefit.\n\nSources opened: the process evaluation technical report and the evaluation synthesis report (2021), both on GOV.UK. I read long extracts of them through a page-reading tool, not every page in full. The invented application moves the case from job search in England to back pain in Croatia; its people, places, figures and cited trial are fictional.",
+ "causes": [
+  {
+   "cause": "Doctors must explain the course and get the baseline questionnaire completed within a consultation of about ten minutes, so on busy days they simply do not raise it and referrals fall far short.",
+   "source": "https://www.gov.uk/government/publications/an-evaluation-of-the-group-work-jobs-ii-trial/process-evaluation-technical-report",
+   "suspected_from": "The text says that doctors refer and that every patient completes a baseline questionnaire, but not who administers it, when, or how long it takes. Anyone who has relied on busy front-line staff for referrals would ask what the extra task displaces. In the real case, Work Coaches named the time taken by the onscreen survey, within short interviews, as the main barrier."
+  },
+  {
+   "cause": "A course starts only once ten people are enrolled, so early referrals wait weeks and late withdrawals cancel whole courses, losing patients who had been ready to come.",
+   "source": "https://www.gov.uk/government/publications/an-evaluation-of-the-group-work-jobs-ii-trial/process-evaluation-technical-report",
+   "suspected_from": "The text gives a group size of ten to fifteen and a fixed number of courses per town, but not what happens when only seven have enrolled. Anyone who has run group courses knows that enrolments arrive unevenly. In the real case, waits reached three to four weeks and some courses were cancelled at short notice."
+  },
+  {
+   "cause": "Patients say yes because the doctor who signs their sick leave is asking; some think it compulsory, others never meant to come, and accepted places stay empty.",
+   "source": "https://www.gov.uk/government/publications/an-evaluation-of-the-group-work-jobs-ii-trial/process-evaluation-technical-report",
+   "suspected_from": "Patients come through their own doctor and many have been on sick leave, yet the text never says how the offer is put or what refusing would mean. People often agree politely to someone with power over their income. In the real case, some accepted to meet assumed Work Coach expectations or believed attendance was required, and many who accepted never started."
+  },
+  {
+   "cause": "When referrals lag, doctors are urged to look wider and send more confident, already active patients, who gain little, so places go to people the course was not made for.",
+   "source": "https://www.gov.uk/government/publications/an-evaluation-of-the-group-work-jobs-ii-trial/evaluation-synthesis-report",
+   "suspected_from": "The text sets a volume target and defines eligibility only by duration of pain, although its reasoning concerns people who fear movement. Experience with referral targets suggests asking who will be sent once numbers are short. In the real case, the share of claimants confident of finding work rose from about 52% to 69%, while employment gains were concentrated among those with low self-efficacy or anxiety."
+  },
+  {
+   "cause": "After Friday nobody is assigned to take up the personal plan: leaders move to the next group, doctors have no routine for asking about it, and the new habits fade.",
+   "source": "https://www.gov.uk/government/publications/an-evaluation-of-the-group-work-jobs-ii-trial/process-evaluation-technical-report",
+   "suspected_from": "The text describes the week closely and then goes straight to a six-month questionnaire. Anyone familiar with short courses that aim to change behaviour would ask who sees the participant in the second week. In the real case there was no formal follow-up in Jobcentres, no formal channel back to Group Leaders, and participants and leaders wanted booster sessions."
+  },
+  {
+   "cause": "Bus fares are refunded only after patients have paid them, so those with least money cannot find the cash for five days of travel and arrive late or miss mornings.",
+   "source": "https://www.gov.uk/government/publications/an-evaluation-of-the-group-work-jobs-ii-trial/process-evaluation-technical-report",
+   "suspected_from": "The budget has a line for bus fares, but nothing says when or how the money reaches the participant. Anyone who has worked with people on low or interrupted incomes would ask whether they must pay first. In the real case, some participants lacked funds to pay up front before reclaiming their expenses."
+  }
+ ],
+ "dropped": 0,
+ "revisions": 2
+}

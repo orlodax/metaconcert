@@ -1,0 +1,34 @@
+{
+ "field": "a merger or reorganisation",
+ "form": "an internal memo from the director",
+ "real_case": "The creation of Cafcass (Children and Family Court Advisory and Support Service), England and Wales, on 1 April 2001. It merged family court welfare work from the probation service, local guardian panels and the Official Solicitor's children's division: 117 previous employers in all. Within months it was in a contract dispute with its self-employed guardians, lost a judicial review, lost experienced staff and left children's cases unallocated. The post-mortem is the Commons select committee's 2003 report (HC 614). I could not open that report itself (the Parliament site refused access). I relied on the Hansard debate of 23 October 2003, in which the committee's chair sets out its findings and ministers and members respond, plus parliamentary answers and Law Gazette coverage from the time. Three points are my reading rather than the sources' wording. The sources record the unconnected case systems and the neglect of IT, but the effect on allocating work is my inference. The chair called the salary overrun \"a mystery\", so the explanation given in cause 3 is also mine. The detail of how guidance work gets displaced in cause 4 is adapted to the memo. The memo moves the case to interpreting services in western Finland; all its names and figures are invented.",
+ "causes": [
+  {
+   "cause": "The freelance interpreters, who carry six in ten assignments, are offered new agency terms that cut their income; most refuse to sign, many leave, and requests wait with nobody to take them.",
+   "source": "https://www.lawgazette.co.uk/news/cafcass-launched-but-already-in-crisis/33240.article",
+   "suspected_from": "The memo says freelancers do most of the work, yet explains only what happens to employees. Anyone who has merged services with a contracted workforce would ask what terms the freelancers will get and whether they have agreed."
+  },
+  {
+   "cause": "Municipalities and hospitals used to absorb a few extra assignments within larger staffs; a stand-alone agency has no such slack, cannot limit what users order, and queues form as soon as orders rise.",
+   "source": "https://api.parliament.uk/historic-hansard/westminster-hall/2003/oct/23/children-and-family-court-advisory-and",
+   "suspected_from": "Small units inside big organisations usually borrow time and people informally. When they are carved out and others can order freely, an experienced reader asks who covered the peaks before and who will now."
+  },
+  {
+   "cause": "The budget repeats the owners' reported spending, which misses posts paid from their general accounts; after the transfer, salaries alone take almost all of the €11.2 million.",
+   "source": "https://api.parliament.uk/historic-hansard/westminster-hall/2003/oct/23/children-and-family-court-advisory-and",
+   "suspected_from": "Costs reported by dozens of parent organisations are seldom complete. Someone who has seen a service separated from its host would ask whether the budget was built up from the actual payroll, person by person."
+  },
+  {
+   "cause": "Bookings and case notes stay in the old units' separate registers, which cannot exchange data, so booking desks cannot see free interpreters or waiting requests in other areas.",
+   "source": "https://api.parliament.uk/historic-hansard/written_answers/2003/jun/30/children-and-family-court-advisory-and",
+   "suspected_from": "The main benefit depends on sharing capacity between areas, and 43 units must each have kept records in their own way. Anyone who has joined up organisations would ask what the desks will be looking at on day one."
+  },
+  {
+   "cause": "The opening date follows the timetable of the owners' own reorganisation, so the agency must start then even though its procedures, policies and staff terms are unfinished.",
+   "source": "https://api.parliament.uk/historic-hansard/westminster-hall/2003/oct/23/children-and-family-court-advisory-and",
+   "suspected_from": "All 43 units close the day the agency opens, about six months after the memo. An experienced reader would ask who chose that date, what must be finished first, and whether the old units could carry on if it is not."
+  }
+ ],
+ "dropped": 1,
+ "revisions": 2
+}

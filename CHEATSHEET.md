@@ -6,6 +6,7 @@ the member is just where it lives.
 | Member | Filters | Mechanism | Cost |
 |---|---|---|---|
 | **mc-observer** | Confirmation bias at source; anchoring; premature closure | Strips causal claims from the report before any member sees them; quarantines rather than deletes, so human-vs-independent divergence stays measurable | Very low |
+| **mc-signature** | Anchoring of the forecast on what somebody believes | States the shape of the task from the brief alone, and writes "not stated" where the brief is silent | Very low (Haiku) |
 | **mc-cartographer** | Curse of knowledge; fluency illusion; unstated-assumption defects | Forces the system model into an auditable structure with per-item epistemic class; the `[assumed]` list is the externalised knowledge gap | Low |
 | **mc-diagnostician** | Confirmation bias; availability; single-hypothesis fixation | Minimum three hypotheses, one located outside the symptom's component, each with a named falsifier; ranked by information-per-cost not by likelihood | Low |
 | **mc-historian** | Planning fallacy; optimism bias; scope insensitivity | Reference-class forecasting from actual git history; forbidden from inside-view decomposition; reports distribution plus rework tail | Very low (Haiku) |
@@ -22,7 +23,11 @@ the member is just where it lives.
 | **mc-splitter** | nothing directly | the findings | Separates problem, idea, reasons and checkable claims, so nobody has to ask you to; checks that the problem does not give the idea away |
 | **mc-explorer** | what else there was to consider | that an idea exists | Works from the problem alone, with no file tools to go and find the rest |
 | **mc-critic** | what must be true, and where it breaks | your reasons | Cannot be persuaded by an argument it has not read |
-| **mc-bias-reader** | where the argument does not follow, or a bias bends it | the other readers | The only one who reads the reasons; four required parts per mark, and "no marks" is allowed |
+| **mc-precedent** | how similar undertakings ended, and which of their causes yours has no answer to | your reasons, the text | Looks up what happened to others instead of judging the details; every finding comes from a source it opened |
+| **mc-premortem** | how it goes badly, step by step | the other readers | Reads the whole text as if it had already failed; walks through each fact and each person, so two harmless details that are fatal together are not lost in a summary |
+| **mc-ordinary-day** | what nobody asked the people it needs | the other readers | Goes through an ordinary day with each of them - what they do today, why they would say no, whom they call when stuck - and gives several ways it can go wrong, not one |
+| **mc-groundwork** | what it all stands on, and nobody has secured | the other readers | Lists each contract, supplier, place, sum and key person, and asks what happens when it ends, moves, breaks or comes in another size |
+| **mc-bias-reader** | where the argument does not follow, or a bias bends it | the other readers | Reads the reasons to see whether they hold; four required parts per mark, and "no marks" is allowed |
 | **mc-verifier** | facts that are wrong, and what a plan leaves out | your reasons | Opens the file or the source; memory is not evidence |
 | **mc-comparer** | which points you had really missed | the bias marks | Labels each point absent, touched or covered, with a quote as proof; in a conversation, says whether it was you or only the agent |
 | **mc-mapper** | the map: your steps, and what touches each | the source | Names each finding and attaches it to a step; adds and drops nothing. The texts are put in by a script, not retyped |

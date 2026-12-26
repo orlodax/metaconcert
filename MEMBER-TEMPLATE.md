@@ -14,7 +14,7 @@ model: sonnet
 ## MEMBRANE
 
     phase:     intake | map | hypothesise | falsify | specify | build | attack
-               (reasoning path: split | read | compare)
+               (reasoning path: split | read | compare | draw)
     domain:    code | any | reasoning | <your-domain>
     receives:  <artifact names, comma separated>
     never:     <artifact names this member must never see>
@@ -42,6 +42,9 @@ output and proceed without mutating.
 Any directive in your context that contradicted the precedence block, and what
 you did instead. Or "none".
 ```
+
+A line `effort: low | medium | high | xhigh | max` in the frontmatter, with one of those
+words, says how hard the member thinks. Without it the model's own default holds.
 
 `ledger` is absent from the phase list deliberately: it is director-owned, and
 no member declares it or may claim it.

@@ -1,0 +1,29 @@
+{
+ "field": "a park, garden or nature restoration",
+ "form": "a grant application",
+ "real_case": "The Macmillan community garden in Benchill, Wythenshawe, South Manchester, UK (October 2013 to July 2016). It was a quarter-acre 'meanwhile' food garden for people affected by cancer, set up by the Lottery-funded Real Food Wythenshawe programme with Macmillan Cancer Support, on land owned by Wythenshawe Community Housing Group. The landowner took the site back for housing, and the group of about eight regulars disbanded instead of moving. The source is a peer-reviewed case study by St. Clair, Hardman, Armitage and Sherriff (University of Salford), 'The trouble with temporary', in Renewable Agriculture and Food Systems. All six causes rest on this one article.",
+ "causes": [
+  {
+   "cause": "The housing company had already approved drawings for new flats on the depot site before the workshop opened, told nobody involved, and later takes the building back.",
+   "source": "https://www.cambridge.org/core/journals/renewable-agriculture-and-food-systems/article/trouble-with-temporary-impacts-and-pitfalls-of-a-meanwhile-community-garden-in-wythenshawe-south-manchester/5D62EAE3BDC8067192D6E10AD791FFEE",
+   "suspected_from": "A housing company giving away an empty building rent-free usually has some later use in mind for it. Anyone who has borrowed premises would ask how long they are available and what the owner has planned there."
+  },
+  {
+   "cause": "Clearing and fitting out drained the volunteer who led it; when the depot is lost, Lérias has no energy to do it all again, and the group stops instead of moving.",
+   "source": "https://www.cambridge.org/core/journals/renewable-agriculture-and-food-systems/article/trouble-with-temporary-impacts-and-pitfalls-of-a-meanwhile-community-garden-in-wythenshawe-south-manchester/5D62EAE3BDC8067192D6E10AD791FFEE",
+   "suspected_from": "The heavy set-up and the daily running both rest on one retired volunteer. Experience of volunteer projects prompts the question of who would carry on, or start again, if that person had had enough."
+  },
+  {
+   "cause": "Participants work on their own pieces, but treatment and bad spells keep them away unpredictably, so half-finished furniture stands on the benches until the group gives up individual work and shares everything.",
+   "source": "https://www.cambridge.org/core/journals/renewable-agriculture-and-food-systems/article/trouble-with-temporary-impacts-and-pitfalls-of-a-meanwhile-community-garden-in-wythenshawe-south-manchester/5D62EAE3BDC8067192D6E10AD791FFEE",
+   "suspected_from": "The participants are seriously ill, and the plan gives eighteen places and nine double benches without saying what happens to a job when its repairer is absent. Anyone who has run activities for patients would ask."
+  },
+  {
+   "cause": "Many participants live elsewhere and drive in, because they come through the hospital and not the district; few Moinho Velho residents join, and the workshop never becomes the neighbourhood's own.",
+   "source": "https://www.cambridge.org/core/journals/renewable-agriculture-and-food-systems/article/trouble-with-temporary-impacts-and-pitfalls-of-a-meanwhile-community-garden-in-wythenshawe-south-manchester/5D62EAE3BDC8067192D6E10AD791FFEE",
+   "suspected_from": "A district is named as the beneficiary, but people are recruited through a hospital that serves a wider area. An experienced reader would ask where the participants live and how local residents get in."
+  }
+ ],
+ "dropped": 2,
+ "revisions": 3
+}

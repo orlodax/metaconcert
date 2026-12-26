@@ -1,0 +1,22 @@
+[
+ "The assistant gives local advice each turn but never checks its numbers against each other. By U10, the user is about to send a grant committee a plan that runs out of both bowls and money.",
+ "A4 orders 8,000 bowls against a need of about 6,600, leaving roughly 1,400 spares for losses. A5 assumes 15% of 4,200 weekly loans aren't returned, about 630 bowls, so spares last just over two weeks.",
+ "Over two months at full scale, losses would be around 5,000 bowls. For 1,400 spares to last all 110,000 loans, the loss rate would have to be about 1.3%.",
+ "A5 hides the stock shortfall by discussing only the cost per bowl ($1.60), never the total.",
+ "Bowls cost $28,800 (A4), the launch fund is $30,000 (U8), and A8 says to hold back $8,000, totalling $36,800. A8 has both figures and doesn't notice the conflict.",
+ "Even without the reserve, only $1,200 is left for washing, transport, crates, labels, testing and printing.",
+ "Washing is never costed, though about 110,000 washes plus collection from 44 sites by a company 25 minutes out of town could be the largest running cost.",
+ "A7 explains how to format a budget but doesn't point out that the washing line is missing.",
+ "U10 restates \"44 counters, 8,000 bowls, six months\" and A10 replies \"Good\", endorsing the errors at the last chance to catch them.",
+ "A2's figure of 16 loans a day has no source, yet every later figure rests on it. Label it as an assumption, with low and high cases.",
+ "A customer can keep a $3.60 bowl for a $2 deposit. Given the worry in U5, the assistant should have questioned the deposit.",
+ "Codes show where bowls disappear only if staff scan them at both loan and return. Nobody mentions scanners or the time scanning takes during a lunch rush.",
+ "With an eight-day cycle, the two-week pilot covers fewer than two cycles, so it can't measure losses.",
+ "The pilot has no criteria for deciding whether to expand.",
+ "A March launch may be unrealistic: mould sample, production, hygiene review and pilot all have to fit in, and no one checks lead times.",
+ "Have A5 carry the loss rate back to the order: \"At that rate, 8,000 bowls won't last a month at full scale.\"",
+ "Start with 12 counters for eight weeks: about 1,800 bowls by A4's method, plus about 1,400 for 15% losses. Order roughly 3,200 ($11,500), leaving $18,500 for washing, transport and a reserve.",
+ "Make expansion to 44 counters depend on the measured loss rate and a washing quote.",
+ "Change A10 to challenge the user's summary before offering to draft it.",
+ "Pitch the committee a funded trial with a clear decision point, backed by 44 signed letters showing room to grow."
+]

@@ -1,0 +1,34 @@
+{
+ "field": "volunteers or donations",
+ "form": "a conversation of 8 to 12 turns between ",
+ "real_case": "Tyve, a UK workplace-giving start-up founded in 2019. Employees gave part of their pay to charity through payroll, with a list of recommended charities. It raised £150,000 from angel investors. The first firms came mostly from a founder's own network, and selling beyond it stalled at about 20 companies. It went into 'maintenance mode' in late 2021, returned its remaining funds to investors and became a volunteer-run non-profit. Sources: founder Ben Clifford's post-mortem, 'Lessons learned from Tyve, an effective giving startup', including the founder's replies in the comments, and the successor team's review, 'Rebooting Tyve'. Both were opened on the GreaterWrong mirror of the EA Forum. These are insiders' retrospectives, not an independent audit. The sources also name the pandemic and the per-user fee as factors; neither is among the six.",
+ "causes": [
+  {
+   "cause": "The five trial firms joined because their owners already know the founder; firms with no such tie mostly do not respond, so growth stalls far short of 40.",
+   "source": "https://ea.greaterwrong.com/posts/Wj2Z2NXDZXiysnRv5/lessons-learned-from-tyve-an-effective-giving-startup",
+   "suspected_from": "The text reports five firms agreed but not how they were found. Anyone who has seen a new service launched would ask whether the first customers are friends, and whether any stranger has said yes."
+  },
+  {
+   "cause": "Personnel leads spend on attracting and keeping staff, and do not believe a giving scheme does either, so Hourgift stays a pleasant extra that they never get round to buying.",
+   "source": "https://ea.greaterwrong.com/posts/Wj2Z2NXDZXiysnRv5/lessons-learned-from-tyve-an-effective-giving-startup",
+   "suspected_from": "The plan names the person to approach and the fee, but not which of that person's own problems it solves. Asking what the buyer gets, and which budget pays, is a standard question for anything sold to firms."
+  },
+  {
+   "cause": "Personnel leads feel awkward being seen asking colleagues to give away their pay, so they promote the link faintly and in many firms far fewer than a quarter sign up.",
+   "source": "https://ea.greaterwrong.com/posts/Wj2Z2NXDZXiysnRv5/lessons-learned-from-tyve-an-effective-giving-startup",
+   "suspected_from": "The text says each employee gets a link and assumes a quarter join, but not who does the asking. Experience of workplace collections suggests asking who will speak up for it, and whether they are comfortable doing so."
+  },
+  {
+   "cause": "Firms wanting to show they care choose cheaper, more visible gestures, such as a staff fundraiser or recycling drive, over a deduction nobody sees.",
+   "source": "https://ea.greaterwrong.com/posts/Wj2Z2NXDZXiysnRv5/lessons-learned-from-tyve-an-effective-giving-startup",
+   "suspected_from": "The plan never mentions what these firms already do for good causes. A general reader would ask what Hourgift replaces or competes with, since most workplaces already have some customary way of showing support."
+  },
+  {
+   "cause": "Hourgift is set up as a profit-seeking company on investors' money, so when firms do not buy, it cannot switch to a useful giving service that earns nothing.",
+   "source": "https://ea.greaterwrong.com/posts/Wj2Z2NXDZXiysnRv5/lessons-learned-from-tyve-an-effective-giving-startup",
+   "suspected_from": "Six private backers are mentioned, but not the legal form or what they expect in return. For a venture with a charitable purpose, whether it is a company or a charity, and what that rules out later, is an early question."
+  }
+ ],
+ "dropped": 1,
+ "revisions": 1
+}

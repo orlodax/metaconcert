@@ -19,7 +19,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True  # this folder is copied by hand into ~/.claude
 from conversation import find_transcript, rows  # noqa: E402
 
-READERS = {"mc-explorer": None, "mc-critic": None, "mc-bias-reader": "bends", "mc-verifier": "facts"}
+READERS = {"mc-explorer": None, "mc-premortem": None, "mc-ordinary-day": None, "mc-groundwork": None, "mc-precedent": None, "mc-critic": None, "mc-bias-reader": "bends", "mc-verifier": "facts"}
 GROUPS = ("absent", "agent", "touched", "bends", "facts", "other")
 
 # The fixed sentences, shared with Claustrum's own version of this script. `author` replaces the ones that say "you" when the text is somebody else's.
@@ -60,7 +60,7 @@ START = re.compile(rf"^ {{0,3}}(?:[-*+] +)?(?:(?:\#{{1,6}} +)?(\*\*)?({ID})(\*\*
 HEADING = re.compile(rf"^ {{0,3}}#{{2,3}} +[*_]*(?!{ID}\b)([^\n:]+?)[*_ ]*(?::(.*))?$")
 LABEL = re.compile(rf"^[-+|* #_`]*({ID})[\s*_`.,:|()\[\]–—-]+(absent|touched|covered)\b[\s*_`.,:()\[\]–—-]*(?:by +)?(?:the +)?(human|agent)?", re.I)
 CLAIM = re.compile(r"^\W*(K\d{1,3})\b", re.M)
-ASIDE = ("FIRST", "DROPPED", "HOLDS", "NOT CHECKED")  # sections that name findings and hold none
+ASIDE = ("FIRST", "DROPPED", "HOLDS", "NOT CHECKED", "WALK", "DAYS", "GROUND")  # sections that name findings and hold none
 
 
 def something(text):

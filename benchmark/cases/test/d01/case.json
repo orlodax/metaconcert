@@ -1,0 +1,39 @@
+{
+ "field": "a public health campaign or screening",
+ "form": "a proposal to the health authority",
+ "real_case": "School-based mass drug administration against schistosomiasis and soil-transmitted worms, Morogoro, Tanzania, August 2008. Rumours that treated children had died set off riots at several schools. Teachers were assaulted, about 356 children were taken to the regional hospital, and the ministry suspended the programme. Source: Julie Hastings, \"Rumours, riots and the rejection of mass drug administration for the treatment of schistosomiasis in Morogoro, Tanzania\", Journal of Biosocial Science 48 (S1), 2016, S16-S39, an ethnographic investigation of the failure. I read it through a page-extraction tool that returned summaries and short quotations, not the full page directly. All six causes rest on this one article; the author's longer PhD thesis could not be opened. In the disguise, schools become banana estates, teachers become section foremen, street chairpersons become housing-line heads, and schistosomiasis becomes lymphatic filariasis. All names, places and figures in the proposal are invented.",
+ "causes": [
+  {
+   "cause": "The heads of the housing lines, whom families ask first, were never told about the treatment, so when alarming rumours spread nobody trusted locally could explain or vouch for it.",
+   "source": "https://www.cambridge.org/core/product/7CA864E87B159245C14BCBF31BC647B1/core-reader",
+   "suspected_from": "The proposal names the companies as having agreed, but no one who speaks for residents. Anyone who has run community work would ask who families turn to when worried, and what that person has been told."
+  },
+  {
+   "cause": "Many residents eat once a day, in the evening, so they swallowed the medicines at muster on empty stomachs; nausea, dizziness and fainting followed in front of everyone still waiting.",
+   "source": "https://www.cambridge.org/core/product/7CA864E87B159245C14BCBF31BC647B1/core-reader",
+   "suspected_from": "Treatment happens at the start of the working day among low-paid households, and neither the plan nor the budget mentions food. Asking whether people will have eaten is a routine question when medicines are given in bulk."
+  },
+  {
+   "cause": "Section foremen, not nurses, handed out the medicines; residents did not accept them as fit to do so, and blamed and attacked them when people felt ill.",
+   "source": "https://www.cambridge.org/core/product/7CA864E87B159245C14BCBF31BC647B1/core-reader",
+   "suspected_from": "Four travelling staff cannot personally treat several hundred people in under an hour. The arithmetic invites the question of who else will put tablets into hands, and whether residents would take medicine from them."
+  },
+  {
+   "cause": "Doses were set with a height pole, while residents knew clinics weigh patients; the resulting handful of tablets looked like guesswork and overdosing, and nobody had explained the method.",
+   "source": "https://www.cambridge.org/core/product/7CA864E87B159245C14BCBF31BC647B1/core-reader",
+   "suspected_from": "Three medicines go to everyone from small children to adults within one muster, yet the text never says how each person's amount is decided. A practised reader would ask how, and how it will look to those receiving it."
+  },
+  {
+   "cause": "Residents believed this disease always shows on the body, so giving medicine to people who looked well, without testing them first, seemed senseless and made them suspect another motive.",
+   "source": "https://www.cambridge.org/core/product/7CA864E87B159245C14BCBF31BC647B1/core-reader",
+   "suspected_from": "By the proposal's own survey, more than nine in ten of those treated do not carry the parasite. Experience with preventive treatment suggests asking what residents think the illness is and why a healthy person would agree."
+  },
+  {
+   "cause": "Years of family-planning campaigns had left residents wary of official medicine, so free tablets for whole families, children included, were taken as a hidden attempt to sterilise them.",
+   "source": "https://www.cambridge.org/core/product/7CA864E87B159245C14BCBF31BC647B1/core-reader",
+   "suspected_from": "The proposal says nothing about earlier health campaigns among the same people. Anyone who has worked on vaccination or mass treatment knows to ask what came before, who ran it, and what suspicions it left behind."
+  }
+ ],
+ "dropped": 0,
+ "revisions": 3
+}

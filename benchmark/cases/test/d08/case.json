@@ -1,0 +1,34 @@
+{
+ "field": "an app or online service of a small company",
+ "form": "a conversation of 8 to 12 turns between ",
+ "real_case": "Lynk, a small Kenyan company founded in 2015 that ran an online marketplace in Nairobi connecting customers with vetted informal tradespeople in dozens of categories (beauty, furniture, plumbing, painting and others). In its open quoting model, customers posted a request, vetted \"Pros\" sent quotes, the customer chose one, and payment went through the platform. The model disappointed badly. Quotes were slow, jobs grew on site, newcomers got no work, and some workers took jobs they could not do. Fixes such as new request forms, manual checks and a discount pool did not solve this at scale. Lynk replaced the model with fixed, standardised services, but transport costs and unreliability persisted. Eden Life acquired the company in 2022. The source is a detailed retrospective, \"Lynk: Lessons Learned The Hard Way\", by Chris Maclay, chief operating officer from mid-2017 to early 2020. It is an insider's account, not an independent audit, and all six causes come from it. It gives no financial results.",
+ "causes": [
+  {
+   "cause": "Homeowners comparing several offers mostly pick the gardener with the most completed jobs or best ratings, so newly approved gardeners lose their first quotes, earn nothing and drop out.",
+   "source": "https://theflip.africa/newsletter/lynk-lessons-learned-the-hard-way/",
+   "suspected_from": "Anyone who has seen buyers choose among sellers knows the choice bunches on those with a track record. The plan approves 60 gardeners and never says how someone with no history on the app gets a first job, so it is natural to ask."
+  },
+  {
+   "cause": "The gardener prices from the homeowner's incomplete description; on arrival the homeowner expects more than was quoted, and the job grows beyond the agreed price.",
+   "source": "https://theflip.africa/newsletter/lynk-lessons-learned-the-hard-way/",
+   "suspected_from": "Trades that work on a customer's property usually look before pricing, because lay customers leave things out. A reader who has hired a builder would ask who sees the garden before the price is fixed, and what happens when the two do not match."
+  },
+  {
+   "cause": "Many requests come from people just looking, or who do not know usual prices and cannot afford the work, so gardeners and coordinators spend unpaid time on quotes that lead nowhere.",
+   "source": "https://theflip.africa/newsletter/lynk-lessons-learned-the-hard-way/",
+   "suspected_from": "Where asking for a price is free, many ask without buying; anyone who has prepared quotes knows this. The plan counts completed jobs only, so an outsider could ask how many quotes lie behind each job and who bears that work."
+  },
+  {
+   "cause": "Gardeners and homeowners are scattered across a big city, so travel time and fares eat a significant share of what a small job pays for labour.",
+   "source": "https://theflip.africa/newsletter/lynk-lessons-learned-the-hard-way/",
+   "suspected_from": "Every business that sends people to customers' homes has to pay for the journey. The figures go from job price to commission, card fee and fixed costs without any travel, and manual workers often live far from households that hire them."
+  },
+  {
+   "cause": "A gardener who did earlier jobs well vanishes and cannot be reached for a later confirmed booking, leaving the coordinators with a waiting homeowner and no one to send.",
+   "source": "https://theflip.africa/newsletter/lynk-lessons-learned-the-hard-way/",
+   "suspected_from": "Anyone who has run casual or freelance crews has had a good worker fail to appear. The gardeners are independent, and the plan ends at a confirmation message, so it is reasonable to ask what happens on the day if nobody comes."
+  }
+ ],
+ "dropped": 1,
+ "revisions": 2
+}

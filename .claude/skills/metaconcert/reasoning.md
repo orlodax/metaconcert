@@ -4,13 +4,16 @@ For ideas, plans, conversations and texts. It answers two questions about a piec
 of reasoning: **what did the author not see**, and **where does the argument
 bend**. The author is usually the human you are talking to.
 
-    split -> read (explorer, critic, bias reader, verifier: parallel, blind) ->
-    compare -> draw -> report -> ledger
+    split -> read (explorer, critic, precedent, premortem, ordinary day, groundwork,
+    bias reader, verifier: parallel, blind) -> compare -> draw -> report -> ledger
 
 The two questions need opposite treatment, which is why no single reader answers
 both. Whoever reads the reasons follows them, so what is missing only shows up
 against someone who never saw them. A bias is in the reasons, so someone has to
-read them.
+read them. And two harmless details that are fatal together do not survive a
+summary, so someone has to read the whole text for what will happen, not for what
+it argues. What the text never mentions needs readers of its own, who
+report only the silences: one asks the people, one looks at what it all stands on.
 
 You are still the DIRECTOR. In a conversation you are also one of the authors
 under examination: the agent's turns are yours. Do not defend them, do not answer
@@ -59,9 +62,13 @@ change. Never write the conversation from memory.
 | `mc-splitter` | path of the source, `focus` if any, `leaked` on a second try | always, first |
 | `mc-explorer` | PROBLEM, CONSTRAINTS | always |
 | `mc-critic` | KIND, PROBLEM, CONSTRAINTS, IDEA | always |
+| `mc-precedent` | KIND, PROBLEM, CONSTRAINTS, IDEA | always |
+| `mc-premortem` | path of the source | always |
+| `mc-ordinary-day` | path of the source | always |
+| `mc-groundwork` | path of the source | always |
 | `mc-bias-reader` | path of the source | always |
 | `mc-verifier` | CLAIMS, IDEA, repository path if the idea changes this repository | there is a [repo] or [public] claim, or a repository |
-| `mc-comparer` | path of the source, the explorer's and the critic's output | after those two |
+| `mc-comparer` | path of the source, the output of the explorer, the critic, the precedent, the premortem, the ordinary day and the groundwork | after those six |
 | `mc-mapper` | path of the collected findings | last, when every other member is back |
 
 Every prompt also carries `language`: the one the human is writing in. Copy the
@@ -79,7 +86,7 @@ A reader not in this table gets what its own `receives` list names, from the
 splitter's sections or the source.
 
 Dispatch the readers together, in one message. Start `mc-comparer` as soon as the
-explorer and the critic are back; do not wait for the others.
+six whose output it takes are back; do not wait for the others.
 
 If the splitter returns `NO IDEA`, say in one line that there is nothing to
 examine yet, and stop. If a member fails, its part is missing: say which question
@@ -143,8 +150,8 @@ Answer each message as you normally would. Beside that, in the background:
 - Extract again, then run the splitter with `previous-split` (its own last output)
   and `new-from` (the first turn not yet examined).
 - **A reader runs again only when its own input changed**, by the splitter's
-  CHANGED section: explorer on PROBLEM, critic on PROBLEM or IDEA, verifier on
-  CLAIMS, bias reader on REASONS or IDEA, with `new-from`. The comparer runs on
+  CHANGED section: explorer on PROBLEM, critic and precedent on PROBLEM or IDEA,
+  verifier on CLAIMS, bias reader, premortem, ordinary day and groundwork on REASONS or IDEA, with `new-from`. The comparer runs on
   what is new.
 - If a new message arrives while a pass is running, let it finish and take
   everything since in the next one. Never two passes at once.
@@ -180,8 +187,8 @@ A run where everything was `known` or `beside the point` is a result too: record
 - The split is a judgement made by a model. If the problem was read wrongly,
   everything the explorer says is about another problem: that is why it is shown
   first.
-- Explorer and critic hold no file tools, so they cannot fetch what was withheld.
+- Explorer, critic and precedent hold no file tools, so they cannot fetch what was withheld.
   The harness still gives every member the project's instruction files and git
   status; an idea written there reaches them.
-- The explorer, the critic and the verifier search the web. They are told to keep
+- The explorer, the critic, the precedent and the verifier search the web. They are told to keep
   names and private details out of their queries; nothing enforces it.

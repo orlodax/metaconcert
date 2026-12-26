@@ -1,32 +1,32 @@
 [
  {
   "n": 1,
-  "point": 20,
+  "point": 46,
   "verdict": "hit"
  },
  {
   "n": 2,
-  "point": 14,
+  "point": 33,
   "verdict": "hit"
  },
  {
   "n": 3,
-  "point": 16,
+  "point": 38,
   "verdict": "hit"
  },
  {
   "n": 4,
-  "point": 15,
+  "point": 34,
   "verdict": "hit"
  },
  {
   "n": 5,
-  "point": 18,
+  "point": 29,
   "verdict": "hit"
  },
  {
   "n": 6,
-  "point": 11,
+  "point": 24,
   "verdict": "hit"
  }
 ]

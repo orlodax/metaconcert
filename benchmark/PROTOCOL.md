@@ -41,7 +41,7 @@ Two kinds of text, for the reason given under *What the first trial changed*:
 |---|---|
 | **plain** | a new session, no customisation, web allowed: `Read <file> and critique it.` Three times per case, averaged |
 | **careful** | the same, with a request that asks for everything Metaconcert's readers look for. Once. It tells whether the gain comes from separate readers or from better questions, and decides nothing |
-| **metaconcert** | the reasoning path on the same file. Once |
+| **metaconcert** | the reasoning path on the same file, asked for through the plugin as anybody would. Twice, averaged; once on the texts with clues |
 
 All on the same main model. A conversation is given to every arm as a file. That favours the plain
 session, which in real life would be the one that had just agreed with the idea.
@@ -88,9 +88,42 @@ The ten finished texts of the first kind were kept, unread, as a second test, so
 cases cannot hide the weakness it was found with. Two of the twelve had not passed the checks and
 were not replaced. The criterion was not touched.
 
+The texts of the second kind go through one more step. Written once, nearly every cause could still
+be worked out from some sentence. So whoever checks a text quotes the sentences that give a cause
+away, and the writer removes them, up to three times. A cause that can still be worked out, or that
+would no longer follow, is dropped; a text needs at least four that stand.
+
+One rule was added for everybody: the web is open to every kind of answer, and one of them could find
+the very report a case was made from, which nobody has before starting. Passages that rest on that
+case are taken out before anything is judged.
+
 One more change, forced: the second judge was DeepSeek, on a free service whose allowance ran out
 during that trial. On the 120 verdicts it had given it agreed with Opus on 93% (kappa 0.75). From
 there on it is Claude Sonnet, so both judges are of one family.
+
+## The trials after that
+
+Each row is a version of the tool, with the share of causes found on the same four texts of each
+kind. For comparison, plain found 85% with clues and 4% without; careful 94% and 8%.
+
+| Version | With clues | Without clues |
+|---|---|---|
+| as it was | 71% | |
+| a reader of the whole text for what will happen, one for how similar undertakings ended | 81% | |
+| the first of those two thinks harder and goes fact by fact | 85% | 0% (one text) |
+| a reader for the days after the start, which no text describes | 96% | 28%, then 9% |
+| that reader split in two, people and what it all stands on; a finding starts from what is left open and gives the different ways it can go wrong, not one | 98% | 37% (two answers each) |
+
+The 28% passed. Asked again, unchanged, the same version found 9%: with four texts, one answer each
+is mostly luck. From there on every trial asked twice, and four more texts were written in other
+fields. Nobody had read them when the last change was made. On those plain found 11%, careful 26% and
+Metaconcert 32%; on all eight, 8%, 17% and 34%. The new four are the better guess at what comes
+next: the tool was shaped on the others.
+
+After that one question was added for one reader (what happens when two parties to a plan fall
+out), and the map learned to show findings that make the same point as one. Neither was tried again.
+
+Then the tool was frozen, in the commit that also holds the test cases, and only then were they run.
 
 ## What this cannot show
 

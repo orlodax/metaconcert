@@ -1,0 +1,39 @@
+{
+ "field": "a hotel, campsite or visitor attraction",
+ "form": "a plan for the partners",
+ "real_case": "Shompole Lodge, Kenya: a luxury ecotourism lodge opened in 2000 on 10,000 hectares of communal Maasai land. It was run by Maa O'Leng, a joint venture in which the community held 30%, with architect Anthony Russell as builder and operator and the African Conservation Centre as broker. After years of dispute over dividends, grazing and contract terms, the operator stripped the lodge in September 2011. A second investor took over in 2013, and the lodge burned down in 2014 after a deadly confrontation. The source is a Mongabay investigative report of November 2022. Some of its account is contested by the operator, and it notes that court records could not be obtained.",
+ "causes": [
+  {
+   "cause": "The cooperative's 30 per cent pays out only once the operating firm declares the start-up money recovered; its own accountant keeps the books, so a busy station can report no profit for years.",
+   "source": "https://news.mongabay.com/2022/11/in-kenya-a-maasai-community-burned-by-ecotourism-gives-it-another-shot/",
+   "suspected_from": "The plan promises a minority shareholder a share of profits while the majority partner runs everything. Anyone who has seen joint ventures would ask who works out the profit, what is deducted first and who may check the books."
+  },
+  {
+   "cause": "In a poor fishing year members need the 640 hectares, but the joint company's directors alone judge whether the year is bad enough, and withhold the nightly fee if nets go in.",
+   "source": "https://news.mongabay.com/2022/11/in-kenya-a-maasai-community-burned-by-ecotourism-gives-it-another-shot/",
+   "suspected_from": "People who live off a resource are giving up part of it, and the plan reasons from average catches. Experience with reserves prompts the question of what happens in the worst year, and who decides then."
+  },
+  {
+   "cause": "The agreement gives the joint company sole use of the whole reserve, while members believe they can still bring other businesses, such as mussel growers or a second visitor operator, into those waters.",
+   "source": "https://news.mongabay.com/2022/11/in-kenya-a-maasai-community-burned-by-ecotourism-gives-it-another-shot/",
+   "suspected_from": "A station for 24 guests is tied to 640 hectares for fifteen years. Someone used to leases and concessions would ask what else the owners may do there, and whether members understand it the way the drafter does."
+  },
+  {
+   "cause": "Younger, better-schooled members push out the committee that made the deal, and the new chair treats election as a mandate to reopen terms, splitting the village for and against the operator.",
+   "source": "https://news.mongabay.com/2022/11/in-kenya-a-maasai-community-burned-by-ecotourism-gives-it-another-shot/",
+   "suspected_from": "The agreement lasts fifteen years, and a members' body changes its leaders several times in that span. Anyone who has worked with cooperatives would ask how the deal survives a change of leadership."
+  },
+  {
+   "cause": "When the partners quarrel, everyone looks to the foundation that introduced them and wrote the agreement, but it can only nudge, and the mediators it finds withdraw after falling out with the operator.",
+   "source": "https://news.mongabay.com/2022/11/in-kenya-a-maasai-community-burned-by-ecotourism-gives-it-another-shot/",
+   "suspected_from": "The foundation is matchmaker, drafter and working partner at once, and nobody is named to settle disputes. A person who has seen long partnerships would ask who decides when the two sides disagree."
+  },
+  {
+   "cause": "Boats, compressors and furnishings are in the operator's hands, so when relations break down the firm trucks everything away and leaves an empty shell; crews, wardens and the fee-paid teacher lose their income overnight.",
+   "source": "https://news.mongabay.com/2022/11/in-kenya-a-maasai-community-burned-by-ecotourism-gives-it-another-shot/",
+   "suspected_from": "The buildings are fixed to the village's site, but much of the budget is movable and one firm runs it all. A general reader could ask what stays, and who could keep operating, if that firm left early."
+  }
+ ],
+ "dropped": 0,
+ "revisions": 2
+}

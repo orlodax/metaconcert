@@ -1,0 +1,34 @@
+{
+ "field": "care for old or disabled people at home",
+ "form": "a conversation of 8 to 12 turns between ",
+ "real_case": "A tablet app giving home care staff mobile access to the electronic health record, Region Stockholm, Sweden. It was started by two doctors and two nurses at an academic primary care centre, developed in 2014-2015, then piloted at four primary care centres and one municipal home care organisation in a rural area. Staff did not take it up: most of the municipal staff never used it, the project was ended early, and the region withdrew all support in 2020. Post-mortem: Jäderlund Hagstedt, Hvitfeldt and Hägglund, \"Failed Implementation of Mobile Access to Electronic Health Records in Home Care: Qualitative Study in Sweden\", JMIR mHealth and uHealth, 2026;14:e69590, based on 16 nurses and 2 physicians: https://pmc.ncbi.nlm.nih.gov/articles/PMC12829896/ (I read the article text through the PubMed Central data service, because the normal web page showed only a browser check.) The study also blames unstable software, poor rural coverage and long delays; these are not among the six causes chosen. In the text the setting is moved to dairy vets in southern Chile, and all names and figures there are invented.",
+ "causes": [
+  {
+   "cause": "Several vets dictate their notes and find that faster than writing; the tablet makes them type into a form, so they read from it at most and go on dictating afterwards.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829896/",
+   "suspected_from": "The plan says records are finished at the office but not how. A new tool competes with the present habit, so an experienced person would ask how each profession produces its notes today and whether the new way is quicker for them."
+  },
+  {
+   "cause": "The four screens leave out the medicines each animal has been given, so staff must still consult the office system for a treatment decision and the tablet does not replace it.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829896/",
+   "suspected_from": "The plan lists exactly what the app shows. Comparing that list with what a clinician needs in order to decide on treatment is an ordinary check, because a partial tool that still sends people back to the old one tends to be dropped."
+  },
+  {
+   "cause": "When the app freezes or refuses a login during a visit, nobody has been named to call, so users lose confidence and leave the tablet in the car.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829896/",
+   "suspected_from": "The budget covers building, tablets and data cards, with no person or hours for help once 34 people are using it. Whoever has introduced software at work knows the first weeks bring faults, and asks who answers the phone."
+  },
+  {
+   "cause": "Some practice staff go out to farms only about once a week, so they never get practised with the app and each visit feels like starting again.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829896/",
+   "suspected_from": "The plan counts users but not how often each one makes visits. Skill and habit depend on repetition, so a person with experience of new tools would ask how many times a week a typical user will actually need it."
+  },
+  {
+   "cause": "Nobody sees who logs in from week to week, so use fades practice by practice without anyone stepping in, and the check the following March comes too late.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829896/",
+   "suspected_from": "The only measurement planned is a before-and-after check a year apart. People who have managed staged introductions know that use often drops quietly after the first weeks, and would ask how the leader would find out by the second month."
+  }
+ ],
+ "dropped": 1,
+ "revisions": 2
+}

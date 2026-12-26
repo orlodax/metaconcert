@@ -1,0 +1,34 @@
+{
+ "field": "a food business or restaurant",
+ "form": "a conversation of 8 to 12 turns between ",
+ "real_case": "Grasshoppers Distribution, a farmer-founded food hub in Louisville, Kentucky, USA. Four producers opened it in 2007 to sell local farm produce by subscription, online and wholesale. It closed in December 2013 after operating losses every year, although sales had grown to about $963,000. The post-mortem is Brislen, Meyer and Woods, \"Grasshoppers Distribution: Lessons Learned and Lasting Legacy\", University of Kentucky, SR-108, 2015. I read the PDF through a text-conversion service because the direct file did not display as text. All six causes come from this one report.",
+ "causes": [
+  {
+   "cause": "Members' season money arrives in spring and is spent on wages and running costs while later sign-ups are still being counted on, so cash runs out with months of bouquets still owed.",
+   "source": "https://publications.mgcafe.uky.edu/files/SR108.pdf",
+   "suspected_from": "Anyone who has seen subscriptions, gift vouchers or deposits knows such money is a debt until delivery. The plan prices a whole season but never says when members pay or whether that money is kept apart."
+  },
+  {
+   "cause": "Many small growers have no cold store or chilled van, so stems sit warm after cutting and travel in open vehicles, reaching the hub already spoiling and unevenly packed.",
+   "source": "https://publications.mgcafe.uky.edu/files/SR108.pdf",
+   "suspected_from": "With perishables, an experienced person asks about every step from harvest to customer. The plan describes a cold room at the hub but says nothing about the hours before the stems arrive, or what half-acre growers own."
+  },
+  {
+   "cause": "Each workplace drop point depends on an employee there promoting it and looking after it unpaid; the employer agreed only to the space, so sign-ups stay low and interest fades.",
+   "source": "https://publications.mgcafe.uky.edu/files/SR108.pdf",
+   "suspected_from": "Anyone who has run a scheme inside other people's organisations asks who does the work on site and why they would continue. The plan records that employers agreed, but names no person, duty or incentive."
+  },
+  {
+   "cause": "Florists and hotels that want local stems already buy straight from several growers, so the hub offers them no better price, choice, quality or convenience and trade orders stay small.",
+   "source": "https://publications.mgcafe.uky.edu/files/SR108.pdf",
+   "suspected_from": "A new middleman should always ask how buyers get the product today and what would make them switch. The plan reports that florists would welcome more stems, not where they buy now or what they would order."
+  },
+  {
+   "cause": "Drop points with only a handful of members stay on the van routes for years, because nobody set a minimum or reviewed stops, so driving and handling consume the bouquet margin.",
+   "source": "https://publications.mgcafe.uky.edu/files/SR108.pdf",
+   "suspected_from": "People who know delivery rounds look at the profit of each stop, because averages hide weak ones. The plan gives 24 points and an average load, with no spread, cost per stop or rule for dropping one."
+  }
+ ],
+ "dropped": 1,
+ "revisions": 2
+}

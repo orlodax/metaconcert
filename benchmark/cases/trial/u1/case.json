@@ -1,0 +1,34 @@
+{
+ "field": "a museum, library or theatre",
+ "form": "a plan for the board",
+ "real_case": "DSpace at Cornell University, USA: the open digital repository run by the university library, in which academics were invited to place their own work. By October 2006, about four years after it began, it held 2,646 items in 196 collections. Of these collections, 57 (29%) were empty, and nearly 80% of the rest held fewer than 10 items. Growth had stopped in 77% of them. Only four of eleven academics interviewed knew it existed, and only one had deposited anything. Post-mortem, opened and read through a page-reading tool: Philip Davis and Matthew Connolly, \"Institutional Repositories: Evaluating the Reasons for Non-use of Cornell University's Installation of DSpace\", D-Lib Magazine, March 2007. All six causes come from this one study. They are reasons the interviewed academics gave for not depositing, some about repositories in general, and the study does not measure how much each one weighed. The plan moves the case to theatre design in Portugal; its names and figures are invented.",
+ "causes": [
+  {
+   "cause": "Set, costume and lighting designers already show their work on the international site of their own craft, where colleagues look, so adding it to the library's archive is a second job that brings them nothing.",
+   "source": "http://www.dlib.org/dlib/march07/davis/03davis.html",
+   "suspected_from": "Anyone who has launched a shared collection knows contributors rarely start from nothing. The plan never says where designers put their finished work today, so the natural question is what they use now and why they would add another place."
+  },
+  {
+   "cause": "Designers do not know whether their contracts with theatres, or with publishers of their drawings, let them put designs online for free download, so they leave the entry undone.",
+   "source": "http://www.dlib.org/dlib/march07/davis/03davis.html",
+   "suspected_from": "Putting commissioned work online always raises the question of who may give permission. The plan offers free downloads and never mentions contracts or rights, which someone used to publishing, photography or archives would notice."
+  },
+  {
+   "cause": "Full plans and drawings can be downloaded by anyone, so designers fear that others will copy their ideas before they have reused them, and keep their best work out.",
+   "source": "http://www.dlib.org/dlib/march07/davis/03davis.html",
+   "suspected_from": "People who live by their ideas are usually careful about giving away working files. The plan describes the benefit to those who download and says nothing about what the giver might lose, so one could ask who might misuse the files."
+  },
+  {
+   "cause": "Designers move between theatres and countries and feel they belong to their craft, so an archive limited to fourteen Portuguese theatres holds only fragments of their work and earns little loyalty.",
+   "source": "http://www.dlib.org/dlib/march07/davis/03davis.html",
+   "suspected_from": "Creative staff often work for several employers in turn. The agreements in the plan are all with theatres, while the work of adding entries falls to individuals, so one could ask whether those individuals see themselves as part of these theatres."
+  },
+  {
+   "cause": "Established designers do not want their work shown beside entries of doubtful quality, because the archivist checks only files and descriptions, and visitors may judge everyone by the weakest neighbour.",
+   "source": "http://www.dlib.org/dlib/march07/davis/03davis.html",
+   "suspected_from": "Reputation depends partly on company, as anyone who has run a gallery, journal or festival knows. The plan explains the technical check but not who decides what deserves a place, so one could ask how respected names will feel about it."
+  }
+ ],
+ "dropped": 1,
+ "revisions": 2
+}

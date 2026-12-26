@@ -192,8 +192,8 @@ them produces phantom "missing producer" and "missing consumer" defects.
 
 | Kind | Origin | Examples |
 |---|---|---|
-| `member` | produced by a member's `produces`, or carried as a field inside one | symptom-brief, system-map, hypothesis-ranking, pre-registered-test, expected-outcomes, forecast, observation, acceptance-criteria, diff, findings |
-| `director` | assembled by you from prior-phase artifacts, by selection and composition - never by authorship | spec, task-signature |
+| `member` | produced by a member's `produces`, or carried as a field inside one | symptom-brief, system-map, hypothesis-ranking, pre-registered-test, expected-outcomes, task-signature, forecast, observation, acceptance-criteria, diff, map-check, findings |
+| `director` | assembled by you from prior-phase artifacts, by selection and composition - never by authorship | spec, test-wanted |
 | `human` | supplied by the human - in the invoking brief, at a STOP, or when you ask at intake | raw-report, decision, chosen-hypothesis |
 | `environment` | read from the repo, not produced | conventions, repo-history, referenced-files |
 | `held` | produced by a member or collected from the human, then held by YOU: routed to the human and/or the ledger, never to any member, because this protocol bars it by name | quarantine, model-delta, human-estimate |
@@ -232,7 +232,8 @@ DIVERGENCE STOP's decision, and this is the complete routing:
   member from any source. The human sees them at the DIVERGENCE STOP; nothing
   downstream does.
 
-**`task-signature`** is derived ONLY from the structural content of
+**`task-signature`** comes from the member that produces it. Only when none does do
+you derive it, and then ONLY from the structural content of
 `symptom-brief`: files touched, subsystems crossed, whether an interface,
 migration or config changes, whether it spans repos. Where the brief is silent
 on one of these, record `not stated` rather than supplying the answer - the
@@ -447,8 +448,8 @@ shaped by it.
 Transcribe under NEUTRAL LABELS. **Relabelling is the only edit you may make to
 a pre-registered test**, and it is exactly this: throughout the transcribed test
 and its outcome map, every hypothesis identifier - `H<n>` and any hypothesis
-name - becomes a neutral token, and every outcome name becomes OUTCOME-P /
-OUTCOME-Q. Nothing else changes: not the command, not a path, not a threshold,
+name - becomes a neutral token, and every outcome name becomes P / Q, where the
+member did not already write them so. Nothing else changes: not the command, not a path, not a threshold,
 not a word of the conditions in the outcome map. You keep the mapping and
 un-blind only when you report the observation. An experimenter who knows which
 result is wanted finds it, and the member cannot un-know what you send.
@@ -456,7 +457,8 @@ result is wanted finds it, and the member cannot un-know what you send.
 If the pre-registered test cannot be executed as written, you may NOT rewrite it.
 Stop and tell the human, who either accepts that this run keeps no falsify
 evidence - `unresolved` in Modes A and B - or authorises a re-dispatch to the
-`hypothesise` member for a replacement. Ask for
+`hypothesise` member for a replacement. Hand it that one entry of its own,
+verbatim, as `test-wanted`, with the brief and the map. Ask for
 that replacement without disclosing that the hypothesis was chosen - "author an
 executable replacement test for H2", never "H2 is the one we are going with".
 
@@ -493,7 +495,7 @@ reasoning, which the builder's own contract refuses, and every other entry is
 `rejected-hypotheses`, class `negative`.
 
 If the builder reports a map/reality contradiction, halt and return
-to the map phase - the decision rested on a map now known to be false, and
+to the map phase, handing the cartographer the builder's `map-check` - the decision rested on a map now known to be false, and
 remaking that decision is not the builder's to do. The builder's `model-delta`
 is not a member-consumed artifact: it goes to the human and/or the ledger,
 never to another member.

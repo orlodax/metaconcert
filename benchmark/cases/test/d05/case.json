@@ -1,0 +1,34 @@
+{
+ "field": "energy or insulation for homes",
+ "form": "a policy proposal to a region",
+ "real_case": "Oorja, a fan-assisted advanced biomass stove and its pelletised crop-waste fuel, sold to over 400,000 households in India from 2006 by BP's Emerging Consumer Markets division and then by its spin-off First Energy. In a survey of 998 households in Maharashtra and Karnataka, only 9% of purchasing households still used the stove. Source: Thurber, Phadke, Nagavarapu, Shrimali and Zerriffi, 'Oorja in India', Energy for Sustainable Development, 2014, PMC4371602. I read the full text through the NCBI open-access text service (https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC4371602/unicode), because the ordinary article page showed a browser check. The disguised version moves it from cooking in India to room heating in Spain; all its names and figures are invented.",
+ "causes": [
+  {
+   "cause": "Once the plant buys prunings and pomace, they stop being waste: other energy users bid for them too, and residue costs climb far above €35 a tonne, dragging the pellet price up.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4371602",
+   "suspected_from": "The proposal prices the main raw material from what it is worth while nobody wants it. Anyone who has bought a by-product at scale would ask who else could use it, and whether growers and mills have signed a price for several years."
+  },
+  {
+   "cause": "The government holds the price of bottled butane steady while pellet prices follow costs, so the daily saving that persuaded families to buy the stove shrinks away.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4371602",
+   "suspected_from": "The whole household case rests on one comparison, €1.35 against €2.08, taken on a single day. A reader used to energy schemes would ask who sets the rival fuel's price and what happens if only one of the two moves."
+  },
+  {
+   "cause": "As pellets get dearer and buyers thin out, village shops find the trade not worth their while and stop stocking bags, so even willing households cannot get fuel nearby.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4371602",
+   "suspected_from": "The fuel reaches homes only through 140 independent shops on small commissions. Experience with any dealer network prompts the question of what a shop earns in a year once first stove sales are over, and what keeps it stocking a bulky product."
+  },
+  {
+   "cause": "When a stove breaks, the household finds repair difficult or costly, because help comes through the same thinning shop network, and it goes back to the butane heater.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4371602",
+   "suspected_from": "The text covers fitting, certification and measurement, then says nothing about the years after. For 9,000 appliances with a fan in scattered villages, anyone who has run an equipment programme would ask who mends them, with what parts, and who pays."
+  },
+  {
+   "cause": "A lit charge cannot be stopped and restarted at will as a gas heater can, so families wanting brief or irregular warmth find the stove inconvenient and reach for butane.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4371602",
+   "suspected_from": "The stove is described by a fixed charge lasting about four hours, while the appliance it replaces works with a knob. Someone who has seen new household devices abandoned would ask how it fits an ordinary day and whether the old heater stays in the house."
+  }
+ ],
+ "dropped": 1,
+ "revisions": 2
+}

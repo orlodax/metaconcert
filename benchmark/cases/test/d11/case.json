@@ -1,0 +1,29 @@
+{
+ "field": "a town centre, market or square",
+ "form": "a proposal to the town council",
+ "real_case": "Centro Comercial Feghali, with its sister centre San Bazar, in Bucaramanga, Colombia. The municipality's relocation project began in 1998 and moved street vendors into small indoor units. In 2010 about 300 of Feghali's 571 units were empty, as were 200 of San Bazar's 726. A second attempt in 2013 also failed: a reporter visiting a year later found 21 stalls in use, out of about 170 vendors first moved to Feghali. In 2018 about 30 of some 100 occupied units were reported as misused, often for storage.\n\nMain source: an investigative report published by the Universidad Autónoma de Bucaramanga in June 2010, \"Fracasa reubicación de vendedores ambulantes\" (https://unab.edu.co/fracasa-reubicacion-de-vendedores-ambulantes/). It is supported by follow-up reporting in the newspaper Vanguardia from 2013, 2014, 2018 and 2025.\n\nLimits: these are journalistic investigations, not a formal audit. A 2026 city council oversight document on the units exists, but I could not read its text, so I did not use it. I read the articles through a page-extraction tool that summarises them, so check any wording before quoting it. The link from each cause to the empty units is partly my inference, most of all for the register of vendors and the lack of publicity.",
+ "causes": [
+  {
+   "cause": "Some traders used their shuttered unit in the carpet works as a storeroom and went on selling from the pavement, so the aisles were lined with closed shutters.",
+   "source": "https://www.vanguardia.com/area-metropolitana/bucaramanga/2018/03/03/compromiso-de-alcaldia-de-bucaramanga-con-exambulantes-no-se-ha-cumplido/",
+   "suspected_from": "A cheap, dry, lockable space close to the old pitch is useful even to someone who never sells from it. Anyone who has let small units would ask what holders must do with them, and what happens if a unit stays shut."
+  },
+  {
+   "cause": "Once the units were handed out, nobody kept Station Street and Clock Street clear, so traders could return to the pavement without consequence and compete with those who had stayed inside.",
+   "source": "https://unab.edu.co/fracasa-reubicacion-de-vendedores-ambulantes/",
+   "suspected_from": "The proposal promises clear pavements but describes only a building. Its running costs pay for caretakers and a guard inside the hall. Someone used to street management would ask who patrols outside, with what powers and for how long."
+  },
+  {
+   "cause": "The list of people entitled to a unit was wrong: it left out genuine long-standing street sellers and included people who had never sold there, so units missed those working the pavements.",
+   "source": "https://www.vanguardia.com/area-metropolitana/bucaramanga/alcaldia-de-bucaramanga-no-sabe-donde-estan-los-vendedores-ambulantes-NYVL209062",
+   "suspected_from": "A precise figure of 186 for a shifting, informal group invites the question of how it was reached. When a unit and a cash grant are on offer, experienced people expect newcomers to sign up and absent sellers to be missed."
+  },
+  {
+   "cause": "Traders spent much of the €250 starting grant on old debts, and the stock they bought hardly sold, so they had nothing to carry them through the first slow months.",
+   "source": "https://www.vanguardia.com/area-metropolitana/bucaramanga/a-un-ano-del-despeje-la-reubicacion-de-ambulantes-en-bucaramanga-es-un-fracaso-MDVL241937",
+   "suspected_from": "The grant appears as a budget line with no stated purpose or conditions. People who live from daily takings often owe suppliers or lenders. Anyone who has run small-grant schemes would ask where a single cash payment goes first."
+  }
+ ],
+ "dropped": 2,
+ "revisions": 3
+}
