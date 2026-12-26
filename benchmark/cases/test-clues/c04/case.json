@@ -1,0 +1,33 @@
+{
+ "field": "a farming cooperative",
+ "form": "a plan for the members' meeting",
+ "real_case": "Tallgrass Prairie Producers Co-op, Kansas, USA: ten ranch families who marketed their own grass-fed beef from 1995 and ceased active operation in 2000, despite winning a best Kansas product award.\n\nSources opened:\n- SARE final report LNC95-078, on the co-op's development: https://projects.sare.org/project-reports/lnc95-078/\n- SARE final report LNC98-142, which gives the reasons for suspension: https://projects.sare.org/project-reports/lnc98-142/\n- The opening part of the post-mortem by the former business manager, Annie Wilson, \"Romance vs. Reality: Hard Lessons Learned in a Grass-fed Beef Marketing Cooperative\", as reproduced at https://www.cattletoday.com/threads/romance-vs-reality-hard-lessons-learned-in-a-grass-fed-beef-marketing-cooperative.107585/\n\nLimits: I could not read Wilson's full article, because the copies I tried were unavailable or came through as unreadable PDFs. I read the web pages through an extraction tool, so check wording against the originals before quoting. LNC98-142 names four reasons for the suspension: lack of expansion capital, high processing costs, insufficient sales volume and no paid professional management. Causes 1, 4 and 5 below rest on those. Causes 2, 3 and 6 (by-products, winter supply, distribution) come from LNC95-078, which records them as serious difficulties while the co-op was still trading; it does not say they caused the closure. That the members had not foreseen these problems is partly my inference, supported by the report's remarks that the work took far longer than planned and that they began naive about food distribution.",
+ "causes": [
+  {
+   "cause": "Skins earn their quoted price only by the full truckload, which so small a flock takes years to fill, so by-product income that large competitors collect routinely does not arrive.",
+   "source": "https://projects.sare.org/project-reports/lnc95-078/",
+   "suspected_from": "The tannery collects by the full load of 1,500 salted skins. The co-operative produces 600 a year, so one load takes two and a half years. The first-year budget nevertheless counts €3,600 from skins, stored meanwhile in a barn."
+  },
+  {
+   "cause": "Spring-born lambs kept through winter to supply customers every week cost their farms much more to finish, while the flat price pays nothing extra for them.",
+   "source": "https://projects.sare.org/project-reports/lnc95-078/",
+   "suspected_from": "Lambs are all born in April and May, but 12 a week are promised for 50 weeks. Later lambs stay on hay through winter and spring, without bought grain. The price is €7.60 in every month. The trial ran only from September to November."
+  },
+  {
+   "cause": "The co-operative pays for lambs and slaughter weeks before customers pay for the meat, so ordinary trading, and any growth, absorbs more cash than the founders have left.",
+   "source": "https://projects.sare.org/project-reports/lnc95-078/",
+   "suspected_from": "Farms are paid on the Friday after slaughter; customers pay at 45 days. After equipment, €9,000 of the €55,000 remains, about four weeks of lamb and abattoir bills. Growth to 1,000 lambs a year is envisaged."
+  },
+  {
+   "cause": "Full-time farmers run logistics, sales and accounts by rota and in the evenings, so the work exhausts them and nobody with professional experience steers the business towards viable size.",
+   "source": "https://projects.sare.org/project-reports/lnc98-142/",
+   "suspected_from": "Each week needs two people for the van, one at the abattoir and two at most Saturday tastings, from eleven families who live from their farms. One member does orders and invoices in the evenings. The budget has no wages, and a manager comes only after 1,000 lambs a year."
+  },
+  {
+   "cause": "Taking small orders to a distant city costs too much per kilo, and handing them to a wholesaler takes a share of the price that the budget cannot spare.",
+   "source": "https://projects.sare.org/project-reports/lnc95-078/",
+   "suspected_from": "The van travels 200 kilometres each way for 24 stops averaging 7.5 kilos, about 180 kilos a week. Van and fuel cost €12,600 for 9,000 kilos, with drivers unpaid. Wholesalers want 25 per cent, about €39,000 on €157,500 of sales, against a surplus of €14,560."
+  }
+ ],
+ "dropped": 1
+}

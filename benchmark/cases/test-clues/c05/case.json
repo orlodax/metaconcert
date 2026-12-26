@@ -1,0 +1,38 @@
+{
+ "field": "a festival, fair or sports event",
+ "form": "an email to the partners",
+ "real_case": "FIS Nordic World Ski Championships, Trondheim (Norway), February-March 2025. The organising company, Ski-VM Trondheim 2025 AS, forecast a surplus of about NOK 20 million until late January 2025, cut to 15 million on 28 January, and ended with a deficit of NOK 43.86 million. More than 100 creditors were left waiting for payment. The post-mortem is Trondheim kommunerevisjon's performance audit and ownership review, Rapport 5/2026-F, published in June 2026 and based on 49 interviews. The event is well known, but the audit is little known outside Norway.\n\nWhat I read: the audit office's own web page summarising the findings, plus NRK and Aftenposten articles on the report. The full PDF is linked from the audit office's page, but my tool could not extract its text, so the causes rest on those three pages and not on the report's full wording. Causes 3 and 4 depend mainly on Aftenposten's account of the report. In cause 4, the explanation for the weak VIP sales is the finance chief's view as reported there; the audit office's page says only that the company misjudged its VIP strategy.",
+ "causes": [
+  {
+   "cause": "The park suits national contests but lacks the warm-up rooms and judges' booths European rules require, so many more temporary structures must be hired than the bid-time €900,000 foresaw.",
+   "source": "https://www.trondheim.kommune.no/tema/politikk-og-planer/styrer-rad-og-utvalg/trondheim-kommunerevisjon/revisjonsrapporter/ski-vm-trondheim-2025-as.-forvaltningsrevisjon-og-eierskapskontroll",
+   "suspected_from": "The park is approved for national championships and has six changing rooms. There are 118 bands instead of 38, each with forty minutes in a closed warm-up room, and five judges per hall in enclosed booths. The council's €900,000 dates from the bid and covers marquees, extra seating and toilets."
+  },
+  {
+   "cause": "The organisers order temporary structures that the council pays for, with no written mandate, spending limit or approval step, so whoever bears the cost cannot control it.",
+   "source": "https://www.nrk.no/trondelag/gikk-over-40-millioner-i-underskudd-_-na-legger-kommunen-fram-sin-rapport-1.17907765",
+   "suspected_from": "The council pays for the structures outside the organisers' budget. Teresa's team places the orders and passes on the invoices. The arrangement was made by phone with Duarte in 2025 and is being repeated."
+  },
+  {
+   "cause": "Two whole hotels are reserved on an estimate; the free cancellation date passes without anyone handing back surplus rooms, and the organisers pay for empty beds.",
+   "source": "https://www.aftenposten.no/sport/i/2pPLWG/gransking-slakter-ski-vm-hadde-millioner-i-hemmelig-reserve",
+   "suspected_from": "All 410 rooms are reserved for ten nights, about €385,000. Rooms can be returned free until 31 January, but final lists of names arrive by 14 April. Rita handles accommodation together with accreditation and the volunteers."
+  },
+  {
+   "cause": "Organisations no longer think it proper to buy or accept expensive entertainment, so the hospitality packages, priced and counted on an old edition, remain largely unsold.",
+   "source": "https://www.aftenposten.no/sport/i/2pPLWG/gransking-slakter-ski-vm-hadde-millioner-i-hemmelig-reserve",
+   "suspected_from": "Hospitality is worth €620,000: 1,000 packages at €620 with dinner and a hotel night. Price and volume come from 2012. The first buyers approached are a hospital, a water company, a port authority, a university and the builders working for them, to entertain clients and guests."
+  },
+  {
+   "cause": "Monthly reports show only invoices already entered, in eight broad lines, so orders placed and bills waiting with section heads stay invisible and the overrun appears after the event.",
+   "source": "https://www.trondheim.kommune.no/tema/politikk-og-planer/styrer-rad-og-utvalg/trondheim-kommunerevisjon/revisjonsrapporter/ski-vm-trondheim-2025-as.-forvaltningsrevisjon-og-eierskapskontroll",
+   "suspected_from": "Each section head orders, approves the invoices and then sends them on. Finance is Henrique plus a bookkeeper two days a week, while the team grows from nine to 22. Partners receive one page with eight cost lines and the invoices entered so far."
+  },
+  {
+   "cause": "The authorities order additional guards shortly before the opening, when the organisers can neither refuse nor negotiate, and the security budget is exceeded.",
+   "source": "https://www.trondheim.kommune.no/tema/politikk-og-planer/styrer-rad-og-utvalg/trondheim-kommunerevisjon/revisjonsrapporter/ski-vm-trondheim-2025-as.-forvaltningsrevisjon-og-eierskapskontroll",
+   "suspected_from": "The €240,000 for security is the 2025 plan of a three-day national event extended to ten days, although 24 countries now take part. Police and civil protection visit in the second half of May, the licence follows that visit, and the event opens on 9 June."
+  }
+ ],
+ "dropped": 0
+}

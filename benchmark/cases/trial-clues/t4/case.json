@@ -1,0 +1,38 @@
+{
+ "field": "an aid or charity project",
+ "form": "a conversation of 8 to 12 turns between ",
+ "real_case": "Centralised solar charging stations for street vendors in Patna and Hajipur, Bihar, India (2014), run by the NGO Nidan with PowerGreen Renewables and Columbia University researchers. Stations were meant to serve clusters of about 25 vendors, 500 in all. Ten marketplaces were approached, stations operated in only three, about 25% of vendors there subscribed, and the intervention was stopped after roughly six months. The post-mortem is by David Szakonyi and Johannes Urpelainen: articles for the IGC and Ideas for India, which I read through a page-reading tool, and a paper in Habitat International (\"Solar power for street vendors? Problems with centralized charging stations in urban markets\"), of which I saw only the abstract-level summary in search results. The sources document the six causes; that the team had not foreseen them is my inference from the original plan and the authors' account of what went wrong.",
+ "causes": [
+  {
+   "cause": "The men who sell ice in each market stand to lose their trade to the hub, and have the local power to obstruct it or keep it out.",
+   "source": "https://www.theigc.org/blogs/solar-power-street-vendors",
+   "suspected_from": "U2: in each market the ice comes from one or two men who own the pickup and crusher, have been there for years, and also rent most sellers their tarpaulins and lamps. U1: the project replaces the ice sellers buy from them every day."
+  },
+  {
+   "cause": "Sellers asked to run the hub see it as a distraction from their own stall, so they demand high daily pay or neglect the job.",
+   "source": "https://www.ideasforindia.in/topics/environment/solar-power-for-street-vendors-lessons-from-an-experiment-in-bihar",
+   "suspected_from": "U4: the operator is a seller who keeps her stall, starts at half past five, collects, washes and takes fees in the evening, for 350 a day, when a seller clears around 600 on a good day."
+  },
+  {
+   "cause": "Sellers who only rent the boxes and packs have little reason to look after them, and the resulting damage falls outside the supplier's warranty.",
+   "source": "https://www.theigc.org/blogs/solar-power-street-vendors",
+   "suspected_from": "U5: boxes remain the charity's property, there is no deposit, sellers use them as counter and seat, and the two-year warranty is against manufacturing defects."
+  },
+  {
+   "cause": "Crowded markets offer no safe, suitable place for the panels and freezers, so installations are delayed or never happen.",
+   "source": "https://www.theigc.org/blogs/solar-power-street-vendors",
+   "suspected_from": "A3: the panels need about 20 square metres, with a locked cage beneath. U4: the hub must be within a hundred metres of the stalls, the permission covers 'any free spot', and stalls are packed up to the road with tin sheeting overhead."
+  },
+  {
+   "cause": "Only a fraction of sellers subscribe, so the operator's pay and other fixed daily costs fall on few payers and the fee cannot stay low.",
+   "source": "https://www.ideasforindia.in/topics/environment/solar-power-for-street-vendors-lessons-from-an-experiment-in-bihar",
+   "suspected_from": "U2 and A4: the income of 1,200 a day assumes all twenty sellers in each market pay, and every metical is allocated, mostly to costs that do not shrink with membership. U1: the survey reports a ranking of problems, not sign-ups."
+  },
+  {
+   "cause": "Cold packs are only slightly better than the ice sellers already have, too small a gain to justify the effort and cost of running a shared hub.",
+   "source": "https://www.theigc.org/blogs/solar-power-street-vendors",
+   "suspected_from": "U1: the fee is 60 against 70 for ice. U2: ice keeps fish good until about three, packs until about half past four, and most sellers have sold the bulk of their fish by two."
+  }
+ ],
+ "dropped": 0
+}

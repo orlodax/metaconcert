@@ -1,0 +1,38 @@
+{
+ "field": "public transport or mobility",
+ "form": "a grant application",
+ "real_case": "The Mobility as a Service (MaaS) Investment Fund pilots in Scotland: five publicly funded journey-planning and booking apps (Go-Hi, Tactran ENABLE, GetGo Dundee, GoSEStran, St Andrews MaaSterplan). Transport Scotland published the final evaluation on 24 February 2025: https://www.transport.gov.scot/publication/investment-fund-evaluation-final-report-mobility-as-a-service-maas/\n\nWhy it counts as a bad disappointment: Go-Hi, the one full plan-book-pay app, had 3,553 registrations and only 450 direct bookings 24 months after launch. GetGo Dundee had 324 accounts and was withdrawn because keeping it live, at £102,900 a year, was not judged good value. The Go-Hi app is also no longer available for download. The evaluation found the effect on modal shift still largely unknown and no clear commercial model. It was not a total failure: three apps were still live, and GoSEStran reached its target of 1,000 users.\n\nLimits: I read the evaluation's web chapters through a page-extraction tool, not the PDF or the pilots' own reports. The six causes come from different pilots within the programme, not all from one. The evaluation documents each problem, but it does not always say what the teams had believed beforehand. That they had not considered these points, or had underrated them, is partly my inference from what they built and offered.\n\nThe text moves the case from transport in Scotland to sport and leisure in Slovenia. All names, places and figures in it are invented.",
+ "causes": [
+  {
+   "cause": "Residents use the app to see what is open, then pay the venue as they always have, so few sales pass through it and the commission never covers running costs.",
+   "source": "https://www.transport.gov.scot/publication/investment-fund-evaluation-final-report-mobility-as-a-service-maas/viability/",
+   "suspected_from": "Residents ranked what is open today first and booking last. Anyone may browse without an account. After the grant, €18,600 of the €24,000 yearly cost depends on one sale in ten being paid for through the app."
+  },
+  {
+   "cause": "Most people browse without registering, or never see the confirmation email, so the suggestions, invitations and activity record reach only a small minority.",
+   "source": "https://www.transport.gov.scot/publication/investment-fund-evaluation-final-report-mobility-as-a-service-maas/impacts/",
+   "suspected_from": "Browsing needs no account. Registration requires an email address and a click on a link sent by email. The features meant to answer the wish for company exist only for registered users, and the target is 4,000 of them."
+  },
+  {
+   "cause": "Small organisations will not pay a flat connection fee for a service guaranteed for only twelve months, so they stay out and the promised complete list has gaps.",
+   "source": "https://www.transport.gov.scot/publication/investment-fund-evaluation-final-report-mobility-as-a-service-maas/viability/",
+   "suspected_from": "Each organisation pays €3,200 plus €480 a year, whatever its size. Eleven of the 23 have fewer than three employees. Public operation lasts twelve months. What they have signed are letters of support."
+  },
+  {
+   "cause": "The platform expects sessions with a fixed hour and number of places, so it cannot exchange data with guides' programs that set the hour after a group forms; users are sent elsewhere to book.",
+   "source": "https://www.transport.gov.scot/publication/investment-fund-evaluation-final-report-mobility-as-a-service-maas/viability/",
+   "suspected_from": "The platform reads a start time and a number of places, and has handled pools, gyms and courts. Seven of the 23 organisations take requests for a range of dates, confirm the hour later and use booking programs of their own."
+  },
+  {
+   "cause": "Promotion belongs to bodies with other duties, so whenever their own news takes priority the app drops out of their channels and the project cannot make up the lost publicity.",
+   "source": "https://www.transport.gov.scot/publication/investment-fund-evaluation-final-report-mobility-as-a-service-maas/viability/",
+   "suspected_from": "Municipal offices, health centres and the tourist board do the promotion, each within its normal publishing calendar. The project's only publicity budget of its own is €9,000 for printed material and the launch day."
+  },
+  {
+   "cause": "The voucher removes a cost that was not keeping people away, so it goes largely unredeemed and brings in few new users.",
+   "source": "https://www.transport.gov.scot/publication/investment-fund-evaluation-final-report-mobility-as-a-service-maas/viability/",
+   "suspected_from": "Cost came sixth of eight reasons for not taking part, behind not knowing what was on and having nobody to go with. A swim costs €4.50 and under-18s already enter municipal venues free. The incentive for a first visit is a €10 voucher."
+  }
+ ],
+ "dropped": 0
+}

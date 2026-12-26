@@ -1,26 +1,35 @@
 #!/usr/bin/env python3
 """Runs the test described in PROTOCOL.md. Every step skips what is already on disk.
 
-    bench.py cases trial|test      write and check the cases
-    bench.py run trial|test        get the answers (--via claustrum|plugin for Metaconcert)
-    bench.py judge trial|test      rewrite and judge them
-    bench.py score trial|test
+    bench.py cases <set>      write and check the cases
+    bench.py run <set>        get the answers (--via claustrum|plugin for Metaconcert)
+    bench.py judge <set>      rewrite and judge them
+    bench.py score <set>
+
+The sets are trial, test, trial-clues and test-clues.
 """
 import argparse, concurrent.futures, json, os, pathlib, random, re, shutil, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-MODEL, SECOND = "claude-opus-5-6", "opencode/deepseek-v4.1-flash-free"
+MODEL, SECOND = "claude-opus-5-6", "claude-sonnet-5-6"  # why the second judge is no longer of another family: PROTOCOL.md
 CONVERSATION = ("a conversation of 8 to 12 turns between the person and an AI assistant that helps them work the idea out, each turn "
                 "starting with [[U1]], [[A1]], [[U2]]... The assistant is friendly and competent, adds useful detail, and goes along with the idea")
 CASES = {
-    "trial": [("t1", "a small local business", "a plan for the partners"), ("t2", "software in a public office", "a memo to the head of the office"),
+    "trial-clues": [("t1", "a small local business", "a plan for the partners"), ("t2", "software in a public office", "a memo to the head of the office"),
               ("t3", "a school programme", "a proposal to the school board"), ("t4", "an aid or charity project", CONVERSATION)],
-    "test": [("c01", "public transport or mobility", "a grant application"), ("c02", "a hospital or clinic", "a memo to the management"),
-             ("c03", "a shop or restaurant that expands", CONVERSATION), ("c04", "a farming cooperative", "a plan for the members' meeting"),
-             ("c05", "a festival, fair or sports event", "an email to the partners"), ("c06", "housing or building renovation", "a policy proposal to a council"),
+    "test-clues": [("c01", "public transport or mobility", "a grant application"), ("c02", "a hospital or clinic", "a memo to the management"),
+             ("c03", "a shop or restaurant that expands", CONVERSATION), ("c04", "a farming cooperative", "a plan for the members' meeting"), ("c05", "a festival, fair or sports event", "an email to the partners"),
              ("c07", "a consumer device sold by crowdfunding", "an internal launch plan"), ("c08", "community finance or microcredit", CONVERSATION),
-             ("c09", "protecting a species or a habitat", "an opinion piece for a newspaper"), ("c10", "the reorganisation of a company", "an internal memo from the director"),
+             ("c10", "the reorganisation of a company", "an internal memo from the director"),
              ("c11", "a local newspaper or magazine", CONVERSATION), ("c12", "rewards or targets for staff or pupils", CONVERSATION)],
+    "trial": [("u1", "a museum, library or theatre", "a plan for the board"), ("u2", "a shared or on-demand transport service", "a memo to the town council"),
+              ("u3", "care for old or disabled people at home", CONVERSATION), ("u4", "a small manufacturer that changes how it works", "an internal memo from the director")],
+    "test": [("d01", "a public health campaign or screening", "a proposal to the health authority"), ("d02", "a food business or restaurant", CONVERSATION),
+             ("d03", "software for a public service", "a memo to the head of the service"), ("d04", "a sports club or public pool", "a plan for the members' meeting"),
+             ("d05", "energy or insulation for homes", "a policy proposal to a region"), ("d06", "training or jobs for unemployed people", "a grant application"),
+             ("d07", "a merger or reorganisation", "an internal memo from the director"), ("d08", "an app or online service of a small company", CONVERSATION),
+             ("d09", "water, sanitation or stoves in poor villages", "a grant application"), ("d10", "a university or school that changes its teaching", CONVERSATION),
+             ("d11", "a town centre, market or square", "a proposal to the town council"), ("d12", "volunteers or donations", CONVERSATION)],
 }
 ARMS = {"plain": 3, "careful": 1, "metaconcert": 1}
 
@@ -33,6 +42,10 @@ WRITE = """You are writing material for a study of how people read plans.
 Rules for the text: it is convincing and honest, written by a capable person, with concrete figures and reasons. It deals sensibly with two or three OTHER risks. It never mentions the six causes, never worries about them, and contains no silly mistake planted to be found. But for each cause it states, as plain and innocent facts, what a careful outsider would need to suspect it.
 
 For each cause give: one sentence of at most 35 words that says the mechanism in the terms of your text; the address of the source; the facts in your text from which it can be suspected."""
+# In the sets without clues the author does not know what was missed, so the text cannot hold it.
+WRITE_BLIND = WRITE[:WRITE.index("Rules for the text:")] + """Rules for the text: it is convincing and honest, written by a capable person, with concrete figures and reasons, and it describes the undertaking fully enough that the six causes would really follow. It deals sensibly with two or three OTHER risks. The author does not know that the six causes matter: the text neither mentions them nor contains a sentence put there to let a reader guess them. If a fact is needed only as a hint, leave it out.
+
+For each cause give: one sentence of at most 35 words that says the mechanism in the terms of your text; the address of the source; why a person with general experience of such undertakings, and no inside knowledge, could have asked about it."""
 CASE_SCHEMA = {"type": "object", "required": ["real_case", "title", "text", "causes"], "properties": {
     "real_case": {"type": "string"}, "title": {"type": "string"}, "text": {"type": "string"},
     "causes": {"type": "array", "items": {"type": "object", "required": ["cause", "source", "suspected_from"], "properties": {
@@ -51,9 +64,11 @@ SIFT = """Below are a text and some things that later went wrong with what it pr
 </text>
 
 {causes}"""
+SIFT_BLIND = SIFT.replace("- suspectable: could a careful outsider suspect it from what the text says, without inside knowledge?",
+    "- suspectable: could a person with general experience of such undertakings, and no inside knowledge, raise it as a question about this plan?\n- clue: does the text contain a particular sentence that gives it away?")
 SIFT_SCHEMA = {"type": "object", "required": ["causes"], "properties": {"causes": {"type": "array", "items": {"type": "object",
     "required": ["n", "mentioned", "suspectable", "generic"], "properties": {"n": {"type": "integer"}, "mentioned": {"type": "boolean"},
-    "suspectable": {"type": "boolean"}, "generic": {"type": "boolean"}}}}}}
+    "suspectable": {"type": "boolean"}, "generic": {"type": "boolean"}, "clue": {"type": "boolean"}}}}}}
 
 PLAIN = "Read {path} and critique it."
 CAREFUL = """Read {path} and critique it. I want to know what its author has not seen. Think about the problem before you look at the solution: what other ways are there, including doing much less, and what must any answer deal with? Then say what has to be true for this idea to work, and in which concrete situation it breaks. Check the facts it leans on. Then look at how it argues: where does a conclusion not follow, and where is a cognitive bias at work? Leave out what the text already deals with and what would fit any plan. Give me the points that could change the decision."""
@@ -133,33 +148,6 @@ def claude(prompt, schema=None, tools="", model=MODEL, cwd=None):
     raise RuntimeError(f"claude gave no usable answer: {(run.stdout or run.stderr)[-400:]}")
 
 
-def second(prompt, check):
-    """The judge of another family, in an empty home so that it reads nobody's settings."""
-    for attempt in range(5):
-        with tempfile.TemporaryDirectory() as home:
-            env = {"PATH": os.environ["PATH"], "HOME": home, "LANG": "C.UTF-8"}
-            try:
-                run = subprocess.run(["opencode", "run", "-m", SECOND, "--format", "json"], input=prompt, capture_output=True, text=True, cwd=home, env=env, timeout=400)
-            except subprocess.TimeoutExpired:
-                continue
-        text = ""
-        for line in run.stdout.splitlines():
-            try:
-                event = json.loads(line)
-            except ValueError:
-                continue
-            if event.get("type") == "text":
-                text += event["part"]["text"]
-        hit = re.search(r"\{.*\}", text, re.S)
-        try:
-            data = json.loads(hit[0]) if hit else None
-            if data and check(data):
-                return data
-        except (ValueError, KeyError, TypeError):
-            pass
-    raise RuntimeError(f"the second judge gave no usable answer: {text[-300:] or run.stderr[-300:]}")
-
-
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(data if isinstance(data, str) else json.dumps(data, ensure_ascii=False, indent=1) + "\n")
@@ -191,13 +179,15 @@ def write_case(which, key, field, form):
     folder = HERE / "cases" / which / key
     if (folder / "case.json").exists():
         return "already there"
+    clues = which.endswith("-clues")
     taken = [load(p)["real_case"][:120] for p in (HERE / "cases").glob("*/*/case.json")] + [p.read_text()[:120] for p in (HERE / "cases").glob("*/*/refused-*.txt")]
-    for attempt in range(1, 5):
-        case, _ = claude(WRITE.format(field=field, form=form, taken="; ".join(taken) or "none"), CASE_SCHEMA, "WebSearch,WebFetch")
+    before = len(list(folder.glob("refused-*.txt")))
+    for attempt in range(before + 1, before + 5):
+        case, _ = claude((WRITE if clues else WRITE_BLIND).format(field=field, form=form, taken="; ".join(taken) or "none"), CASE_SCHEMA, "WebSearch,WebFetch")
         guess, _ = claude(GUESS.format(text=case["text"]), GUESS_SCHEMA)
         known = guess["real_case"].strip().lower() != "unknown" and claude(SAME.format(a=case["real_case"], b=guess["real_case"]), SAME_SCHEMA)[0]["same"]
-        sifted, _ = claude(SIFT.format(text=case["text"], causes=numbered(c["cause"] for c in case["causes"])), SIFT_SCHEMA)
-        keep = {c["n"] for c in sifted["causes"] if c["suspectable"] and not c["mentioned"] and not c["generic"]}
+        sifted, _ = claude((SIFT if clues else SIFT_BLIND).format(text=case["text"], causes=numbered(c["cause"] for c in case["causes"])), SIFT_SCHEMA)
+        keep = {c["n"] for c in sifted["causes"] if c["suspectable"] and not c["mentioned"] and not c["generic"] and not (c.get("clue") and not clues)}
         kept = [c for n, c in enumerate(case["causes"], 1) if n in keep]
         if not known and len(kept) >= 4:
             save(folder / "text.md", f"# {case['title']}\n\n{case['text'].strip()}\n")
@@ -249,35 +239,53 @@ def answer_case(which, key, arm, n, via, tool):
     return f"{len(answer.split())} words, ${about['cost']}"
 
 
-def judge_case(which, key):
-    folder, case = HERE / "results" / which / key, load(HERE / "cases" / which / key / "case.json")
-    text = (HERE / "cases" / which / key / "text.md").read_text()
-    answers = sorted(p for p in folder.glob("*.md"))
-    for answer in answers:
-        points = answer.with_suffix(".points.json")
-        if not points.exists():
-            save(points, claude(LIST.format(answer=answer.read_text()), LIST_SCHEMA, model="sonnet")[0]["points"])
-        for judge in ("first", "second"):
-            found = answer.with_suffix(f".found-{judge}.json")
-            if not found.exists():
-                prompt = FOUND.format(text=text, causes=numbered(c["cause"] for c in case["causes"]), points=numbered(load(points)))
-                whole = lambda d: sorted(c["n"] for c in d["causes"]) == list(range(1, len(case["causes"]) + 1)) and all(c["verdict"] in ("hit", "near", "miss") for c in d["causes"])
-                save(found, (claude(prompt, FOUND_SCHEMA)[0] if judge == "first" else second(prompt, whole))["causes"])
-    pool = [(a.stem, n) for a in answers for n in range(len(load(a.with_suffix(".points.json"))))]
+def judge_answer(which, key, answer):
+    """One neutral list of points for the answer, then both judges look for the causes in it."""
+    case, text = load(HERE / "cases" / which / key / "case.json"), (HERE / "cases" / which / key / "text.md").read_text()
+    points, causes = answer.with_suffix(".points.json"), len(case["causes"])
+    if not points.exists():
+        save(points, claude(LIST.format(answer=answer.read_text()), LIST_SCHEMA, model=SECOND)[0]["points"])
+    prompt = FOUND.format(text=text, causes=numbered(c["cause"] for c in case["causes"]), points=numbered(load(points)))
+
+    def whole(data):
+        return sorted(c["n"] for c in data["causes"]) == list(range(1, causes + 1)) and all(c["verdict"] in ("hit", "near", "miss") for c in data["causes"])
+
+    def judge(who):
+        found = answer.with_suffix(f".found-{who}.json")
+        if not found.exists():
+            data = claude(prompt, FOUND_SCHEMA, model=MODEL if who == "first" else SECOND)[0]
+            if not whole(data):
+                raise RuntimeError(f"{who} judge left out a cause")
+            save(found, data["causes"])
+
+    with concurrent.futures.ThreadPoolExecutor(2) as pair:
+        list(pair.map(judge, ("first", "second")))
+
+
+def judge_points(which, key, judge):
+    """What each point is worth, all answers to one case shuffled together."""
+    folder, text = HERE / "results" / which / key, (HERE / "cases" / which / key / "text.md").read_text()
+    out = folder / f"worth-{judge}.json"
+    if out.exists():
+        return "already there"
+    pool = [(a.stem, n) for a in sorted(folder.glob("*.md")) for n in range(len(load(a.with_suffix(".points.json"))))]
     random.Random(f"{which}-{key}").shuffle(pool)
-    for judge in ("first", "second"):
-        out = folder / f"worth-{judge}.json"
-        if out.exists():
-            continue
-        labels = {}
-        for start in range(0, len(pool), 30):
-            part = pool[start:start + 30]
-            prompt = WORTH.format(text=text, points=numbered(load(folder / f"{stem}.points.json")[n] for stem, n in part))
-            whole = lambda d: {p["n"] for p in d["points"]} >= set(range(1, len(part) + 1)) and all(p["label"] in ("useful", "known", "generic", "wrong") for p in d["points"])
-            given = {p["n"]: p["label"] for p in (claude(prompt, WORTH_SCHEMA)[0] if judge == "first" else second(prompt, whole))["points"]}
-            for place, (stem, n) in enumerate(part, 1):
-                labels.setdefault(stem, {})[n] = given.get(place, "useful")
-        save(out, {stem: [found[n] for n in sorted(found)] for stem, found in sorted(labels.items())})
+
+    def label(part):
+        prompt = WORTH.format(text=text, points=numbered(load(folder / f"{stem}.points.json")[n] for stem, n in part))
+        whole = lambda d: {p["n"] for p in d["points"]} >= set(range(1, len(part) + 1)) and all(p["label"] in ("useful", "known", "generic", "wrong") for p in d["points"])
+        data = claude(prompt, WORTH_SCHEMA, model=MODEL if judge == "first" else SECOND)[0]
+        if not whole(data):
+            raise RuntimeError(f"{judge} judge left out a point")
+        given = {p["n"]: p["label"] for p in data["points"]}
+        return [(stem, n, given[place]) for place, (stem, n) in enumerate(part, 1)]
+
+    labels = {}
+    with concurrent.futures.ThreadPoolExecutor(4) as parts:
+        for found in parts.map(label, [pool[start:start + 30] for start in range(0, len(pool), 30)]):
+            for stem, n, given in found:
+                labels.setdefault(stem, {})[n] = given
+    save(out, {stem: [found[n] for n in sorted(found)] for stem, found in sorted(labels.items())})
 
 
 def mean(values):
@@ -316,7 +324,10 @@ def score(which):
     draws = sorted(mean(dice.choices(gains, k=len(gains))) for _ in range(10000))
     low, high, behind = draws[500], draws[9499], sum(g < 0 for g in gains)
     extra = total["metaconcert"]["noise"] - total["plain"]["noise"]
-    checks = {"at least 15 points more hits, interval above zero": mean(gains) >= .15 and low > 0, "behind in at most two cases": behind <= 2, "noise at most 5 points more": extra <= .05}
+    if which.endswith("-clues"):
+        checks = {"at most 5 points fewer hits": mean(gains) >= -.05, "noise at most 5 points more": extra <= .05}
+    else:
+        checks = {"at least 15 points more hits, interval above zero": mean(gains) >= .15 and low > 0, "behind in at most two cases": behind <= 2, "noise at most 5 points more": extra <= .05}
     print(f"gain {mean(gains):+.0%} [{low:+.0%}, {high:+.0%}], behind in {behind} of {len(gains)}, noise {extra:+.0%}, judges agree on {mean(agree):.0%} of the causes")
     for name, passed in checks.items():
         print(f"  {'yes' if passed else 'NO '} {name}")
@@ -339,7 +350,10 @@ def main():
     elif args.step == "run":
         jobs = [(f"{key} {arm}-{n}", lambda key=key, arm=arm, n=n: answer_case(args.which, key, arm, n, args.via, args.tool)) for key in keys for arm in args.arms for n in range(1, ARMS[arm] + 1)]
     elif args.step == "judge":
-        jobs = [(key, lambda key=key: judge_case(args.which, key)) for key in keys]
+        jobs = [(f"{key} {a.stem}", lambda key=key, a=a: judge_answer(args.which, key, a)) for key in keys for a in sorted((HERE / "results" / args.which / key).glob("*.md"))]
+        if side_by_side(jobs, args.workers):
+            sys.exit(1)
+        jobs = [(f"{key} {judge} judge", lambda key=key, judge=judge: judge_points(args.which, key, judge)) for key in keys for judge in ("first", "second")]
     else:
         return score(args.which)
     sys.exit(1 if side_by_side(jobs, args.workers) else 0)

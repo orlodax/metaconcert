@@ -1,0 +1,38 @@
+{
+ "field": "a school programme",
+ "form": "a proposal to the school board",
+ "real_case": "The WISE (Wellbeing in Secondary Education) project, England and Wales, 2016-2018. In 12 of 25 secondary schools, about 8% of staff were trained in Mental Health First Aid and then ran a confidential peer support service for colleagues. Other staff received shorter training. After two years teacher wellbeing was no better than in the 13 comparison schools (47.5 against 48.4 out of 70), at an average cost of £9,103 per school. Only about 6% of teachers reported using the service.\n\nMain report, opened and read through a page-reading tool: https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1003847\n\nWhat I could not open: the full NIHR report's process evaluation chapter (https://www.ncbi.nlm.nih.gov/books/NBK575512/), the pilot paper (https://pmc.ncbi.nlm.nih.gov/articles/PMC5053067/) and the acceptability paper (https://pmc.ncbi.nlm.nih.gov/articles/PMC9343291/). These sites blocked my tool, so causes 1, 4 and 5 rest on search summaries and extracts of those pages. Check them in a browser before citing.\n\nOn \"not considered or waved away\": the pilot had already reported the confidentiality worry and the preference for existing networks, and the full trial kept the same basic model. For the other causes, the sources show that they happened, not what the designers thought beforehand.\n\nDisguise: the country, names and all numbers are invented, and support for mental health has become help with classroom teaching.",
+ "causes": [
+  {
+   "cause": "Turning spontaneous lunch-table help into a named service with bookings and forms makes colleagues leave it to the Partners, so the informal conversations that already worked become rarer.",
+   "source": "https://www.ncbi.nlm.nih.gov/books/NBK575512/",
+   "suspected_from": "71 per cent of teachers already talked through a difficult lesson with a colleague in the past month, over lunch or on the way to the car park. The scheme gives that help a name, a trained group, a booking page and a form after each meeting."
+  },
+  {
+   "cause": "Partners' continuing support depends on another organisation's liaison officers, many of whose posts stay empty, so termly gatherings do not happen and the scheme loses momentum after the course.",
+   "source": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1003847",
+   "suspected_from": "The training team only teaches the course. All later termly gatherings fall to the regional service's liaison officers, whose five posts were created this spring. Only two officers have started."
+  },
+  {
+   "cause": "Teachers are worn down mainly by lesson load, marking and exam-based reviews, which a conversation with a Partner cannot change, so even useful meetings leave the reasons for leaving intact.",
+   "source": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1003847",
+   "suspected_from": "Of 49 leavers interviewed, 34 named marking and 27 lessons a week, and 28 named the exam-based annual review. Only 26 named lack of help. Everything the scheme provides is training and conversation."
+  },
+  {
+   "cause": "Struggling teachers doubt that what they admit to a Partner will stay private, because Partners are workplace colleagues, some of them reviewers, so those who most need help stay away.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5053067/",
+   "suspected_from": "Partners are serving teachers in the same school. In the pilot they included department heads who also conduct annual reviews. Each school is left to settle its own wording on confidentiality."
+  },
+  {
+   "cause": "The ballot picks people who already advise colleagues, so the scheme mostly relabels existing help, while teachers outside those networks are offered near-strangers and prefer whoever they already know.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5053067/",
+   "suspected_from": "The ballot asks \"Whom do you already turn to?\" It is held in May and names are published in June, before new staff arrive in late August. Yet 33 of the 57 leavers were in their first three years."
+  },
+  {
+   "cause": "Courses held inside working schools on teaching days get cut short or interrupted, so too few Partners receive the full training and the scheme starts below its intended strength.",
+   "source": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1003847",
+   "suspected_from": "The two-day course runs in each school's own library on ordinary weekdays in September. Lessons are covered by colleagues in their free periods, and Partners are kept at hand should their classes need them."
+  }
+ ],
+ "dropped": 0
+}

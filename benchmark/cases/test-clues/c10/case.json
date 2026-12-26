@@ -1,0 +1,38 @@
+{
+ "field": "the reorganisation of a company",
+ "form": "an internal memo from the director",
+ "real_case": "Tools, a Norwegian tool manufacturer, replaced its foremen with self-managing groups. Each group was represented by a spokesperson who changed weekly. Early enthusiasm was high (\"We won't return to the foreman system\"), but about eight years later researchers found serious coordination problems. The company then split leadership duties by domain among group members (the \"5-M\" model), which created further problems. The evaluation is a peer-reviewed case study with interviews and focus groups over 13 years: Ingvaldsen & Rolfsen, \"Autonomous work groups and the challenge of inter-group coordination\", Human Relations 65(7), 2012, DOI 10.1177/0018726712448203. What I could open was the British Psychological Society's Research Digest account of the study: https://www.bps.org.uk/research-digest/what-are-pitfalls-moving-away-hierarchy. The full journal article was not accessible to me, so all six causes rest on that digest and should be checked against the article before publication. My memo merges the company's two successive stages into one plan.",
+ "causes": [
+  {
+   "cause": "Because the contact changes every Monday, whoever holds the job can leave dull duties, such as handover notes, training records and passing on news, to the next person, so they are neglected.",
+   "source": "https://www.bps.org.uk/research-digest/what-are-pitfalls-moving-away-hierarchy",
+   "suspected_from": "The contact job passes on every Monday and each person holds it one week in twelve. The contact works on the line as usual, and the job includes the shift handover, training records and news from other departments."
+  },
+  {
+   "cause": "The contact cannot make crew mates accept something unpopular that the plant needs, such as lending people to another line, so crews settle on what is comfortable for their own members.",
+   "source": "https://www.bps.org.uk/research-digest/what-are-pitfalls-moving-away-hierarchy",
+   "suspected_from": "Crews settle breaks, rotation, holidays and lending people by agreement among themselves. The contact only carries out what was agreed, stays on the same grade and is an ordinary crew member again the next week."
+  },
+  {
+   "cause": "Each crew picks the running order that suits its own efficiency, making long runs of one product, so the cold store fills with meals not yet needed while others run short.",
+   "source": "https://www.bps.org.uk/research-digest/what-are-pitfalls-moving-away-hierarchy",
+   "suspected_from": "Crews decide their own running order and output per paid hour is posted every Friday. The trial gain came mostly from longer runs. There are 140 products, 50-minute changeovers, and about 2,200 of 2,600 pallet places already filled."
+  },
+  {
+   "cause": "When two crews want the same freezer or wash bay, each contact speaks for their own crew and nobody has the task of deciding between them, so disputes stay unresolved.",
+   "source": "https://www.bps.org.uk/research-digest/what-are-pitfalls-moving-away-hierarchy",
+   "suspected_from": "Eleven crews share two blast freezers and one wash bay. The supervisors' 7.15 meeting that shared them out ends. Contacts speak for their crew and arrange it directly with one another. The two trial crews each had their own line."
+  },
+  {
+   "cause": "Real problems rarely fit one of the four headings, so a role holder can pass an issue on as belonging to another heading, and it circulates without being solved.",
+   "source": "https://www.bps.org.uk/research-digest/what-are-pitfalls-moving-away-hierarchy",
+   "suspected_from": "Every problem is logged under one of four headings and goes to that role's holder. The four roles are held by four different people, and the fortnightly meetings bring together only holders of the same role."
+  },
+  {
+   "cause": "Role holders deal well with concrete problems on their own line, but large matters that cross all crews and headings, such as product launches, need overall coordination that nobody is equipped to give.",
+   "source": "https://www.bps.org.uk/research-digest/what-are-pitfalls-moving-away-hierarchy",
+   "suspected_from": "Two supervisors have steered about 30 launches a year through the plant. Each launch will now be divided under four headings. The production manager looks after customers, investment and budgets, with all eleven crews reporting to that one post."
+  }
+ ],
+ "dropped": 0
+}

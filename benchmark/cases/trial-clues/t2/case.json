@@ -1,0 +1,38 @@
+{
+ "field": "software in a public office",
+ "form": "a memo to the head of the office",
+ "real_case": "VIEW, the infringements (fines) management system bought by the Department of Justice and Community Safety in Victoria, Australia, for the new body Fines Victoria. It went live at the end of 2017 with roughly 5% of its functions working, against the 90% the vendor had said would be available. By March 2019 it had reached about 26%, and almost half its cost was written down. Main source: Victorian Auditor-General's Office, \"Implementing a New Infringements Management System\", May 2021, https://www.audit.vic.gov.au/report/implementing-a-new-infringements-management-system. All six causes come from this one report; section numbers are given with each. In the memo, the country, trade, names and figures are invented.",
+ "causes": [
+  {
+   "cause": "Permia was built for simple municipal permits in modest numbers; stretching it to 43 permits under seventeen acts means rebuilding much of it, so configuration becomes a large, late development job.",
+   "source": "https://www.audit.vic.gov.au/report/implementing-a-new-infringements-management-system (section 4.2)",
+   "suspected_from": "Permia's users are eleven town halls handling street-trading and event permits, the largest 40,000 a year. The office handles 900,000 applications, 43 kinds of permit and seventeen acts. The supplier has sixty people and will 'configure' the product between March and the autumn."
+  },
+  {
+   "cause": "Instalments fall due when modules are delivered, not when they are shown to work, so nearly all the money is gone before clerks find defects and the office has little leverage over the supplier.",
+   "source": "https://www.audit.vic.gov.au/report/implementing-a-new-infringements-management-system (section 5.7)",
+   "suspected_from": "Seven of eight equal instalments fall due on delivery of modules, the last of these on 26 September. The clerks' trial takes place in October. The eighth instalment falls due at opening."
+  },
+  {
+   "cause": "Toft specified the system, ran the scoring, directs the supplier and also reports progress to the board, so the board hears no independent view when the work Toft manages goes wrong.",
+   "source": "https://www.audit.vic.gov.au/report/implementing-a-new-infringements-management-system (section 5.5)",
+   "suspected_from": "One consultant drafted the specification, ran the tender scoring, directs the supplier daily and writes the monthly report. The board consists of the Director and the heads of Finance and Legal. The memo says a second person is deliberately not being paid."
+  },
+  {
+   "cause": "The old system's contract ends two days before opening, so if Permia is not ready the office has nothing to return to and must open with whatever works.",
+   "source": "https://www.audit.vic.gov.au/report/implementing-a-new-infringements-management-system (sections 2.4 and 3.1)",
+   "suspected_from": "Notice on the present system is given in June, before the October trial. Its contract ends on 31 December so as not to pay for two systems. The new system opens on 2 January for all permits at once."
+  },
+  {
+   "cause": "The 26 bodies have their own rules about who may decide or withdraw certain permits; nobody asked them, so the system handles their cases wrongly and this emerges only after opening.",
+   "source": "https://www.audit.vic.gov.au/report/implementing-a-new-infringements-management-system (section 4.1)",
+   "suspected_from": "Permits are issued on behalf of 26 public bodies. Requirements came from the acts, the office's own manual and workshops with its own clerks and lawyers. The bodies first see the system in November, at a presentation with login details, after the trial."
+  },
+  {
+   "cause": "The person with authority over the new division's procedures arrives after the system is built, so the supplier configures around undecided ways of working, settled provisionally by a project team that will not run them.",
+   "source": "https://www.audit.vic.gov.au/report/implementing-a-new-infringements-management-system (sections 5.1 and 2.5)",
+   "suspected_from": "Configuration begins in March and the last module before opening is delivered in September. The division and its head start on 1 December, and the head will then settle the working procedures. Until then the project team answers the supplier's questions."
+  }
+ ],
+ "dropped": 0
+}

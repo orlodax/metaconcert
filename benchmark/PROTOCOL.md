@@ -26,6 +26,15 @@ real failures.
   the first four and never after seeing the twelve. If it fails the twelve, they become trial cases
   and a new twelve are written.
 
+Two kinds of text, for the reason given under *What the first trial changed*:
+
+- **without clues** (`trial`, `test`): the author does not know what was missed, so nothing in the
+  text gives it away. A person with general experience could still have asked. The criterion below is
+  about these.
+- **with clues** (`trial-clues`, `test-clues`): the text states, as innocent facts, what one would
+  need to suspect each cause. This is a test of close reading. Metaconcert must not do worse there:
+  at most 5 points fewer hits than plain, and at most 5 points more noise.
+
 ## Who answers
 
 | | |
@@ -40,8 +49,8 @@ session, which in real life would be the one that had just agreed with the idea.
 ## Who judges
 
 Each answer is rewritten by one agent as a list of short points in one neutral style, so that length
-and headings do not say where it came from. Two judges from different model families, who are not
-told that there are arms, then read them:
+and headings do not say where it came from. Two judges, Claude Opus and Claude Sonnet, who are not told that there are
+arms, then read them:
 
 - for each cause: does a point raise it (*hit*), touch the area without the mechanism (*near*), or
   not at all (*miss*)?
@@ -61,8 +70,29 @@ All three, on the twelve:
 
 Whatever comes out is published here, with the cases, the answers and the judgements.
 
+## What the first trial changed
+
+Written after the first four cases and before any other text was read by anyone but its writer.
+
+At first every text held clues. On those four, **plain found 85% of the causes, careful 94% and
+Metaconcert 71%**. Two things were wrong, and both are dealt with in the open:
+
+- *The tool.* Only one of its readers had the whole text, and that one looks for bent reasoning. The
+  others work from a summary, where two harmless details that are fatal together do not survive. It
+  needs a reader that goes through the whole text for what will happen.
+- *The cases.* Asking the writer to leave a clue for every cause made a reading exercise, and planted
+  things are what this page set out to avoid. Any good session nearly fills it, so it cannot tell two
+  good tools apart. What people miss is mostly not in their text at all. Hence the second kind.
+
+The ten finished texts of the first kind were kept, unread, as a second test, so that the change of
+cases cannot hide the weakness it was found with. Two of the twelve had not passed the checks and
+were not replaced. The criterion was not touched.
+
+One more change, forced: the second judge was DeepSeek, on a free service whose allowance ran out
+during that trial. On the 120 verdicts it had given it agreed with Opus on 93% (kappa 0.75). From
+there on it is Claude Sonnet, so both judges are of one family.
+
 ## What this cannot show
 
-Judges and writers are models, and share habits with what they judge; the second family of judge
-only softens that. Causes known in hindsight are not all that mattered. And finding a cause is not
+Judges and writers are models of the same family as what they judge, and share its habits. Causes known in hindsight are not all that mattered. And finding a cause is not
 the same as a person taking it seriously.

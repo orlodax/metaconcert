@@ -1,0 +1,38 @@
+{
+ "field": "a hospital or clinic",
+ "form": "a memo to the management",
+ "real_case": "Health 1000, a \"one-stop\" GP practice for older people with complex needs in Barking and Dagenham, Havering and Redbridge (outer east London). Patients had to leave their own GP and re-register. It aimed for 1,000 patients within six months; by the end of May 2017 fewer than half that number had registered. The Nuffield Trust evaluation (April 2018) matched 407 patients with controls and found no significant difference in hospital use, although patients were very satisfied. The authors caution that follow-up averaged only 18 months and numbers were small, so this is a serious disappointment rather than a proven clinical failure.\n\nSources opened: the Nuffield Trust's web page summarising the evaluation, and Dr Mike Gill's article on its challenges and learning, on the same site. The full PDF (https://www.nuffieldtrust.org.uk/sites/default/files/2018-04/1524661229_bhr-2-complex-care-web.pdf) downloaded, but I could not extract its text, so nothing here relies on its body.\n\nLimit: the sources document all six as difficulties met in practice. They do not say outright that each was overlooked beforehand; that is my inference, strongest for recruitment, where the target and the extra payments to practices show what was expected. They also do not measure how much each one contributed.",
+ "causes": [
+  {
+   "cause": "Enrolment depends on local vets actively recommending a service that takes away their client and annual fee; a one-off handover payment does not make them willing recruiters.",
+   "source": "https://nuffieldtrust.org.uk/news-item/health-1000-challenges-and-learning",
+   "suspected_from": "The present vet confirms that the herd qualifies, presents the service to the farmer and signs the transfer. The annual fee, on average 17,000 kroner, moves with the agreement, while the practice gets a single payment of 6,000."
+  },
+  {
+   "cause": "Farmers may like the idea of the new team yet refuse to join, because joining means giving up a vet they have known and trusted for many years.",
+   "source": "https://www.nuffieldtrust.org.uk/research/patient-centred-care-for-older-people-with-complex-needs",
+   "suspected_from": "A farm holds only one agreement, so joining means transferring it. Half of these farms have had the same vet for more than fifteen years. The 82% in the survey said they would value longer visits and one team; 312 of 780 farms replied."
+  },
+  {
+   "cause": "With one base serving scattered farms in three counties, driving consumes the working day, so the vets cannot make the planned number of visits.",
+   "source": "https://www.nuffieldtrust.org.uk/research/patient-centred-care-for-older-people-with-complex-needs",
+   "suspected_from": "The whole team is based at Storvik, and the outermost farms are two and a half hours away by road. Each vet has about 22 one-hour visits a week, and every herd is seen every three weeks."
+  },
+  {
+   "cause": "Vets cannot issue prescriptions from the farm, so treatment decided in the barn waits until someone is back at base to print and sign the paper.",
+   "source": "https://www.nuffieldtrust.org.uk/research/patient-centred-care-for-older-people-with-complex-needs",
+   "suspected_from": "Notes are entered on a tablet in the barn and the cars carry only first doses. Prescriptions for the rest of a course are printed and signed at Storvik, then sent to the farm's pharmacy, while the vets spend their days on distant farms."
+  },
+  {
+   "cause": "In emergencies, inexperienced duty vets who do not know the herd's plan change its carefully balanced treatment, undoing the team's work without benefit.",
+   "source": "https://nuffieldtrust.org.uk/news-item/health-1000-challenges-and-learning",
+   "suspected_from": "Nights and weekends stay with the municipal rota, whose vets are often in their first years of practice, treat what they find and leave a note. The plan balances six or seven medicines and feeding measures and is kept in the service's own records."
+  },
+  {
+   "cause": "Equipment comes from three county bodies with different procedures and entitlement rules, so the same need is met on one farm and delayed or refused on another.",
+   "source": "https://nuffieldtrust.org.uk/news-item/health-1000-challenges-and-learning",
+   "suspected_from": "Recovery pens, hoists and trimming crushes are borrowed, not bought. Each of the three county farmers' associations keeps its own store and lends to its members on its own terms, while one team serves farms in all three counties."
+  }
+ ],
+ "dropped": 0
+}

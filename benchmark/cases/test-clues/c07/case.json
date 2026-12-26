@@ -1,0 +1,38 @@
+{
+ "field": "a consumer device sold by crowdfunding",
+ "form": "an internal launch plan",
+ "real_case": "Noria, later renamed Kapsul: a slim window air conditioner from a Philadelphia (USA) company led by Kurt Swanson. It raised over $2 million on Kickstarter and Indiegogo in 2016 from more than 5,000 backers, with delivery estimated for March 2017. Shipping slipped for years. By May 2023 only about 1,000 backers had received an order, the money had run out, and the interim CEO expected liquidation. The main sources are Philadelphia magazine's follow-up reports of 2017, 2021 and 2023, plus Technical.ly (2018). There is no formal audit. The articles report the problems themselves; that the team overlooked or played them down is partly my inference. For example, the 2016 campaign did disclose a general risk of a late launch. Where a cause sentence goes further than the articles (why the parts depended on each other, how the name was checked, why no spares existed), that detail belongs to the fictional plan.",
+ "causes": [
+  {
+   "cause": "The new slim blower, running in its finished housing, gives off an irritating tone that a calculated decibel figure does not reveal, so a different fan has to be found late in development.",
+   "source": "https://www.phillymag.com/news/2017/04/18/noria-air-conditioner-kickstarter-kurt-swanson",
+   "suspected_from": "The small blower turns at 9,000 rpm; the 31 dB(A) is the supplier's calculation; the household trial used a deeper prototype with a different, catalogue blower; the dryer runs overnight by bedroom doors."
+  },
+  {
+   "cause": "Motor, impeller, heater and air channel are custom-made and depend on each other, so correcting one alters the others and triggers further long sample rounds beyond the two scheduled.",
+   "source": "https://technical.ly/philly/2018/05/21/ben-franklin-noria-kapsul-kickstarter-ac/",
+   "suspected_from": "Three suppliers make parts to the company's own drawings; the air channel is also motor mount and heater frame; the depth falls from 95 to 62 mm; each sample round takes six to seven weeks and there are two."
+  },
+  {
+   "cause": "Missing the short August assembly slot costs far more than the slip itself: the lines are taken until the Lunar New Year, so dryers arrive after the ski season.",
+   "source": "https://www.phillymag.com/news/2017/04/18/noria-air-conditioner-kickstarter-kurt-swanson",
+   "suspected_from": "Assembly runs only from 4 to 22 August; the factory's lines are full from September until the Lunar New Year; the sea voyage lasts until mid-October; parcels arrive a month before most lifts open."
+  },
+  {
+   "cause": "Backers' price is fixed almost a year before delivery, while production, freight and duty are paid later at current rates, so rising costs turn every pledged dryer into a loss.",
+   "source": "https://www.phillymag.com/news/2021/06/23/kapsul-air-conditioner-noria-kickstarter/",
+   "suspected_from": "€149 is final and includes VAT and delivery; the factory quotation and freight rate date from April; pledges are taken in November and goods sail the next August; the €32 margin at 3,200 units just covers moulds and certification; the €219 shop sales start a year later."
+  },
+  {
+   "cause": "Another business claims rights to the name Tovik, and the legal dispute forces a rebrand after the name has already been publicised and built into the product.",
+   "source": "https://www.phillymag.com/news/2021/06/23/kapsul-air-conditioner-noria-kickstarter/",
+   "suspected_from": "The name was settled in a week on the basis of a free domain and acceptance by the business register; it is moulded into the front cover; sales start in four countries at once."
+  },
+  {
+   "cause": "Some delivered dryers turn out faulty, but every unit built already belongs to a backer, so there are no replacements to send and no money or staff for customer service.",
+   "source": "https://www.phillymag.com/news/2023/05/09/noria-kapsul-air-conditioner-kickstarter/",
+   "suspected_from": "The factory builds exactly the number pledged; every carton carries a backer's address and goes straight to the parcel carrier; there is no warehouse or stock; the itemised unit costs and the partners' budget show no line for returns, repairs or support."
+  }
+ ],
+ "dropped": 0
+}

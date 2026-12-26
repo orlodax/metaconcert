@@ -1,0 +1,6 @@
+GoActive, a 12-week programme to raise physical activity among 13-14-year-olds in England. Older students acted as mentors in tutor time, classes chose the activities, and points earned rewards. After a promising pilot (+5.1 minutes a day of moderate-to-vigorous activity), a randomised trial in 16 schools (2,862 students) found no benefit at 10 months: the adjusted difference was -1.91 minutes a day (95% CI -5.53 to 1.70). It cost about £13 per student and was judged not cost-effective.
+
+Sources opened: the trial report (PLOS Medicine, 2020) and the mixed-methods process evaluation (Children, 2020). I read both through a page-reading tool, not in full. I could not open the pilot paper; its result comes from a search summary.
+
+Limit on the 'not considered or waved away' condition: the passages I read do not say outright which problems the designers had failed to foresee. That is my inference from the design going ahead with these features and the evaluators reporting the problems afterwards. The pilot had already prompted requests for more mentorship, better training and simpler points recording, so the training problem (cause 5) was at least partly signalled. The evaluations support these as contributing factors, not as separately proven causes. The trade, country, names and all figures in the proposal are invented.
+recognised

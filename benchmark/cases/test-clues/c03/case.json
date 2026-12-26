@@ -1,0 +1,38 @@
+{
+ "field": "a shop or restaurant that expands",
+ "form": "a conversation of 8 to 12 turns between ",
+ "real_case": "Sacramento Natural Foods Co-op's second store in Elk Grove, California. It opened in June 2005 and closed in January 2007, after costs rose from $2.8 million to $4.7 million and sales ran below 66 percent of the market-study projections. The main source is the \"Elk Grove Case Study\" by Patricia Cumbie in Cooperative Grocer (Nov-Dec 2007), based on interviews with the general manager and outside advisers. A follow-up article in the same archive, \"Extreme Makeover at Sacramento Co-op\" (https://archive.grocer.coop/node/6908), gives the sales shortfall. In the text the grocery co-op becomes a butchery and deli in New Zealand, and all names and figures are invented.",
+ "causes": [
+  {
+   "cause": "Built end-on with side parking and brass words that could belong to a church or community hall, the shop is not recognised as a butchery by passing drivers.",
+   "source": "https://archive.grocer.coop/node/6665",
+   "suspected_from": "The building stands end-on to a road carrying 14,000 vehicles a day; the parking and entrance are along the side; the lettering says only \"Land. Table. Gather.\"; the shop's name is beside the door; there is no large sign."
+  },
+  {
+   "cause": "The new residents are commuters with heavy recent mortgages, so despite good incomes they have little time for an extra food stop and little spare money for premium meat.",
+   "source": "https://archive.grocer.coop/node/6665",
+   "suspected_from": "Most of the 1,400 houses were bought in the last three years by young families on first mortgages, at around $890,000 against a median household income of $148,000; two-thirds of working adults commute to the city."
+  },
+  {
+   "cause": "The sales forecast is drawn from inner-city shops matched on income, age and education, so it carries city shopping habits into a new outer district where they may not hold.",
+   "source": "https://archive.grocer.coop/node/6665",
+   "suspected_from": "The study matched only income, age and education, and its eleven comparison shops are all in inner Wellington, Auckland and Christchurch, while the site is a newly built district up the coast."
+  },
+  {
+   "cause": "The rush to beat the council charge hands the job to the developer's team, who do not know butcheries, so costly changes and delays follow once the real layout is settled.",
+   "source": "https://archive.grocer.coop/node/6665",
+   "suspected_from": "Plans must be lodged within 90 days to save $65,000; the shopfitters who have built butcheries are booked until August; the developer's team has just built a medical centre; kitchen and cold-room layout is settled after the drawings go in."
+  },
+  {
+   "cause": "Staff are hired early and in full for forecast sales, and the partners are reluctant to cut them, so wages stay fixed when sales come in lower.",
+   "source": "https://archive.grocer.coop/node/6665",
+   "suspected_from": "Eight permanent full-time staff are set by the $2.4 million forecast; four of them start five months before opening; the firm has never laid anyone off and the partners want to keep it that way."
+  },
+  {
+   "cause": "Local families assume the shop is expensive and only for special occasions, so they keep doing the weekly shop at the supermarket they already know.",
+   "source": "https://archive.grocer.coop/node/6665",
+   "suspected_from": "The shop is known as \"the jeweller of butchers\"; it brings the same range and prices, averaging $58 a sale; a big supermarket is 300 metres away; the plan is to be where families do their weekly shop."
+  }
+ ],
+ "dropped": 0
+}

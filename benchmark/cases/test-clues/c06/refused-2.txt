@@ -1,0 +1,10 @@
+Louisiana's Small Rental Property Program (Road Home), USA, launched January 2007 to repair small landlords' homes after hurricanes Katrina and Rita. By early November 2008, 352 landlords had received about $23 million of $869 million allocated. By July 2009, 14% of the 10,115 funded units were complete.
+
+Main investigative report: GAO-10-17, https://www.gao.gov/assets/a300107.html. I opened it as a web page, along with two congressional hearing transcripts and one news report. I read them through a page-extraction tool, so check wording before quoting.
+
+Limits of the evidence:
+- GAO documents payment after completion and the rule changes, and links both to delay.
+- The bank, credit, split-programme and case-system causes come from officials, witnesses and press reporting.
+- The title cause is the thinnest for this programme. It rests on one applicant's testimony, though another witness at the same hearing called ownership and occupancy documentation the largest single hurdle in the sister homeowner programme.
+- The 2008 credit crisis made the lending problem worse, but lenders said many owners could not have qualified even before it.
+recognised

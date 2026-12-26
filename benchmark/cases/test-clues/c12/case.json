@@ -1,0 +1,38 @@
+{
+ "field": "rewards or targets for staff or pupils",
+ "form": "a conversation of 8 to 12 turns between ",
+ "real_case": "Performance-based financing of primary health centres in Burkina Faso: a 2011 pre-pilot in 3 districts, then a revised model from 2014 extended to 12 districts. Centres were paid per service recorded, plus a quality bonus, and part of the money went to staff as premiums. Post-mortem: Turcotte-Tremblay, Gali Gali and Ridde, a multiple case study of the unintended consequences in 6 primary healthcare facilities, International Journal of Health Policy and Management. It reports falsified registers, manipulated premium calculations, tolerance of falsification by supervisors, and demotivated staff.",
+ "causes": [
+  {
+   "cause": "Because payment rests on registers and sheets that the shops write themselves, staff under pressure fill in sessions and visits afterwards or invent them, and the recount simply confirms the false entries.",
+   "source": "https://www.ijhpm.com/article_3836.html",
+   "suspected_from": "Fees of 30 and 110 zloty are paid per recorded service. The adviser completes the visit sheet and files it at the shop. The one verifier only recounts lines and sheets on the shelf and makes no appointments with the public."
+  },
+  {
+   "cause": "Coordinators who score quality are judged on their own shops' results, so they overlook doctored records or even advise on them, and nobody reports the problem.",
+   "source": "https://www.ijhpm.com/article_3836.html",
+   "suspected_from": "The three area coordinators each score the six shops they look after and know well. Their own annual review already rests on how those same six shops perform."
+  },
+  {
+   "cause": "Shops push kit buyers into paid-for advice sessions by refusing or surcharging plain counter sales, so the count rises while some customers leave with nothing.",
+   "source": "https://www.ijhpm.com/article_3836.html",
+   "suspected_from": "About 26,000 people a year come in just to buy a kit, more than twice the number of sessions. A kit sale earns the shop nothing, a session earns 30 zloty, and each shop runs its counter in its own way."
+  },
+  {
+   "cause": "Equipment and staff bonuses come out of the same account, so every camera bought cuts people's pay, and shops put off purchases the service needs.",
+   "source": "https://www.ijhpm.com/article_3836.html",
+   "suspected_from": "The shop holds its earnings, buys what it needs and shares whatever is left among staff. In the example, 5,300 of 13,300 zloty goes on equipment and running costs, leaving about 1,500 per person."
+  },
+  {
+   "cause": "The manager enters the figures that set everyone's share, including their own, so service years, attendance and marks get adjusted for personal gain and the team falls into disputes.",
+   "source": "https://www.ijhpm.com/article_3836.html",
+   "suspected_from": "The manager alone fills in the points sheet with grade, years, days present and an evaluation mark. They also draw from the same pool, with 25 extra points when a typical adviser has about 60 in total."
+  },
+  {
+   "cause": "Assistants' sessions score zero for quality however well done, so assistants lose heart and shops enter a certified adviser's name on work that adviser did not do.",
+   "source": "https://www.ijhpm.com/article_3836.html",
+   "suspected_from": "Assistants are 36 of 96 staff and led about 3,800 of 11,400 sessions, mostly in the smaller shops. A record without a certificate number scores zero, and the lead's name is just a column in the register."
+  }
+ ],
+ "dropped": 0
+}

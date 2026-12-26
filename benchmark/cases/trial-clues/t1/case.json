@@ -1,0 +1,38 @@
+{
+ "field": "a small local business",
+ "form": "a plan for the partners",
+ "real_case": "Renaissance Community Co-op (RCC), a community-owned grocery store in Greensboro, North Carolina, USA. It had a soft opening in October 2016 and closed in January 2019. The post-mortem is by three people closely involved, Marnie Thompson, Sohnie Black and Ed Whitfield: \"The Ballad of the RCC, or 'Nice Try. Now Try Again'\", Nonprofit Quarterly, https://nonprofitquarterly.org/the-ballad-of-the-rcc-or-nice-try-now-try-again/. It says sales were less than a third of what was needed, and that lack of capital was not a primary cause.\n\nNotes on the evidence:\n- All six causes come from this one insider post-mortem, not an independent audit.\n- I read it through a tool that returns summaries and short quotations, not the full text.\n- The case is known among US food co-ops but little known outside them.\n- The article says the till system had limitations that made its data untrustworthy, but the passages I obtained do not say which. The till details in the plan are my invention.\n- The trade is changed from grocery to hardware. The kitchen built without a full hood and venting system becomes a cutting room without ducted dust extraction.",
+ "causes": [
+  {
+   "cause": "Variety stores selling cheap paint, brushes and tools take the small everyday purchases, but the 2022 study counted only hardware and DIY stores, and more variety stores have opened since.",
+   "source": "https://nonprofitquarterly.org/the-ballad-of-the-rcc-or-nice-try-now-try-again/",
+   "suspected_from": "The study dates from spring 2022 and the shop opens in March 2027. It counted only hardware and DIY stores. The Penny Barn next door sells paintbrushes. Two more variety stores have opened since 2023. Two thirds of sales should be everyday purchases under €25."
+  },
+  {
+   "cause": "After sixteen years, the Saturday trip to Carrickmore is a fixed habit, and with no campaign before opening, the shop's mere presence will not break it.",
+   "source": "https://nonprofitquarterly.org/the-ballad-of-the-rcc-or-nice-try-now-try-again/",
+   "suspected_from": "The last hardware shop closed in 2011. People combine the 24 km drive with the weekly groceries. The 71% is what people said in a survey, not what they did. The only promotional money is €2,000 for the sign and opening day, out of €390,000."
+  },
+  {
+   "cause": "Without ducted extraction, inspectors can restrict the cutting room to minor work, removing the high-margin made-to-order sales and the outlet for offcuts and marked boards.",
+   "source": "https://nonprofitquarterly.org/the-ballad-of-the-rcc-or-nice-try-now-try-again/",
+   "suspected_from": "The ducted extraction quoted at €17,000 is left out and the saws have only dust bags. The room opens on to the shop floor, where customers watch. The work earns 65% against 33% on goods and supplies nearly a quarter of gross margin by year three."
+  },
+  {
+   "cause": "Dark glass and no cars in front make the shop look shut from the road, so passing drivers do not notice it or stop.",
+   "source": "https://nonprofitquarterly.org/the-ballad-of-the-rcc-or-nice-try-now-try-again/",
+   "suspected_from": "The windows get bronze solar glass. Cars enter from the side and park behind the pharmacy. A planted walkway lies between the shop front and the road."
+  },
+  {
+   "cause": "The tills cannot record what is sold by length or weight item by item, so the sales report misleads the manager, who reorders blind and stocks the wrong goods.",
+   "source": "https://nonprofitquarterly.org/the-ballad-of-the-rcc-or-nice-try-now-try-again/",
+   "suspected_from": "The system comes from a café and gift shop and costs half the price of the trade alternative. Timber, chain and loose fixings go through on department keys. Reorders across 7,500 lines are made every Monday from its sales report."
+  },
+  {
+   "cause": "The job needs an experienced shop manager, but hardly anyone applied, and the likeable product expert chosen must learn buying, staffing and accounts while already running the shop.",
+   "source": "https://nonprofitquarterly.org/the-ballad-of-the-rcc-or-nice-try-now-try-again/",
+   "suspected_from": "One person handles buying, staff, stock and monthly accounts. The advertisement drew two replies. Declan's stated experience is eight years on a paint counter. Support is a monthly session on the accounts with Siobhán, and the other partners keep their present jobs."
+  }
+ ],
+ "dropped": 0
+}

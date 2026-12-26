@@ -1,0 +1,38 @@
+{
+ "field": "community finance or microcredit",
+ "form": "a conversation of 8 to 12 turns between ",
+ "real_case": "The credit component of the Community Empowerment Project (CEP), East Timor (now Timor-Leste), from 2000. It was a World Bank-backed reconstruction project in which elected village councils approved both infrastructure grants and small loans to groups. Post-mortem: John D. Conroy, \"Timor-Leste: Independent Review of the Credit Component of the Community Empowerment Project\", World Bank Social Development Paper CPR 11, March 2004. The review reports national repayment of 31.4% at end-August 2003, measured against total lending, including instalments not yet due. It expected losses of at least about 60% of the money disbursed. About 54% of initial loans went to small shops or market stalls. Full text: https://documents1.worldbank.org/curated/en/906371468762350791/txt/multi0page.txt. Caveats: I read the report through a page-reading tool that extracts passages, not line by line. The finding on copycat shops comes from the review's field visit to one area (Maliana), so it is narrower evidence than the other five.",
+ "causes": [
+  {
+   "cause": "The village councils choose the borrowers but lose nothing if loans fail. The foundation carries the loss and its cashier does the collecting, so councillors have little reason to refuse a weak or well-connected applicant.",
+   "source": "https://documents1.worldbank.org/curated/en/906371468762350791/txt/multi0page.txt",
+   "suspected_from": "U2: seven elected volunteers choose the loans; once they sign the list 'their part is done'; the money stays on the foundation's books and the cashier collects."
+  },
+  {
+   "cause": "Loans arrive through the same coordinators, form and evening as two years of gifts, so villagers take them for another grant and feel little duty to repay.",
+   "source": "https://documents1.worldbank.org/curated/en/906371468762350791/txt/multi0page.txt",
+   "suspected_from": "U1: two years of grants from a mine settlement fund. U3: the same three coordinators, the same form with an extra page, and signing on the same evening as this year's grants."
+  },
+  {
+   "cause": "With only one round, paying on time never earns another loan, so borrowers lose the main practical reason to keep paying an unsecured debt.",
+   "source": "https://documents1.worldbank.org/curated/en/906371468762350791/txt/multi0page.txt",
+   "suspected_from": "U9: a single round, one chance per household, the fund ends in year three, and repayments go towards a minibus that serves everybody."
+  },
+  {
+   "cause": "Groups are put together to qualify for the loan. Many are a front for one dominant person, so the other members neither share the business nor press for repayment.",
+   "source": "https://documents1.worldbank.org/curated/en/906371468762350791/txt/multi0page.txt",
+   "suspected_from": "U4: loans go only to groups of five; sixty groups registered within ten days of the announcement; each names a leader, whose own bank account receives the money."
+  },
+  {
+   "cause": "Farm borrowers earn once or twice a year but owe equal instalments every month, so they fall behind long before their potatoes, lambs or raspberries are sold.",
+   "source": "https://documents1.worldbank.org/curated/en/906371468762350791/txt/multi0page.txt",
+   "suspected_from": "U5: twenty-nine farming loans, with potatoes sold in September and October, lambs before Easter, raspberries in July and August. U6: 24 equal monthly payments starting a month after signing, same terms for everyone. A6: about €136 a month."
+  },
+  {
+   "cause": "Neighbours copy the same idea, so too many small shops open at once and split the same few customers, leaving each with too little profit to cover its instalments.",
+   "source": "https://documents1.worldbank.org/curated/en/906371468762350791/txt/multi0page.txt",
+   "suspected_from": "U1: twelve villages with about 2,900 people in all. U5: thirty-one of the sixty groups want a grocery or general shop, and each council draws up its own list. That is under 100 residents per new shop."
+  }
+ ],
+ "dropped": 0
+}

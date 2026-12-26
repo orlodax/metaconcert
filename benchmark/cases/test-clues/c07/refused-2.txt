@@ -1,0 +1,8 @@
+CST-01, "the world's thinnest watch", by Central Standard Timing (Chicago, USA). This 0.8 mm e-paper wristwatch was crowdfunded on Kickstarter in January-February 2013. It raised about $1.03 million from some 7,660 backers, plus about $322,000 in pre-orders. By April 2015 only 80 had been shipped, against 8,243 owed. The manufacturer ended production in 2015 and the company was bankrupt by May 2016.
+
+Evidence: NBC Chicago's investigation (https://www.nbcchicago.com/news/local/cst-01-kickstarter-central-standard-timing/112766/?amp=1), the founders' own explanations as reported by Evertiq, PCWorld and CBS News, and a backer's review of the company's updates. I found no single formal audit. The case had some technology press coverage at the time, so it is not wholly obscure.
+
+Access: I opened every address listed under the causes except the Kickstarter update, which refused my automated request. I saw that one only as search excerpts, so check it in a browser. It is always given as a second source, next to a page I did open.
+
+Limits: the sources establish each mechanism, but not always that the founders had expressly considered and dismissed it. For the most part that is inferred from their early estimates and later explanations.
+recognised

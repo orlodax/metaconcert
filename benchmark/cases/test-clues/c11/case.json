@@ -1,0 +1,38 @@
+{
+ "field": "a local newspaper or magazine",
+ "form": "a conversation of 8 to 12 turns between ",
+ "real_case": "The Devil Strip, a free local arts and culture magazine in Akron, Ohio, USA. Founded in 2014, it converted to a reader-owned co-operative from 2019. In October 2021 it laid off all its staff without warning its co-owners. In January 2022 the remaining board reported about $186,000 of debt, after work with outside forensic accountants, and resigned. Sources opened: Nieman Lab, Cleveland Scene, Ideastream Public Media and Journalism Funding Partners. I could not open the board's own update document (access refused), so its findings are taken from press reports that quote it. The accountants did not complete a full financial analysis, because earlier records were missing. The causes are therefore those named by board members, the founder and reporters, not a complete audit finding.",
+ "causes": [
+  {
+   "cause": "Votes need over half of all paid-up members, but €20 members are mostly casual users, so meetings miss the threshold and nobody can elect directors, change rules or authorise borrowing when trouble comes.",
+   "source": "https://www.clevescene.com/news/the-devil-strip-akrons-co-op-altweekly-that-abruptly-closed-last-year-appears-to-be-done-for-good-38033965/",
+   "suspected_from": "U2: membership costs €20 and comes with a repair discount; the target is 900; only 84 of 210 founding members answered a simple survey. U3: electing directors, changing rules or borrowing needs more than half of paid-up members taking part."
+  },
+  {
+   "cause": "Grants given for wages, schools and a van sit in one account with trading income, so money meant for one purpose quietly pays other bills and is missing when its own costs fall due.",
+   "source": "https://www.ideastream.org/news/the-devil-strip-magazine-board-sees-a-path-forward-with-help-from-akronites",
+   "suspected_from": "U4: three grants each have a stated purpose, and half of each arrives in January. U5: there is one current account and one budget sheet, and everyone looks at a single balance. U9: one person signs the payments."
+  },
+  {
+   "cause": "The co-op takes over the old business whole without examining its past books, so it may inherit debts nobody has listed and later cannot establish what was owed before the handover.",
+   "source": "https://www.clevescene.com/news/the-devil-strip-akrons-co-op-altweekly-that-abruptly-closed-last-year-appears-to-be-done-for-good-38033965/",
+   "suspected_from": "U1: the workshop has been a sole trader's business since 2016. U6: the co-op takes it over as it stands, including lease and supplier accounts; the earlier paperwork is in box files at home; new books start that morning."
+  },
+  {
+   "cause": "Directors hear about activity, not cash or unpaid bills, so suppliers can go unpaid for months before the board learns that the workshop is running out of money.",
+   "source": "https://www.jfp-local.org/view-all-press/implosion-at-the-devil-strip-is-an-opportunity-for-action",
+   "suspected_from": "U9: directors meet only quarterly; the manager's report covers members, repairs and schools work; none of the listed backgrounds is in finance; most suppliers give 60 days' credit."
+  },
+  {
+   "cause": "Two-year grants pay for a permanent payroll that trading income cannot carry, so wages and other commitments continue as debts once grant money runs short.",
+   "source": "https://www.ideastream.org/news/the-devil-strip-magazine-board-sees-a-path-forward-with-help-from-akronites",
+   "suspected_from": "U4: earnings of €118,000 plus €18,000 membership, against wages of €214,000; the €400,000 of grants covers two years; the yearly surplus is €18,000. U5: the team grows from three to eight, all on permanent contracts."
+  },
+  {
+   "cause": "The founder keeps every decision and relationship, becoming a bottleneck who stops staff and directors doing their jobs, and leaves a hole when exhaustion forces an absence.",
+   "source": "https://www.niemanlab.org/2021/10/lauded-local-news-co-op-shuts-down-without-warning-leaving-its-co-owners-in-the-dark/",
+   "suspected_from": "U9: the founder becomes manager, orders parts, signs payments, writes grant reports and holds supplier relationships; staff bring anything unusual to the founder; no fortnight off since 2021. U5: the team is about to grow from three to eight."
+  }
+ ],
+ "dropped": 0
+}
