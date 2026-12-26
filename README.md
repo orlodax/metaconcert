@@ -131,6 +131,9 @@ asks nothing.
 It needs Python 3, to copy the conversation out of Claude Code's own transcript word for word
 instead of having the agent retell it.
 
+It has no server and sends its author nothing. Four of its agents search the web.
+[What it reads, what it leaves on your disk and what goes out](PRIVACY.md).
+
 ## When to use it
 
 When being wrong would cost more than about $4.50 and ten minutes: a plan before you commit to it, a decision
@@ -170,6 +173,7 @@ described in [DIAGNOSIS.md](DIAGNOSIS.md).
   two that still do
 - `benchmark/PROTOCOL.md` — how it was tested against a plain request, fixed before any result; cases,
   answers and judgements are beside it
+- `PRIVACY.md` — what it reads, what it leaves on your disk, what leaves your machine
 - `CHEATSHEET.md` — what each member shows you, what it is denied, and the honest limits of that
   mapping
 - `CLAUSTRUM.md` — the design for running it as a Claustrum command, where a program and not an
