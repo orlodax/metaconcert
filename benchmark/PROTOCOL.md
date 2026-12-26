@@ -157,6 +157,7 @@ and nothing that a member or a person reads. Version 0.2.2 makes one answer
 of `mc-falsify` plainer, a member of the bug path that no reading of a text starts. Version 0.3.0 rewrites the documents around
 reasoning, and how the skill introduces its two paths; it touches no member and not `reasoning.md`. Version 0.3.1
 keeps the marks a person puts on a map and says how to record them, after everything the test measured.
+Version 0.3.2 changes the logo and adds the privacy page; it touches no member.
 
 ## What this cannot show
 
