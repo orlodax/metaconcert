@@ -154,7 +154,8 @@ answer. The test ran the plugin, where a session does, at $4.51.
 
 Version 0.2.1 came after the test. It changes where a run keeps its working files and who deletes them,
 and nothing that a member or a person reads. Version 0.2.2 makes one answer
-of `mc-falsify` plainer, a member of the bug path that no reading of a text starts.
+of `mc-falsify` plainer, a member of the bug path that no reading of a text starts. Version 0.3.0 rewrites the documents around
+reasoning, and how the skill introduces its two paths; it touches no member and not `reasoning.md`.
 
 ## What this cannot show
 

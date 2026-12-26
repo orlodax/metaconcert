@@ -3,14 +3,18 @@
 A design, not a description of something that exists. Written 2026-12-25 against Claustrum 0.7.0
 (`78e992a`). It replaces the conclusions of Claustrum's `docs/metaconcert-on-claustrum.html`
 (2026-10-25), written when only the diagnosis path existed. When the release is ready, this page
-moves there and that note goes. Steps 1 and 2 of the order of work below are built, on a branch.
+moves there and that note goes. Steps 1 to 3 of the order of work below are built, and have been
+run live, on a branch.
+
+`reasoning` is what the command is for. `diagnosis` is the older path, kept because it works: on the one
+bug tried both ways a plain request did as well for much less (`DIAGNOSIS.md`).
 
 ## What it is
 
 One command, both paths:
 
     claustrum metaconcert reasoning <file>     an idea, a plan, a conversation, any text
-    claustrum metaconcert diagnosis <file>     something is broken and the cause is unknown
+    claustrum metaconcert diagnosis <file>     the older path: something is broken and the cause is unknown
     claustrum metaconcert answer <run>         continue a run that stopped to ask
 
 In a chat, `/metaconcert` keeps choosing the path by its present rule and calls the command. In a

@@ -1,22 +1,9 @@
 # Metaconcert - Member / Bias Map
 
-Read the middle column, not the left one. The mechanism is what does the work;
+Read the Mechanism column, not the names. The mechanism is what does the work;
 the member is just where it lives.
 
-| Member | Filters | Mechanism | Cost |
-|---|---|---|---|
-| **mc-observer** | Confirmation bias at source; anchoring; premature closure | Strips causal claims from the report before any member sees them; quarantines rather than deletes, so human-vs-independent divergence stays measurable | Very low |
-| **mc-signature** | Anchoring of the forecast on what somebody believes | States the shape of the task from the brief alone, and writes "not stated" where the brief is silent | Very low (Haiku) |
-| **mc-cartographer** | Curse of knowledge; fluency illusion; unstated-assumption defects | Forces the system model into an auditable structure with per-item epistemic class; the `[assumed]` list is the externalised knowledge gap | Low |
-| **mc-diagnostician** | Confirmation bias; availability; single-hypothesis fixation | Minimum three hypotheses, one located outside the symptom's component, each with a named falsifier; ranked by information-per-cost not by likelihood | Low |
-| **mc-historian** | Planning fallacy; optimism bias; scope insensitivity | Reference-class forecasting from actual git history; forbidden from inside-view decomposition; reports distribution plus rework tail | Very low (Haiku) |
-| **mc-oracle** | Outcome bias; tests-mirror-implementation; spec ambiguity laundering | Writes criteria blind to the diff; names the plausible wrong implementation; refuses to resolve spec ambiguity silently | Low |
-| **mc-falsify** | Confirmation bias at the moment of measurement; p-hacking; outcome-driven reading | Executes one pre-registered test blind to which outcome anyone wants; reports raw observation before interpretation; never says "confirmed", only which branch matched | Low |
-| **mc-builder** | Sunk cost; scope creep; inherited rationale | Receives the decision, not the deliberation; halts on map/reality contradiction instead of repairing the map and continuing | Medium |
-| **mc-adversary** | Automation bias; IKEA effect; fluency illusion at review | No rationale in context; cannot return a clean verdict without enumerating checks and evidence; verifies by execution not by reading | High (Opus, different family) |
-| **Director** | Re-centralisation; consensus pressure; premature synthesis | Enforces the membrane, surfaces divergence unresolved, never forms a view | Free in dispatches, paid in main-session context (carries every artifact at least twice) |
-
-### Reasoning path
+## The members
 
 | Member | Shows you | Is denied | Mechanism |
 |---|---|---|---|
@@ -31,6 +18,21 @@ the member is just where it lives.
 | **mc-verifier** | facts that are wrong, and what a plan leaves out | your reasons | Opens the file or the source; memory is not evidence |
 | **mc-comparer** | which points you had really missed | the bias marks | Labels each point absent, touched or covered, with a quote as proof; in a conversation, says whether it was you or only the agent |
 | **mc-mapper** | the map: your steps, and what touches each | the source | Names each finding and attaches it to a step; adds and drops nothing. The texts are put in by a script, not retyped |
+
+## The older path, for a bug
+
+| Member | Filters | Mechanism | Cost |
+|---|---|---|---|
+| **mc-observer** | Confirmation bias at source; anchoring; premature closure | Strips causal claims from the report before any member sees them; quarantines rather than deletes, so human-vs-independent divergence stays measurable | Very low |
+| **mc-signature** | Anchoring of the forecast on what somebody believes | States the shape of the task from the brief alone, and writes "not stated" where the brief is silent | Very low (Haiku) |
+| **mc-cartographer** | Curse of knowledge; fluency illusion; unstated-assumption defects | Forces the system model into an auditable structure with per-item epistemic class; the `[assumed]` list is the externalised knowledge gap | Low |
+| **mc-diagnostician** | Confirmation bias; availability; single-hypothesis fixation | Minimum three hypotheses, one located outside the symptom's component, each with a named falsifier; ranked by information-per-cost not by likelihood | Low |
+| **mc-historian** | Planning fallacy; optimism bias; scope insensitivity | Reference-class forecasting from actual git history; forbidden from inside-view decomposition; reports distribution plus rework tail | Very low (Haiku) |
+| **mc-oracle** | Outcome bias; tests-mirror-implementation; spec ambiguity laundering | Writes criteria blind to the diff; names the plausible wrong implementation; refuses to resolve spec ambiguity silently | Low |
+| **mc-falsify** | Confirmation bias at the moment of measurement; p-hacking; outcome-driven reading | Executes one pre-registered test blind to which outcome anyone wants; reports raw observation before interpretation; never says "confirmed", only which branch matched | Low |
+| **mc-builder** | Sunk cost; scope creep; inherited rationale | Receives the decision, not the deliberation; halts on map/reality contradiction instead of repairing the map and continuing | Medium |
+| **mc-adversary** | Automation bias; IKEA effect; fluency illusion at review | No rationale in context; cannot return a clean verdict without enumerating checks and evidence; verifies by execution not by reading | High (Opus, different family) |
+| **Director** | Re-centralisation; consensus pressure; premature synthesis | Enforces the membrane, surfaces divergence unresolved, never forms a view | Free in dispatches, paid in main-session context (carries every artifact at least twice) |
 
 ## The four cross-cutting rules
 
@@ -94,5 +96,8 @@ weak proxy, not a measurement of what arrived.
 - The member/bias mapping is **design intent, not measurement**. Biases do not
   partition cleanly; several members touch several. Treat this table as what
   each role was built to resist, not as a proof it does.
-- The whole protocol is **untested**. The `ledger` phase exists to change that.
+- Whether the readers find more than a plain request does was tested
+  (`benchmark/PROTOCOL.md`); whether each resists the bias it is named for was not.
+- The older path is **untested** but for one easy bug, where a plain request did as
+  well for much less (`DIAGNOSIS.md`). Its `ledger` phase exists to change that.
   Until it has thirty entries you have a hypothesis, not a method.

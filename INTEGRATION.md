@@ -1,18 +1,18 @@
 # Integrating Metaconcert with existing project agents
 
-## The reasoning path runs anywhere
+## An idea, a plan, a text: nothing to prepare
 
 For ideas, plans, conversations and documents there is nothing to prepare. Ask in
 the middle of a session: the members start fresh, and the conversation reaches the
 ones entitled to it as a file copied from the transcript, not as the session's own
 account of it. A plan you made with an architect is a normal input: ask for the
-conversation, or for the plan's file. The rules below are for the diagnosis path,
-where your belief has to be withheld before it is spoken.
+conversation, or for the plan's file. The rules below are for the older path,
+the diagnosis of a bug (`DIAGNOSIS.md`), where your belief has to be withheld before it is spoken.
 
 It does not replace the diagnosis path's clean session: the agent you were talking
 to is one of the authors under examination, and it is told not to answer back.
 
-## How to actually run a diagnosis
+## The older path: how to actually run a diagnosis
 
 **A diagnosis must open a clean session.** This is the part that is easy to get
 wrong and fatal when you do.

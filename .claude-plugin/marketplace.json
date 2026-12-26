@@ -9,7 +9,7 @@
     {
       "name": "metaconcert",
       "source": "./",
-      "description": "Shows what a piece of reasoning missed and where a cognitive bias bends it: readers that cannot see each other examine an idea, a plan, a conversation or a text. Also diagnoses a bug nobody understands."
+      "description": "Shows what a piece of reasoning missed and where a cognitive bias bends it: readers that cannot see each other examine an idea, a plan, a conversation or a text."
     }
   ]
 }

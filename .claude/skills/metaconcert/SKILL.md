@@ -1,6 +1,6 @@
 ---
 name: metaconcert
-description: Run Metaconcert - independently isolated readers that show what a piece of reasoning missed and where a cognitive bias bends it. Works on an idea or plan, on the conversation so far, live while chatting, or on any document (plan, article, essay, slides, email); also diagnoses a bug whose cause is unknown. ONLY when the human asks for Metaconcert by name (/metaconcert, "use metaconcert on...", "usa metaconcert per..."). Never select proactively.
+description: Run Metaconcert - independently isolated readers that show what a piece of reasoning missed and where a cognitive bias bends it. Works on an idea or plan, on the conversation so far, live while chatting, or on any document (plan, article, essay, slides, email). An older path diagnoses a bug whose cause is unknown. ONLY when the human asks for Metaconcert by name (/metaconcert, "use metaconcert on...", "usa metaconcert per..."). Never select proactively.
 invocation: user
 ---
 
@@ -14,11 +14,13 @@ is worthless here by construction. Say so if pressed.
 
 ## WHICH PATH - decide this first, without asking
 
+- **An idea, a plan, a decision, this conversation, what the human is about to say,
+  any document** -> the reasoning path, which is what this skill is for: read
+  `reasoning.md` in this skill's folder and follow it INSTEAD of the rest of this file.
 - **Something is broken and the cause is unknown** (a symptom, a failing run, a
-  filed defect to resolve) -> the diagnosis path: the rest of this file.
-- **Everything else** - an idea, a plan, a decision, this conversation, what the
-  human is about to say, any document -> the reasoning path: read `reasoning.md`
-  in this skill's folder and follow it INSTEAD of the rest of this file.
+  filed defect to resolve) -> the diagnosis path: the rest of this file. It is older
+  and kept as it was. When you print the plan, say in one line that a plain request
+  is usually quicker and cheaper for a bug, then wait for the go-ahead as always.
 
 What the human wants examined decides, not the subject: a plan for fixing a bug is
 a plan. If it really could be either, take the reasoning path and say so.
