@@ -46,8 +46,8 @@ Members get the source as a path, never as your retelling.
 - **An earlier conversation** - the same script with `--session <id>`. After a
   `/clear` the current id is a new one: the conversation before it is an earlier one.
 - **A text, Markdown or PDF file** - its own path.
-- **Word, PowerPoint, an email, an online document** - convert it to text in a new
-  private temporary folder with a converter where one exists. If you had to copy
+- **Word, PowerPoint, an email, an online document** - convert it to text with a
+  converter where one exists, in the folder that `map.py folder` prints. If you had to copy
   it out yourself, say so in the report: the copy is not mechanical.
 - **Too long to read whole** - bound it, and say to what.
 
@@ -133,7 +133,7 @@ as you would in any conversation, outside the report. The invitation to mark the
 findings is printed with it: once, never chase it.
 
 If the script cannot find the members' outputs, save each one as `mc-<member>.md` in
-a private temporary folder and pass `--from <folder>`. If the map cannot be made at
+the folder that `map.py folder` prints, and pass `--from <folder>`. If the map cannot be made at
 all, write the report by hand in the same order: a short name, the bold sentence,
 and the quote.
 
@@ -167,7 +167,8 @@ with `--live`, which also takes readers that did not run again in the last pass.
 
 ## 5. AFTERWARDS
 
-Delete the temporary files you created, not the map. Append one row to
+`draw` has deleted the folder with their words. Delete what you saved anywhere else, not
+the map. Append one row to
 `~/.metaconcert/reasoning.md` (create it with its header if missing). It lives
 outside any repository because the material is often private and because members
 can read the tree. No quotes, no names: counts and a neutral subject.

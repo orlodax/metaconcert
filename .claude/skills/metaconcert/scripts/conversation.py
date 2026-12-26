@@ -9,8 +9,9 @@ import argparse
 import json
 import os
 import re
+import shutil
 import sys
-import tempfile
+import time
 from pathlib import Path
 
 # A report starts with this line and is always the last thing in its message.
@@ -21,6 +22,18 @@ HARNESS_BLOCK = re.compile(
     re.S,
 )
 NOT_SPEECH = ("<task-notification", "<bash-", "<ci-monitor-event", "<side-sessions-event", "<artifact-content-")
+
+
+def private_folder(session):
+    """Where a run keeps people's words until its map is drawn: under their home, open to nobody else. `map.py draw` deletes it."""
+    home = Path.home() / ".metaconcert" / "tmp"
+    home.mkdir(parents=True, exist_ok=True, mode=0o700)
+    for old in home.iterdir():  # of a run that never got to its map
+        if old.is_dir() and not old.is_symlink() and time.time() - old.stat().st_mtime > 7 * 86400:
+            shutil.rmtree(old, ignore_errors=True)
+    folder = home / re.sub(r"[^\w-]", "_", session or "run")
+    folder.mkdir(exist_ok=True, mode=0o700)
+    return folder
 
 
 def find_transcript(session):
@@ -104,7 +117,7 @@ def turns(entries):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--session", default=os.environ.get("CLAUDE_CODE_SESSION_ID"), help="default: this one")
-    parser.add_argument("--out", type=Path, help="default: a new private temporary folder")
+    parser.add_argument("--out", type=Path, help="default: a private folder that map.py draw deletes")
     args = parser.parse_args()
     if not args.session:
         parser.error("no session id: pass --session")
@@ -112,7 +125,7 @@ def main():
     found = turns(list(rows(find_transcript(args.session))))
     if not found:
         sys.exit("the transcript holds no conversation yet")
-    out = args.out or Path(tempfile.mkdtemp(prefix="metaconcert-")) / "conversation.md"
+    out = args.out or private_folder(os.environ.get("CLAUDE_CODE_SESSION_ID")) / "conversation.md"
     counts, blocks = {"U": 0, "A": 0}, []
     for who, text in found:
         counts[who] += 1

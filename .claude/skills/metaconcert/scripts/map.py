@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Turn a reasoning run into a map a person can look at.
 
+  map.py folder    prints a private folder for whatever this run has to save
   map.py collect   writes what the readers returned to one file, for mc-mapper
   map.py draw      merges mc-mapper's map with those texts into one HTML page and
-                   prints the written report
+                   prints the written report; then deletes that folder
 
 The texts come verbatim from the members' own transcripts: nobody retypes them.
 """
@@ -12,12 +13,12 @@ import datetime
 import json
 import os
 import re
+import shutil
 import sys
-import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True  # this folder is copied by hand into ~/.claude
-from conversation import find_transcript, rows  # noqa: E402
+from conversation import find_transcript, private_folder, rows  # noqa: E402
 
 READERS = {"mc-explorer": None, "mc-premortem": None, "mc-ordinary-day": None, "mc-groundwork": None, "mc-precedent": None, "mc-critic": None, "mc-bias-reader": "bends", "mc-verifier": "facts"}
 GROUPS = ("absent", "agent", "touched", "bends", "facts", "other")
@@ -281,7 +282,7 @@ def report(plan, everything, first, words, agent, whole, under, compared):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("step", choices=("collect", "draw"))
+    parser.add_argument("step", choices=("folder", "collect", "draw"))
     parser.add_argument("--session", default=os.environ.get("CLAUDE_CODE_SESSION_ID"), help="default: this one")
     parser.add_argument("--from", dest="folder", type=Path, help="read mc-<member>.md files here instead")
     parser.add_argument("--live", action="store_true", help="also use readers that did not run again since the last split")
@@ -290,6 +291,9 @@ def main():
     parser.add_argument("--agent-name", default="Claude")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    private = private_folder(os.environ.get("CLAUDE_CODE_SESSION_ID"))
+    if args.step == "folder":
+        return print(private)
     if not args.folder and not args.session:
         parser.error("no session id: pass --session or --from")
     found = outputs_from(args.folder) if args.folder else outputs(args.session, args.live)
@@ -298,7 +302,7 @@ def main():
         sys.exit("no findings to draw")
 
     if args.step == "collect":
-        out = args.out or Path(tempfile.mkdtemp(prefix="metaconcert-")) / "collected.md"
+        out = args.out or private / "collected.md"
         out.write_text(collect(found), encoding="utf-8")
         out.chmod(0o600)
         print(f"{out}\n{len(everything)} findings")
@@ -322,6 +326,7 @@ def main():
     out.chmod(0o600)
     print(f"{out}\n")
     print(report(plan, everything, first, words, args.agent_name, whole, under, compared))
+    shutil.rmtree(private, ignore_errors=True)
 
 
 if __name__ == "__main__":

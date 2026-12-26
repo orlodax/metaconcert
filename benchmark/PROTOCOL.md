@@ -152,6 +152,9 @@ Then the tool was frozen, in the commit that also holds the test cases, and only
 The trials ran the same members through Claustrum, where a program directs them, at about $2.45 an
 answer. The test ran the plugin, where a session does, at $4.51.
 
+Version 0.2.1 came after the test. It changes where a run keeps its working files and who deletes them,
+and nothing that a member or a person reads.
+
 ## What this cannot show
 
 Judges and writers are models of the same family as what they judge, and share its habits. Causes known in hindsight are not all that mattered. And finding a cause is not
