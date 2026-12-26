@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Metaconcert: maps of well-known texts</title>
+<meta name="description" content="What the authors of famous texts did not consider, and where their reasoning bends, drawn by Metaconcert.">
+<style>
+/* Claustrum's look: its terminal splash and the cover of newsletter 008. Green is the
+   reasoning itself; every other colour is a kind of finding. */
+:root{
+  --bg:#05070a; --panel:#0b1118; --line:#153826; --line-hi:#1f6a3f;
+  --ink:#b9c8bd; --ink-hi:#e6f2e8; --quiet:#86a091; --g:#39ff88; --g-2:#21c55d; --g-dim:#0f3d24;
+  --absent:#ff6b6b; --agent:#5fd7ff; --touched:#b9a3ff; --bends:#ffb454; --facts:#ff8ad4; --other:#b9c8bd;
+  --mono:"JetBrains Mono","JetBrainsMono NF","JetBrainsMono Nerd Font",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:15px/1.55 var(--mono);-webkit-font-smoothing:antialiased}
+body{margin:0 auto;max-width:1060px;padding:36px 24px 96px}
+h1{font-size:clamp(1.35rem,2.7vw,2rem);line-height:1.25;color:var(--g);text-shadow:0 0 10px rgba(57,255,136,.35);margin:0 0 14px;text-wrap:balance}
+h1 span{color:var(--g-2);font-weight:400}
+.lead{max-width:74ch;color:var(--ink-hi);margin:0 0 12px}
+.note{max-width:74ch;color:var(--quiet);margin:0 0 12px}
+a{color:var(--g);text-underline-offset:3px}
+:focus-visible{outline:1px solid var(--g);outline-offset:3px}
+ol{list-style:none;margin:36px 0;padding:0}
+ol>li{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:0 56px;align-items:center;padding-bottom:34px}
+ol>li:not(:last-child)::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1.5px;background:var(--g);box-shadow:0 0 6px rgba(57,255,136,.55)}
+.step{position:relative;display:block;background:var(--panel);border:1px solid var(--g-2);padding:15px 18px;color:var(--ink);text-decoration:none}
+.step:hover{border-color:var(--g);background:#0d1620}
+.step h2{font-size:1.05rem;line-height:1.35;color:var(--ink-hi);margin:0 0 3px;text-wrap:balance}
+.step p{margin:0 0 8px;font-size:.87rem}
+.step .by{color:var(--agent)}
+.step .count{margin:0;color:var(--quiet)}
+.side{font-size:.87rem}
+.side p{margin:0;color:var(--quiet)}
+.side ul{list-style:none;margin:4px 0 8px;padding:0}
+.side ul li{color:var(--ink-hi);padding:2px 0 2px 12px;border-left:2px solid var(--c);margin:4px 0}
+@media (max-width:760px){body{padding:24px 16px 64px}ol>li{display:block}.side{position:relative;background:var(--bg);margin:0 0 0 34px;padding:12px 0 0 16px}ol>li:not(:last-child)::before{left:18px}}
+</style>
+</head>
+<body>
+<h1><span aria-hidden="true">$ </span>What they did not see</h1>
+<p class="lead">Metaconcert reads a text through several agents that each lack something: one does not know there is an idea, one does not know why its author believes in it, one reads as if it had already gone badly. A program puts what they find on a map. Below, an invented plan and four well-known texts, from the least to the most fought over.</p>
+<p class="note">A map does not say who is right. The last two disagree about nearly everything, and get the same treatment.</p>
+<p class="note">This is a showcase, not proof: a model has already read these texts, and what was written against them. What it is worth was measured with a <a href="https://github.com/orlodax/metaconcert/blob/main/benchmark/PROTOCOL.md">blind test on plans nobody had seen</a>. Each map is the first one the published version made of that text, untouched.</p>
+<ol>
+<li><a class="step" href="maps/library.html"><h2>Open the library on Thursday evenings</h2><p class="by">an invented plan</p><p>The example of the README: one page, by nobody.</p><p class="count">13 not considered, 17 left open, 4 where it bends, 0 against the facts</p></a>
+<div class="side"><p>It says to start from</p><ul><li style="--c:var(--touched)">First check why loans fell</li><li style="--c:var(--touched)">Late opening may not lift loans</li><li style="--c:var(--touched)">Willing parents and turns not counted</li></ul><p><a href="example-plan.md">The text itself</a></p></div></li>
+<li><a class="step" href="maps/moon.html"><h2>We choose to go to the Moon</h2><p class="by">John F. Kennedy, 1962</p><p>Few would argue with it today. In 1962 it asked a country for a great deal of money.</p><p class="count">9 not considered, 27 left open, 4 where it bends, 4 against the facts</p></a>
+<div class="side"><p>It says to start from</p><ul><li style="--c:var(--touched)">Is space the real worry?</li><li style="--c:var(--touched)">Land, then dismantle it all</li><li style="--c:var(--absent)">Who may stop a launch?</li></ul><p><a href="https://en.wikisource.org/wiki/We_choose_to_go_to_the_moon">The text itself</a></p></div></li>
+<li><a class="step" href="maps/grandchildren.html"><h2>Economic Possibilities for our Grandchildren</h2><p class="by">John Maynard Keynes, 1930</p><p>In a hundred years we would work fifteen hours a week. The hundred years are nearly up.</p><p class="count">11 not considered, 22 left open, 4 where it bends, 6 against the facts</p></a>
+<div class="side"><p>It says to start from</p><ul><li style="--c:var(--touched)">Perhaps ten years, not a hundred</li><li style="--c:var(--touched)">Tolerated greed may never end</li><li style="--c:var(--touched)">Pay for fifteen hours left unsaid</li></ul><p><a href="https://www.marxists.org/reference/subject/economics/keynes/1930/our-grandchildren.htm">The text itself</a></p></div></li>
+<li><a class="step" href="maps/manifesto.html"><h2>Proletarians and Communists</h2><p class="by">Karl Marx and Friedrich Engels, 1848</p><p>The second chapter of the Manifesto, where it answers its critics.</p><p class="count">2 not considered, 33 left open, 4 where it bends, 6 against the facts</p></a>
+<div class="side"><p>It says to start from</p><ul><li style="--c:var(--touched)">Falling output read as progress</li><li style="--c:var(--touched)">Who declares classes gone?</li><li style="--c:var(--touched)">Nobody named to end State power</li></ul><p><a href="https://www.gutenberg.org/ebooks/61">The text itself</a></p></div></li>
+<li><a class="step" href="maps/law.html"><h2>The Law</h2><p class="by">Frédéric Bastiat, 1850</p><p>The opening pages. Two years after the Manifesto, from the other side: the state as the plunderer.</p><p class="count">4 not considered, 32 left open, 3 where it bends, 2 against the facts</p></a>
+<div class="side"><p>It says to start from</p><ul><li style="--c:var(--touched)">Some property came from old takings</li><li style="--c:var(--touched)">Courts end up guarding old plunder</li><li style="--c:var(--touched)">Nobody named to rule it plunder</li></ul><p><a href="https://www.gutenberg.org/ebooks/44800">The text itself</a></p></div></li>
+</ol>
+<p class="note">To try it on your own: <a href="https://github.com/orlodax/metaconcert">github.com/orlodax/metaconcert</a></p>
+</body>
+</html>

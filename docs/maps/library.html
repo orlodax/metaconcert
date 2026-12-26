@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Metaconcert</title>
+<style>
+/* Claustrum's look: its terminal splash and the cover of newsletter 008. Green is the
+   reasoning itself; every other colour is a kind of finding. */
+:root{
+  --bg:#05070a; --panel:#0b1118; --line:#153826; --line-hi:#1f6a3f;
+  --ink:#b9c8bd; --ink-hi:#e6f2e8; --quiet:#86a091; --g:#39ff88; --g-2:#21c55d; --g-dim:#0f3d24;
+  --absent:#ff6b6b; --agent:#5fd7ff; --touched:#b9a3ff; --bends:#ffb454; --facts:#ff8ad4; --other:#b9c8bd;
+  --mono:"JetBrains Mono","JetBrainsMono NF","JetBrainsMono Nerd Font",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:15px/1.55 var(--mono);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:1400px;padding:36px 24px 120px}
+::selection{background:var(--g);color:#031008}
+h1{font-size:clamp(1.35rem,2.7vw,2rem);line-height:1.25;font-weight:700;letter-spacing:-.01em;color:var(--g);text-shadow:0 0 10px rgba(57,255,136,.35);margin:0 0 14px}
+h1 .ps{color:var(--g-2);font-weight:400}
+h1 .cur{display:inline-block;width:.55em;height:1em;margin-left:.2em;background:var(--g);vertical-align:-.12em}
+.idea{max-width:74ch;color:var(--ink-hi);margin:0 0 36px}
+.gap{max-width:74ch;color:var(--quiet);margin:-22px 0 36px}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--g);outline-offset:3px}
+
+.legend{display:grid;grid-template-columns:1fr 330px 1fr;gap:0 72px;align-items:start;margin-bottom:34px;font-size:.93rem}
+.legend>div:first-child{text-align:right}
+.legend>div:last-child{grid-column:3}
+.legend button{display:inline-flex;gap:10px;align-items:center;padding:3px 0;color:var(--quiet);text-align:left}
+.legend button:hover{color:var(--ink-hi)}
+.legend .set{display:flex;flex-direction:column;align-items:flex-start}
+.legend>div:first-child .set{align-items:flex-end}
+.legend button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.legend h2{font-size:1rem;line-height:1.4;font-weight:700;color:var(--ink-hi);margin:0 0 4px}
+.sign{flex:none;display:block;width:16px;height:16px;color:var(--c)}
+
+#field{position:relative}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#wires path{fill:none}
+.thread{stroke:var(--g);stroke-width:1.5;filter:drop-shadow(0 0 4px rgba(57,255,136,.55))}
+.rail{stroke:var(--line-hi);stroke-width:1}
+.wire{stroke:var(--c);stroke-width:1;opacity:.6}
+.wire.on{opacity:1;stroke-width:1.5}
+.row{position:relative;display:grid;grid-template-columns:1fr 330px 1fr;gap:0 72px;align-items:center;margin-bottom:24px}
+.side{display:flex;flex-direction:column;gap:4px;min-width:0}
+.step{position:relative;background:var(--panel);border:1px solid var(--g-2);padding:13px 16px 14px}
+.step.unanswered{border:1px dashed var(--line-hi)}
+.step h3{font-size:1rem;line-height:1.35;font-weight:700;color:var(--ink-hi);margin:0 0 5px;text-wrap:balance}
+.step p{margin:0;font-size:.87rem;line-height:1.5}
+.step .by{margin-top:9px;color:var(--agent);font-size:.8rem}
+.link{position:relative;width:max-content;margin:0 auto 24px;background:var(--bg);padding:0 8px;font-size:.87rem;color:var(--g-2)}
+
+details{--c:var(--other);min-width:0;border:1px solid transparent;scroll-margin:24px}
+summary{display:flex;gap:10px;align-items:center;padding:5px 9px;list-style:none;cursor:pointer;line-height:1.35;font-size:.93rem}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--panel);color:var(--ink-hi)}
+.left summary{flex-direction:row-reverse;text-align:right}
+.name{flex:1;min-width:0;text-wrap:balance}
+.first .name{font-weight:700;color:var(--ink-hi)}
+.tag{display:block;font-size:.8rem;font-weight:400;color:var(--c)}
+details[open]{background:var(--panel);border-color:var(--c)}
+details[open] summary{text-align:left;flex-direction:row;color:var(--ink-hi)}
+.open{padding:4px 15px 15px;overflow-wrap:anywhere;font-size:.87rem}
+.open p{margin:0 0 10px}
+.open strong,.open .claim{font-weight:700;color:var(--ink-hi)}
+blockquote{margin:0 0 10px;padding-left:12px;border-left:1px solid var(--c)}
+blockquote cite{display:block;font-style:normal;font-size:.92em;color:var(--quiet)}
+.open code{font-family:inherit;color:var(--bends)}
+a{color:var(--g);text-underline-offset:3px}
+.marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.marks button{border:1px solid var(--line-hi);padding:3px 10px;color:var(--g)}
+.marks button:hover{background:var(--g-dim)}
+.marks button[aria-pressed=true]{background:var(--g);color:#031008;border-color:var(--g)}
+.hide,.later{display:none!important}
+.more{align-self:flex-start;padding:5px 9px;font-size:.93rem;color:var(--g);--c:var(--line-hi)}
+.left .more{align-self:flex-end}
+.more:hover span{text-decoration:underline;text-underline-offset:3px}
+.open .same{margin:18px 0 6px;color:var(--quiet)}
+.open details{margin-left:-9px}
+.open details summary{flex-direction:row;text-align:left}
+
+.notes{max-width:80ch;margin:44px auto 0}
+.notes h2{font-size:1rem;line-height:1.4;font-weight:700;color:var(--ink-hi);margin:28px 0 6px}
+#bar{position:fixed;inset:auto 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;padding:11px 24px;background:rgba(5,7,10,.94);border-top:1px solid var(--line-hi);font-size:.93rem}
+#bar button{background:var(--g);color:#031008;padding:5px 16px;font-weight:700}
+#copied{width:min(64ch,100%);background:var(--panel);color:var(--ink-hi);border:1px solid var(--line-hi);padding:8px;font:inherit}
+
+@media (max-width:1079px){
+  body{padding:24px 16px 120px}
+  .legend{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .legend>div:first-child{text-align:left}
+  .legend>div:first-child .set{align-items:flex-start}
+  .row{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding-left:26px;margin-bottom:16px}
+  .row .step{order:-1}
+  .link{margin:0 0 16px 26px;padding:0}
+  .side:empty{display:none}
+  .side{gap:2px;padding-left:30px}
+  .left summary{flex-direction:row;text-align:left}
+}
+@media (prefers-reduced-motion:no-preference){
+  h1 .cur{animation:blink 1.05s steps(1) infinite}
+  .draw{animation:draw 1.1s ease-out}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+}
+</style>
+</head>
+<body>
+<h1><span class="ps" aria-hidden="true">$ </span><span id="title"></span><span class="cur" aria-hidden="true"></span></h1>
+<p class="idea" id="idea"></p>
+<div class="legend" id="legend"></div>
+<main id="field"><svg id="wires" aria-hidden="true"></svg></main>
+<section class="notes" id="notes"></section>
+<div id="bar" class="hide" role="status"></div>
+<script type="application/json" id="data">{"title": "Late Thursdays at the library", "idea": "From March, the library opens on Thursdays until ten, staffed by pairs of school parents, and adds late Tuesdays if loans are back to their earlier level by summer.", "steps": [{"id": "s1", "name": "People never get to the library", "text": "The library closes at six, people working in the city get home at seven, and loans have fallen for the third year.", "who": "human", "link": ""}, {"id": "s2", "name": "The reading night proved it", "text": "Sixty people came in November, the room was full, and several said they would come every week.", "who": "human", "link": "and"}, {"id": "s3", "name": "Saturday won't work", "text": "Saturday opening was considered and dropped, because it is market day and nobody would come.", "who": "human", "link": "but"}, {"id": "s4", "name": "Open Thursdays until ten", "text": "From March, the library stays open on Thursdays until ten.", "who": "human", "link": "so"}, {"id": "s5", "name": "Parents run the evenings", "text": "Parents from the school take turns, two at a time, and the librarian does not work those evenings.", "who": "human", "link": "with"}, {"id": "s6", "name": "It only costs 40 euros", "text": "The council already insures the building, so the only cost is heating and light, about 40 euros an evening.", "who": "human", "link": "and"}, {"id": "s7", "name": "If loans recover, Tuesdays too", "text": "If loans are back to their earlier level by summer, the library also opens late on Tuesdays.", "who": "human", "link": "then"}], "findings": {"E1": {"name": "Move hours, don't add them", "step": "s4"}, "E2": {"name": "Reserve remotely, collect after seven", "step": "s4"}, "E3": {"name": "First check why loans fell", "step": "s1"}, "E4": {"name": "Insurance may not cover helpers", "step": "s6"}, "E5": {"name": "\"I never get there\" isn't a promise", "step": "s2"}, "P1": {"name": "Late opening may not lift loans", "step": "s1"}, "P2": {"name": "Full event, maybe empty ordinary Thursday", "step": "s2"}, "P3": {"name": "Visitors can leave without a book", "step": "s5"}, "P4": {"name": "Working Thursdays can count as failure", "step": "s7"}, "P5": {"name": "Rota can collapse as Tuesdays start", "step": "s5"}, "P6": {"name": "One fall can end the evenings", "step": "s6"}, "P7": {"name": "Closed when commuters are nearby", "step": "s3"}, "P8": {"name": "The librarian can quietly turn against it", "step": "s5"}, "P9": {"name": "Evenings can eat the book money", "step": "s6"}, "D1": {"name": "Willing parents and turns not counted", "step": "s5"}, "D2": {"name": "Nobody named for last-minute dropouts", "step": "s5"}, "D3": {"name": "Commuters not asked what draws them", "step": "s1"}, "D4": {"name": "What the librarian allows is unsettled", "step": "s5"}, "D5": {"name": "No answer ready for unusual requests", "step": "s5"}, "D6": {"name": "Readers not asked about parents seeing loans", "step": "s5"}, "D7": {"name": "No plan for children without adults", "step": "s5"}, "D8": {"name": "The sixty weren't asked about ordinary Thursdays", "step": "s2"}, "D9": {"name": "Who speaks up if few come", "step": "s7"}, "D10": {"name": "No council contact after six", "step": "s6"}, "G1": {"name": "Can parents lend books? Not said", "step": "s5"}, "G2": {"name": "Council agreement to unstaffed nights unstated", "step": "s6"}, "G3": {"name": "How many parents, until when", "step": "s5"}, "G4": {"name": "Who gets the cancellation call", "step": "s5"}, "G5": {"name": "Borrowers not asked about neighbours' access", "step": "s5"}, "G6": {"name": "Reading night or just open shelves", "step": "s4"}, "G7": {"name": "\"Back to where they were\" is undefined", "step": "s7"}, "G8": {"name": "Who pays the 40 euros", "step": "s6"}, "G9": {"name": "Parents' powers on difficult evenings undecided", "step": "s5"}, "G10": {"name": "Librarian's extra daytime work not counted", "step": "s5"}, "N1": {"name": "Turns may become hard to fill", "step": "s5"}, "N2": {"name": "Personal data may block parents lending", "step": "s5"}, "N3": {"name": "Benefits may not show by summer", "step": "s7"}, "N4": {"name": "Closing time may not be their reason", "step": "s1"}, "N5": {"name": "Two parents, perhaps no visitors", "step": "s2"}, "N6": {"name": "Someone must run the rota", "step": "s5"}, "N7": {"name": "Loans may never fully recover", "step": "s7"}, "N8": {"name": "Readers may want to let themselves in", "step": "s5"}, "C1": {"name": "Does insurance cover parents in charge?", "step": "s6"}, "C2": {"name": "Will enough parents keep coming?", "step": "s5"}, "C3": {"name": "Did closing at six cut loans?", "step": "s1"}, "C4": {"name": "Parents can't sign up a commuter", "step": "s5"}, "C5": {"name": "Busy Thursdays, total loans still low", "step": "s7"}, "B1": {"name": "One special evening taken as proof", "step": "s2"}, "B2": {"name": "Closing time assumed to cause fall", "step": "s1"}, "B3": {"name": "Market day could favour Saturday", "step": "s3"}, "B4": {"name": "Building insurance doesn't mean no other costs", "step": "s6"}}, "same": [["E3", "P1"], ["E3", "C3"], ["E3", "B2"], ["P1", "C3"], ["P1", "B2"], ["C3", "B2"], ["E4", "P6"], ["E4", "C1"], ["P6", "C1"], ["C1", "B4"], ["P2", "D8"], ["P2", "B1"], ["P2", "N5"], ["D8", "B1"], ["P7", "B3"], ["P4", "C5"], ["P9", "G8"], ["P8", "D4"], ["P3", "C4"], ["G1", "N2"], ["D1", "G3"], ["D2", "G4"], ["D6", "G5"], ["P5", "C2"], ["N1", "C2"]], "items": {"E1": {"claim": "Move hours instead of adding them: close on a quiet weekday morning and open one later evening or on Saturday, when the market already brings people into town.", "text": "The librarian's total hours stay the same and a trained person is always there. The price is paid by whoever uses the hours that go, so find out who they are first.", "must": false, "reader": "mc-explorer", "group": "touched", "proof": "> \"We thought about opening on Saturdays instead, but Saturday is market day and nobody would come.\"\n> \"We have one librarian, who cannot do evenings as well.\"\nLeft: Saturday is rejected. Moving hours from a quiet weekday morning, so the librarian's total stays the same, is not considered.", "name": "Move hours, don't add them", "step": "s4"}, "E2": {"claim": "Leave the opening hours alone and let people reserve a book by phone or online, then collect it from a shop or locker they can reach after seven.", "text": "This serves people who only want the book, without heating a building. It gives nothing to those who want to browse, sit or meet others.", "must": false, "reader": "mc-explorer", "group": "absent", "proof": "Searched: reserve, order, phone, online, collect, shop, locker", "name": "Reserve remotely, collect after seven", "step": "s4"}, "E3": {"claim": "Before changing any hours, find out whether closing at six is why loans fell.", "text": "If the library already closed at six before the fall began, closing time alone doesn't explain it. Loan records may show that children, retired people or daytime regulars stopped borrowing, and later hours would miss them.", "must": false, "reader": "mc-explorer", "group": "touched", "proof": "> \"We close at six, and whoever works in the city is home at seven. Loans have gone down for the third year.\"\nLeft: whether closing at six predates the fall, and which kinds of borrowers stopped.", "name": "First check why loans fell", "step": "s1"}, "E4": {"claim": "If anyone other than the librarian opens up in the evening, the council's insurance may not cover it.", "text": "Ask the council in writing who may hold keys, be alone with visitors and lock up. Otherwise one fall or theft could leave a helper personally exposed and end the evenings.", "must": false, "reader": "mc-explorer", "group": "touched", "proof": "> \"The council already insures the building\"\nLeft: whether this covers helpers, who may hold keys, be alone with visitors and lock up.", "name": "Insurance may not cover helpers", "step": "s6"}, "E5": {"claim": "\"I never get there\" is not a promise to come at half past seven, after a commute and dinner.", "text": "A busy first month can fade to three visitors at 40 euros a night, and stopping then feels like a cut. Announce a trial with an end date, and count new borrowers, not just visitors.", "must": false, "reader": "mc-explorer", "group": "touched", "proof": "> \"several said they would come every week.\"\nLeft: whether they will actually keep coming, a trial with an end date, and counting new borrowers.", "name": "\"I never get there\" isn't a promise", "step": "s2"}, "P1": {"claim": "The evening opening can leave the fall in loans untouched, because closing at six may not be what caused it.", "text": "The text does not say closing time changed three years ago. If it was always six, something else drives readers away. They stay away on Thursdays too, and the real reason goes unexamined.", "must": false, "reader": "mc-premortem", "group": "touched", "proof": "> \"We close at six, and whoever works in the city is home at seven. Loans have gone down for the third year.\"\nLeft: whether closing time changed three years ago, and what else could be driving readers away.", "name": "Late opening may not lift loans", "step": "s1"}, "P2": {"claim": "An ordinary Thursday can stay nearly empty although the reading night was full.", "text": "Sixty people came to a one-off event in dark November. From March there is only an open room, on ever lighter evenings. The \"several\" who promised come twice, then stay home.", "must": false, "reader": "mc-premortem", "group": "touched", "proof": "> \"The reading night in November proved it: sixty people came, the room was full, and several said they would come every week.\"\nLeft: whether an ordinary evening with no event, in lighter months, would draw people.", "name": "Full event, maybe empty ordinary Thursday", "step": "s2"}, "P3": {"claim": "People can come on Thursday and leave without a book.", "text": "The only librarian is at home. A commuter on a first visit needs a card, a search, perhaps a reservation. If two parents cannot do that, visitors go home empty-handed, and loans, the number being watched, stay flat.", "must": false, "reader": "mc-premortem", "group": "absent", "proof": "Searched: card, search, reservation, lend, borrow, issue, loan system", "name": "Visitors can leave without a book", "step": "s5"}, "P4": {"claim": "A Thursday evening that works can still be counted as a failure.", "text": "One evening a week gets about four months to undo three years of decline across the whole library. Twenty loyal new readers would not show. The text plans only for success, so the author may drop something useful.", "must": false, "reader": "mc-premortem", "group": "touched", "proof": "> \"If loans are back to where they were by summer, we do the same on Tuesdays.\"\nLeft: any sign of success other than full recovery of loans, such as new regular readers.", "name": "Working Thursdays can count as failure", "step": "s7"}, "P5": {"claim": "The parents' rota can fall apart just when Tuesdays are due to start.", "text": "March to summer needs over thirty turns, each until ten on a school night. The same few parents fill the gaps. Then school ends, Tuesdays double the load, and readers find a locked door.", "must": false, "reader": "mc-premortem", "group": "touched", "proof": "> \"Parents from the school will take turns, two at a time.\"\n> \"If loans are back to where they were by summer, we do the same on Tuesdays.\"\nLeft: the number of turns, the end of the school year, and who covers the extra Tuesdays.", "name": "Rota can collapse as Tuesdays start", "step": "s5"}, "P6": {"claim": "One fall on the stairs at nine in the evening can end the whole thing.", "text": "The council insures the building. The text does not say that covers volunteers, or visitors when no staff are present. After an accident, a parent faces the claim, the others withdraw, and the council closes the evenings.", "must": false, "reader": "mc-premortem", "group": "touched", "proof": "> \"The council already insures the building\"\nLeft: whether volunteers, and visitors with no staff present, are covered if someone is hurt.", "name": "One fall can end the evenings", "step": "s6"}, "P7": {"claim": "The library can stay closed on the one day when commuters are nearby.", "text": "Saturday is ruled out because of the market. But that is when city workers are at home and walking about with shopping bags. Nobody asks them, so a weak Thursday looks like proof that they do not want a library.", "must": false, "reader": "mc-premortem", "group": "covered", "proof": "> \"We thought about opening on Saturdays instead, but Saturday is market day and nobody would come.\"", "name": "Closed when commuters are nearby", "step": "s3"}, "P8": {"claim": "The librarian can turn quietly against the evenings.", "text": "The text says she or he cannot work them, not that she or he agrees. Friday starts with misplaced books and unclear notes. Unpaid parents running the room also gives the council a reason to question the job.", "must": false, "reader": "mc-premortem", "group": "absent", "proof": "Searched: agree, consent, object, job; \"librarian\" appears only about not doing evenings", "name": "The librarian can quietly turn against it", "step": "s5"}, "P9": {"claim": "The evenings can eat the money for new books.", "text": "Nobody is named as paying the 40 euros. Over a year that is about 2,000, double with Tuesdays. If it comes from the library's own budget, the author buys fewer new books, and regular daytime readers borrow less.", "must": false, "reader": "mc-premortem", "group": "touched", "proof": "> \"it costs us only heating and light, about 40 euros an evening.\"\nLeft: who pays, from which budget, the yearly total, and any effect on buying books.", "name": "Evenings can eat the book money", "step": "s6"}, "D1": {"claim": "Nobody has counted which parents have said yes, and how often each one's turn would come round.", "text": "Ten willing parents means every fifth Thursday, from after work until ten. Some agree at the school gate and never pick a date. Or the same four do it all and resent the rest. Or those with small children cannot leave home at bedtime, and they are most of the list.", "must": false, "reader": "mc-ordinary-day", "group": "touched", "proof": "> \"Parents from the school will take turns, two at a time.\"\nLeft: how many parents have said yes and how often each one's turn would come round.", "name": "Willing parents and turns not counted", "step": "s5"}, "D2": {"claim": "Nobody has been named to take the call when a parent drops out at half past five on Thursday.", "text": "The other parent opens alone and is uneasy until ten. Or she stays home too, and readers find a locked door after their commute. Or the librarian gets the call, gives up her evening once, and is called every time after that.", "must": false, "reader": "mc-ordinary-day", "group": "absent", "proof": "Searched: cancel, drop out, call, replace, reserve, backup", "name": "Nobody named for last-minute dropouts", "step": "s5"}, "D3": {"claim": "Nobody has asked the people home at seven what would make them go out again at eight.", "text": "Some already read on their phone on the train and only said \"I never get there\" to be polite. Some must feed children first and arrive at nine, or not at all. Some would only want to collect a reserved book, which takes five minutes, not an evening.", "must": false, "reader": "mc-ordinary-day", "group": "touched", "proof": "> \"People keep telling us they never get to the library. We close at six, and whoever works in the city is home at seven.\"\nLeft: asking those people what would actually bring them out again in the evening.", "name": "Commuters not asked what draws them", "step": "s1"}, "D4": {"claim": "It is not settled what the librarian has agreed to let other people do at her desk.", "text": "She finds books misplaced on Friday morning, puts it right, and says nothing until she is angry. Or she locks away the loan system, and the parents can only hand out chairs. Or she fears volunteers show she can be replaced, and helps as little as she can.", "must": false, "reader": "mc-ordinary-day", "group": "absent", "proof": "Searched: desk, agree, loan system, lock; \"librarian\" appears only about not doing evenings", "name": "What the librarian allows is unsettled", "step": "s5"}, "D5": {"claim": "Nobody has decided what a parent on duty answers when a reader wants something unusual.", "text": "A newcomer wants to join, a card is blocked, a book cannot be found. A parent who serves once every few weeks has forgotten how. She says \"come back when the librarian is here\", which is exactly when that reader cannot. Or she writes loans on paper, and some are never entered.", "must": false, "reader": "mc-ordinary-day", "group": "absent", "proof": "Searched: join, card, blocked, find, request, forget, come back", "name": "No answer ready for unusual requests", "step": "s5"}, "D6": {"claim": "Nobody has asked readers whether they mind a parent from the school seeing what they borrow.", "text": "A father wants a book on divorce, and the person at the desk has a child in his son's class. He puts it back and borrows nothing. Or he borrows it, and it is mentioned at the school gate. Or a parent on duty looks up someone's overdue books out of curiosity.", "must": false, "reader": "mc-ordinary-day", "group": "absent", "proof": "Searched: privacy, data, records, see, borrow, overdue", "name": "Readers not asked about parents seeing loans", "step": "s5"}, "D7": {"claim": "It is not said what the two parents do about children and teenagers who come without an adult.", "text": "A mother drops off her ten-year-old as free childcare, and nobody has come for him at ten. Or teenagers take over the warm room, and a parent will not scold her neighbour's son. The commuters who wanted quiet look in once and leave.", "must": false, "reader": "mc-ordinary-day", "group": "absent", "proof": "Searched: children, teenagers, young, adult, supervise", "name": "No plan for children without adults", "step": "s5"}, "D8": {"claim": "Nobody has asked the sixty from November whether they would come on a Thursday with no event.", "text": "They may have come for the company and the occasion, and find two parents and silent shelves. Or they do come, chat happily all evening, and borrow nothing. The room is full, yet loans stay low, and the author must tell them the evening failed.", "must": false, "reader": "mc-ordinary-day", "group": "touched", "proof": "> \"sixty people came, the room was full, and several said they would come every week.\"\nLeft: whether those people would come to a Thursday with no event, and would borrow.", "name": "The sixty weren't asked about ordinary Thursdays", "step": "s2"}, "D9": {"claim": "Nobody has settled who notices, and who speaks up, if only three people come by April.", "text": "The parents on duty see it first but do not want to disappoint the author, so they say it was \"quiet\". Or they start closing at nine without telling anyone, and a late commuter finds it dark. The author learns of it in summer, from the loan figures.", "must": false, "reader": "mc-ordinary-day", "group": "absent", "proof": "Searched: April, attendance, visitors, count, notice, report, stop", "name": "Who speaks up if few come", "step": "s7"}, "D10": {"claim": "Nobody at the council has been named as the person who answers for the building after six.", "text": "A reader falls on the stairs at nine, or a man refuses to leave at closing time. The parents ring an office that is shut, then the author. Afterwards an official asks who gave parents the keys, and stops the evenings until somebody signs for them.", "must": false, "reader": "mc-ordinary-day", "group": "absent", "proof": "Searched: keys, call, responsible, contact, close up; \"council\" appears only about insuring the building", "name": "No council contact after six", "step": "s6"}, "G1": {"claim": "Nobody has said whether the parents can lend a book.", "text": "The librarian keeps the login, so visitors browse and leave with nothing. Or the parents write loans on paper, and some are never entered. Or they get a login after a quick explanation and register returns wrongly. In the last two cases, the loan figures that decide about Tuesdays are wrong and nobody notices.", "must": false, "reader": "mc-groundwork", "group": "absent", "proof": "Searched: lend, login, record, register, return, borrow", "name": "Can parents lend books? Not said", "step": "s5"}, "G2": {"claim": "The text does not say whether the council has agreed to parents running its building at night without staff.", "text": "The council hears of it in February and holds back the keys until it has discussed the matter. Or nobody asks, a visitor falls on the stairs at nine, and the insurer asks who was in charge. Insuring the building may not cover the parents, the visitors or the books.", "must": false, "reader": "mc-groundwork", "group": "touched", "proof": "> \"The council already insures the building\"\nLeft: whether the council has agreed to parents running the building at night without staff.", "name": "Council agreement to unstaffed nights unstated", "step": "s6"}, "G3": {"claim": "Nobody has counted how many parents have said yes, or until when.", "text": "Two per evening makes over thirty turns from March to the end of June. Six willing parents would each come about every third week. Some stop after Easter. Or the parent who keeps the list leaves when their child changes school, and nobody else has the phone numbers.", "must": false, "reader": "mc-groundwork", "group": "touched", "proof": "> \"Parents from the school will take turns, two at a time.\"\nLeft: how many have agreed, until when, and who keeps the list.", "name": "How many parents, until when", "step": "s5"}, "G4": {"claim": "It is not settled who gets the call when a parent cancels at five on Thursday.", "text": "The librarian gets it and stays until ten, though the plan says that cannot happen. Or one parent opens alone. Or the door stays shut, and people who came straight from the train find it dark. After two such evenings they stop coming, and it looks like lack of interest.", "must": false, "reader": "mc-groundwork", "group": "absent", "proof": "Searched: cancel, call, drop out, replace, alone", "name": "Who gets the cancellation call", "step": "s5"}, "G5": {"claim": "Nobody has asked borrowers whether a neighbour may see what they read and owe.", "text": "A parent at the desk opens the record of another parent from the same class and sees books on divorce or debt. One borrower complains to the council, which withdraws the parents' access. Another says nothing and simply stops borrowing. Only the first case would ever reach the author.", "must": false, "reader": "mc-groundwork", "group": "absent", "proof": "Searched: privacy, neighbour, data, records, read, owe", "name": "Borrowers not asked about neighbours' access", "step": "s5"}, "G6": {"claim": "It is undecided what happens on a Thursday: a reading night, or an open door and shelves.", "text": "Sixty people came to an event that somebody prepared. If visitors expect that every week, somebody has to find a reader each time. If they find only shelves and two parents, they may not return. If sixty do return, readers wanting a quiet table find the room full.", "must": false, "reader": "mc-groundwork", "group": "touched", "proof": "> \"So from March I want to open on Thursdays until ten. The reading night in November proved it\"\nLeft: whether an ordinary Thursday has any programme or is only open shelves, and how quiet readers are served.", "name": "Reading night or just open shelves", "step": "s4"}, "G7": {"claim": "Nobody has fixed which loan figure counts as \"back to where they were\".", "text": "Loans fell three years running, so the target could be last year's level or the one before the fall. The author picks one in June, the council another. Or daytime loans rise because of a school project and Thursday gets the credit. Or Thursday is busy, daytime keeps falling, and the evening looks useless.", "must": false, "reader": "mc-groundwork", "group": "touched", "proof": "> \"If loans are back to where they were by summer, we do the same on Tuesdays.\"\n> \"Loans have gone down for the third year.\"\nLeft: which year's figure is the target, and whether Thursday loans are counted apart from daytime ones.", "name": "\"Back to where they were\" is undefined", "step": "s7"}, "G8": {"claim": "The text does not say who pays the 40 euros, or from which budget.", "text": "The council receives a higher energy bill and asks who approved it. Or the money comes out of the book budget, so evening readers find fewer new titles. A year of Thursdays is roughly 2,000 euros, and Tuesdays would double it. Someone may first see that total when the yearly accounts are closed.", "must": false, "reader": "mc-groundwork", "group": "touched", "proof": "> \"it costs us only heating and light, about 40 euros an evening.\"\nLeft: who pays, from which budget, who approves it, and the yearly total.", "name": "Who pays the 40 euros", "step": "s6"}, "G9": {"claim": "Nobody has decided what the two parents may do when an evening turns difficult.", "text": "A drunk visitor refuses to leave, and neither parent feels entitled to send him out. Or a ten-year-old is still there at ten and nobody collects her. One pair calls the police, another waits, a third drives the child home. After one bad evening, the other parents take their names off the list.", "must": false, "reader": "mc-groundwork", "group": "absent", "proof": "Searched: drunk, refuse, police, trouble, children, leave", "name": "Parents' powers on difficult evenings undecided", "step": "s5"}, "G10": {"claim": "The librarian's extra work during the day has not been counted.", "text": "On Friday morning there are returns to shelve, notes to decipher and chairs to move back. Between turns there are new parents to train. The librarian does this in opening hours and has less time for daytime visitors. Or the librarian falls ill, and nobody else can explain the system to the next pair.", "must": false, "reader": "mc-groundwork", "group": "absent", "proof": "Searched: Friday, shelve, train, ill, daytime; \"librarian\" appears only about not doing evenings", "name": "Librarian's extra daytime work not counted", "step": "s5"}, "N1": {"claim": "The parents' turns may become hard to fill.", "text": "In a survey of 61 English community libraries, 40 named volunteer availability as their main obstacle to growth. Most volunteers were over 60 ([survey](https://www.gov.uk/government/publications/research-and-analysis-to-explore-the-service-effectiveness-and-sustainability-of-community-managed-libraries-in-england/research-and-analysis-to-explore-the-service-effectiveness-and-sustainability-of-community-managed-libraries-in-england)). Those libraries run all week. Here one evening depends on school parents, with no reserve named.", "must": false, "reader": "mc-precedent", "group": "touched", "proof": "> \"Parents from the school will take turns, two at a time.\"\nLeft: whether enough volunteers will be available, and who is the reserve.", "name": "Turns may become hard to fill", "step": "s5"}, "N2": {"claim": "The parents may be unable to lend books, because the lending system shows borrowers' personal data.", "text": "In Derbyshire, England, volunteers in council-run libraries get no access to that system ([council notice](https://www.derbyshire.gov.uk/council/gdpr/privacy-notices/community-services/users-of-library-services/)). Other councils decide differently. The idea does not say who issues books when the librarian is away.", "must": false, "reader": "mc-precedent", "group": "absent", "proof": "Searched: lend, issue, system, data, access, borrow", "name": "Personal data may block parents lending", "step": "s5"}, "N3": {"claim": "Longer hours may not show up in loans by summer, even if they help.", "text": "A study of 26 British libraries found little or no link between shorter hours and monthly loans. Longer records suggested effects after one to two years ([abstract](https://www.emerald.com/insight/content/doi/10.1108/EUM0000000007129/full/html)). It studied cuts, not extensions. Here the test comes within months.", "must": false, "reader": "mc-precedent", "group": "touched", "proof": "> \"If loans are back to where they were by summer, we do the same on Tuesdays.\"\nLeft: the chance that longer hours help but do not show in loans for a year or more.", "name": "Benefits may not show by summer", "step": "s7"}, "N4": {"claim": "Many people who stay away may still not come, because closing time is not their main reason.", "text": "Among about 4,000 English non-users, getting similar things elsewhere and preferring to own books outranked inconvenient hours. Hours mattered more to full-time workers ([survey](https://www.gov.uk/government/publications/what-works-to-engage-library-non-users/what-works-to-engage-library-non-users)). Here only the closing time is addressed.", "must": false, "reader": "mc-precedent", "group": "touched", "proof": "> \"People keep telling us they never get to the library. We close at six\"\nLeft: other reasons for staying away, such as getting books elsewhere or preferring to own them.", "name": "Closing time may not be their reason", "step": "s1"}, "N5": {"claim": "Two parents may sit in an empty library until ten.", "text": "In Haines, Alaska, the library cut three winter weekday evenings from nine to seven. On some nights volunteers saw no visitor ([newspaper](https://www.chilkatvalleynews.com/?p=12531)). That was an Alaskan winter. Here too volunteers cover late hours, and no minimum attendance is set.", "must": false, "reader": "mc-precedent", "group": "touched", "proof": "> \"several said they would come every week.\"\nLeft: the chance of evenings with no visitors, and any minimum attendance.", "name": "Two parents, perhaps no visitors", "step": "s2"}, "N6": {"claim": "Someone will have to run the rota and find last-minute replacements.", "text": "Jesmond Library in Newcastle, run by volunteers, calls rotas the most demanding part of managing them. It has never closed for lack of helpers, though ([case study](https://www.gov.uk/government/case-studies/community-managed-libraries-jesmond-library-newcastle-north-east)). Here nobody is named, and the only librarian is already full.", "must": false, "reader": "mc-precedent", "group": "touched", "proof": "> \"Parents from the school will take turns, two at a time.\"\nLeft: who runs the rota and finds last-minute replacements.", "name": "Someone must run the rota", "step": "s5"}, "N7": {"claim": "Loans may never return to their earlier level, so Tuesdays would never start.", "text": "Across 100 English library services, loans fell 38% in ten years. Even the best-performing fifth lost 22%, and no single cause explained it ([analysis](https://www.gov.uk/government/publications/analysing-data-cipfa-statistics-and-the-future-of-englands-libraries/analysing-data-cipfa-statistics-and-the-future-of-englands-libraries)). Those figures are older. Here Tuesdays depend on full recovery.", "must": false, "reader": "mc-precedent", "group": "touched", "proof": "> \"If loans are back to where they were by summer, we do the same on Tuesdays.\"\nLeft: the chance that loans never fully recover, so Tuesdays never start.", "name": "Loans may never fully recover", "step": "s7"}, "N8": {"claim": "Readers may ask why they cannot let themselves in, as in Ireland.", "text": "Members of some Irish libraries enter with card and PIN, 8 am to 10 pm daily, and borrow unaided. In 2017 this brought 30,741 out-of-hours visits ([case study](https://oecd-opsi.org/?p=4193)). It needed new equipment. The idea does not mention this option.", "must": false, "reader": "mc-precedent", "group": "absent", "proof": "Searched: card, PIN, self-service, let themselves in, key, unstaffed", "name": "Readers may want to let themselves in", "step": "s5"}, "C1": {"claim": "For the idea to hold: the council's insurance must cover the building when only volunteer parents are in charge.", "text": "Checkable now: ask the council in writing, covering accidents, theft and who locks up. If the answer is no, Thursdays cannot open without paid staff, and 40 euros is no longer the cost.", "must": true, "reader": "mc-critic", "group": "touched", "proof": "> \"The council already insures the building, so it costs us only heating and light, about 40 euros an evening.\"\nLeft: whether the insurance applies when only parents are in charge, including accidents, theft and locking up.", "name": "Does insurance cover parents in charge?", "step": "s6"}, "C2": {"claim": "For the idea to hold: enough parents must keep giving up Thursday evenings until ten.", "text": "Partly checkable now: March to June needs about 34 turns, so collect names against dates. Whether they keep coming is a bet. These parents have children at home on a school night. If they drop out, evenings get cancelled.", "must": true, "reader": "mc-critic", "group": "touched", "proof": "> \"Parents from the school will take turns, two at a time.\"\nLeft: how many turns are needed, who has agreed, and whether they will keep coming.", "name": "Will enough parents keep coming?", "step": "s5"}, "C3": {"claim": "For the idea to hold: the six o'clock closing must be a real cause of the fall in loans.", "text": "Checkable now: did the library already close at six before loans began falling? If so, closing time alone doesn't explain the drop. Late Thursdays could then help commuters while loans keep falling.", "must": true, "reader": "mc-critic", "group": "touched", "proof": "> \"We close at six, and whoever works in the city is home at seven. Loans have gone down for the third year.\"\nLeft: whether the library already closed at six before loans began falling.", "name": "Did closing at six cut loans?", "step": "s1"}, "C4": {"claim": "A commuter comes in at half past seven to join and borrow a book, and the two parents cannot do it.", "text": "Someone must register members, record loans and handle personal details. The proposal names nobody to train parents or give them access. The visitor leaves empty-handed, or the librarian gets extra work.", "must": false, "reader": "mc-critic", "group": "absent", "proof": "Searched: join, register, card, lend, borrow, record, train, access", "name": "Parents can't sign up a commuter", "step": "s5"}, "C5": {"claim": "By summer Thursdays are busy, but total loans are still below their earlier level.", "text": "One evening a week gets about four months to undo three years of decline. A full Thursday could still count as failure. \"Earlier level\" names no year, and nothing says whether Thursdays then continue.", "must": false, "reader": "mc-critic", "group": "touched", "proof": "> \"If loans are back to where they were by summer, we do the same on Tuesdays.\"\nLeft: whether the time is long enough, which year counts as the earlier level, and whether Thursdays continue if the target is missed.", "name": "Busy Thursdays, total loans still low", "step": "s7"}, "B1": {"claim": "One special evening in November is treated as proof that people will come to an ordinary opening every week.", "text": "(generalising from one vivid example)\n> \"The reading night in November proved it: sixty people came, the room was full, and several said they would come every week.\" [paragraph 2]\n\nMissing: Attendance on an ordinary late evening with no event, or how many of the sixty were city workers who cannot come before six.\n\nIf it goes badly: The library could stand nearly empty on Thursdays, and a short trial or a monthly event would make more sense than weekly opening.\n\nIn its favour: Sixty people in the evening does show that some residents will come out to the library at that hour.", "must": false, "reader": "mc-bias-reader", "group": "bends", "proof": "", "name": "One special evening taken as proof", "step": "s2"}, "B2": {"claim": "The fall in loans is placed next to the closing time as if one caused the other, then used to judge the plan.", "text": "(assumed cause)\n> \"We close at six, and whoever works in the city is home at seven. Loans have gone down for the third year.\" [paragraph 1]\n\nMissing: Whether closing time or commuting changed three years ago, or whether loans fell for another reason, such as fewer new books.\n\nIf it goes badly: Late opening might not bring loans back, and well-attended Thursdays could be judged a failure by summer.\n\nIn its favour: People do say they never get to the library, and closing before commuters return is a plausible reason for some lost loans.", "must": false, "reader": "mc-bias-reader", "group": "bends", "proof": "", "name": "Closing time assumed to cause fall", "step": "s1"}, "B3": {"claim": "Saturday is ruled out in one sentence, with a reason that could just as well support it.", "text": "(alternative dismissed without evidence)\n> \"Saturday is market day and nobody would come.\" [paragraph 4]\n\nMissing: Any count or trial showing that people in town for the market would not also stop at the library.\n\nIf it goes badly: Saturday could reach the same commuters in daytime, and Thursday would have been chosen without a real comparison.\n\nIn its favour: Someone local may know from experience that the market keeps everyone busy and leaves no time for the library.", "must": false, "reader": "mc-bias-reader", "group": "bends", "proof": "", "name": "Market day could favour Saturday", "step": "s3"}, "B4": {"claim": "Insurance on the building is taken to mean that heating and light are the only costs.", "text": "(conclusion that does not follow)\n> \"The council already insures the building, so it costs us only heating and light, about 40 euros an evening.\" [paragraph 3]\n\nMissing: Whether the insurance covers evening opening run by parents without the librarian, and what training, keys, locking up or cleaning would cost.\n\nIf it goes badly: The 40 euros would be too low, or the evenings could not run without paid staff or extra cover.\n\nIn its favour: The November night may have run under the same insurance, and volunteers do remove the largest cost, which is wages.", "must": false, "reader": "mc-bias-reader", "group": "bends", "proof": "", "name": "Building insurance doesn't mean no other costs", "step": "s6"}}, "first": ["E3", "P1", "D1", "G2", "N3", "C1", "B1"], "agent": "Claude", "lang": "en", "notes": ["Not everything was checked: for some claims there was no way to."], "titles": {"left": "What you did not see", "right": "Where it does not hold", "covered": "Already dealt with", "absent": "You had not considered it", "agent": "Only Claude said it", "touched": "You touched it and left it there", "bends": "The reasoning bends", "facts": "Does not match the facts", "other": "Other findings"}}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const T = {
+  it: {start:'Parti da qui', open:`Proposta di ${D.agent}, a cui non hai risposto`, taken:`Proposta di ${D.agent}, che hai ripreso`,
+    you:'Tu', Left:'Che cosa resta', Searched:'Parole cercate', same:'Lo stesso punto, da altri lettori che non vedevano questo.', from:n=>`da ${n} lettori`, more:n=>`altri ${n}`,
+    sameNote:'Sono modelli simili, quindi conta poco e non è una prova.',
+    marks:['Non l\'avevo visto','Lo sapevo già','Fuori tema'], changed:'Mi ha fatto cambiare qualcosa', count:n=>n===1?'1 rilievo segnato':n+' rilievi segnati',
+    copy:`Copia per ${D.agent}`, copied:'Copiato: incollalo nella chat', byHand:'Copia questo testo e incollalo nella chat:', head:'I miei segni sulla mappa'},
+  en: {start:'Start here', open:`${D.agent}'s proposal, which you did not answer`, taken:`${D.agent}'s proposal, which you took up`,
+    you:'You', Left:'What is left', Searched:'Words searched', same:'The same point, from other readers who could not see this one.', from:n=>`from ${n} readers`, more:n=>`${n} more`,
+    sameNote:'They are similar models, so it counts for a little and proves nothing.',
+    marks:['I had not seen it','I knew it','Beside the point'], changed:'It changed something', count:n=>n===1?'1 finding marked':n+' findings marked',
+    copy:`Copy for ${D.agent}`, copied:'Copied: paste it in the chat', byHand:'Copy this text and paste it in the chat:', head:'My marks on the map'},
+}[D.lang];
+Object.assign(T, D.titles);
+document.documentElement.lang = D.lang;
+const LEFT = ['absent','agent','touched'], RIGHT = ['bends','facts','other'];
+const SIGN = { // one shape each, so colour is never the only difference
+  absent:'<circle cx="9" cy="9" r="6" stroke-dasharray="3 2.6"/>',
+  agent:'<path d="M3 4h12v8H9l-4 3v-3H3z"/>',
+  touched:'<circle cx="9" cy="9" r="6"/><path d="M9 3a6 6 0 0 1 0 12z" fill="currentColor"/>',
+  bends:'<path d="M9 1.5v4c0 4 5 3 5 6.500 0 2-2 2-2 4.500"/>',
+  facts:'<path d="M3 6.500h12M3 11.500h12M12 2.500l-6 13"/>',
+  other:'<path d="M9 3v12M3 9h12"/>',
+};
+const $ = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const sign = g => { const s = $('span'); s.innerHTML = `<svg class="sign" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">${SIGN[g]}</svg>`; return s.firstChild; };
+
+function inline(node, text) {
+  const rx = /\*\*(.+?)\*\*|`([^`]+)`|\[([^\]]+)\]\((https?:[^\s)]+)\)/g; let at = 0, m;
+  while ((m = rx.exec(text))) {
+    node.append(text.slice(at, m.index)); at = rx.lastIndex;
+    if (m[1]) node.append($('strong', '', m[1]));
+    else if (m[2]) node.append($('code', '', m[2]));
+    else { const a = $('a', '', m[3]); a.href = m[4]; a.target = '_blank'; a.rel = 'noreferrer'; node.append(a); }
+  }
+  node.append(text.slice(at)); return node;
+}
+function speaker(ref) {
+  const t = ref.match(/^([UA])\d+$/); return t ? (t[1] === 'U' ? T.you : D.agent) : ref;
+}
+function body(box, text) {
+  for (const raw of text.split('\n')) {
+    const line = raw.trim(); if (!line) continue;
+    if (line.startsWith('>')) {
+      let quote = line.replace(/^>\s*/, ''); if (!quote) continue;
+      const m = quote.match(/\s*[-–—]?\s*[\[(]([^\[\]()]+)[\])](?:,.*)?\s*$/);
+      const q = $('blockquote', '', m ? quote.slice(0, m.index) : quote);
+      if (m) q.append($('cite', '', speaker(m[1])));
+      box.append(q);
+    } else {
+      const m = line.match(/^(Left|Searched):\s*(.*)$/);
+      if (m) { const p = $('p'); p.append($('strong', '', T[m[1]] + ': ')); inline(p, m[2]); box.append(p); }
+      else box.append(inline($('p'), line));
+    }
+  }
+}
+
+const marks = {}, all = Object.keys(D.items);
+const also = {}; // the finding shown -> the ones that make the same point on the same side of the map, folded into it
+const rank = id => [D.first.includes(id) ? 0 : 1, -(also[id]?.length || 0), [...LEFT, ...RIGHT].indexOf(D.items[id].group), all.indexOf(id)];
+const byRank = (a, b) => { const x = rank(a), y = rank(b), i = x.findIndex((v, k) => v !== y[k]); return i < 0 ? 0 : x[i] - y[i]; };
+[LEFT, RIGHT].forEach(side => {
+  const on = all.filter(k => side.includes(D.items[k].group)), set = Object.fromEntries(on.map(k => [k, [k]]));
+  D.same.forEach(([a, b]) => { if (set[a] && set[b] && set[a] !== set[b]) { set[a].push(...set[b]); set[b].forEach(k => { set[k] = set[a]; }); } });
+  new Set(Object.values(set)).forEach(ids => { if (ids.length > 1) { ids.sort(byRank); also[ids[0]] = ids.slice(1); } });
+});
+const folded = new Set(Object.values(also).flat());
+
+function finding(id) {
+  const f = D.items[id], d = $('details'); d.id = id; d.dataset.group = f.group;
+  d.style.setProperty('--c', `var(--${f.group === 'covered' ? 'other' : f.group})`);
+  const s = $('summary'), n = $('span', 'name', f.name);
+  const start = D.first.includes(id), more = also[id] || [];
+  if (start) d.classList.add('first');
+  if (start || more.length) n.append($('span', 'tag', [start && T.start, more.length && T.from(more.length + 1)].filter(Boolean).join(', ')));
+  s.append(sign(f.group === 'covered' ? 'touched' : f.group), n); d.append(s);
+  const o = $('div', 'open'); o.append(inline($('p', 'claim'), f.claim));
+  body(o, f.text); body(o, f.proof);
+  const row = $('div', 'marks');
+  [...T.marks, T.changed].forEach((label, i) => {
+    const b = $('button', '', label); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => {
+      const m = marks[id] ||= {};
+      if (i < 3) m.what = m.what === i ? undefined : i; else m.changed = !m.changed;
+      [...row.children].forEach((c, k) => c.setAttribute('aria-pressed', String(k < 3 ? m.what === k : !!m.changed)));
+      bar();
+    };
+    row.append(b);
+  });
+  o.append(row);
+  if (more.length) { o.append($('p', 'same', `${T.same} ${T.sameNote}`)); more.forEach(k => o.append(finding(k))); }
+  d.append(o); return d;
+}
+function bar() {
+  const box = document.getElementById('bar'), used = Object.entries(marks).filter(([, m]) => m.what != null || m.changed);
+  box.classList.toggle('hide', !used.length); box.replaceChildren($('span', '', T.count(used.length)));
+  const b = $('button', '', T.copy); box.append(b);
+  const list = test => used.filter(([, m]) => test(m)).map(([id]) => `«${D.items[id].name}»`).join(', ');
+  const text = [`${T.head} (${D.title}):`, ...[...T.marks.map((l, i) => [l, m => m.what === i]), [T.changed, m => m.changed]]
+    .map(([l, t]) => [l, list(t)]).filter(([, v]) => v).map(([l, v]) => `- ${l}: ${v}`)].join('\n');
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(text); b.textContent = T.copied; }
+    catch { const a = $('textarea'); a.id = 'copied'; a.readOnly = true; a.rows = 5; a.value = text; box.replaceChildren($('span', '', T.byHand), a); a.select(); }
+  };
+}
+
+document.title = D.title;
+(function decode(el, text) { // the splash of Claustrum: noise that settles from left to right
+  el.textContent = text; el.parentNode.setAttribute('aria-label', text);
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const pool = '░▒▓█╬╦╩╠╣═║01', frames = 26;
+  (function step(f) {
+    const settled = f * (text.length + 6) / frames - 3;
+    el.textContent = [...text].map((c, i) => c === ' ' || i < settled ? c : pool[Math.random() * pool.length | 0]).join('');
+    if (f < frames) setTimeout(step, 32, f + 1);
+  })(0);
+})(document.getElementById('title'), D.title);
+document.getElementById('idea').textContent = D.idea;
+if (D.notes.length) document.getElementById('idea').after($('p', 'gap', D.notes.join(' ')));
+const field = document.getElementById('field'), FEW = 6;
+const order = (groups, step) => all.filter(k => D.items[k].step === step && groups.includes(D.items[k].group) && !folded.has(k)).sort(byRank);
+function fill(side, ids) { // the first few of a step, and the others when asked for
+  const rest = ids.length > FEW + 1 ? ids.slice(FEW) : [];
+  ids.forEach(k => { const d = finding(k); if (rest.includes(k)) d.classList.add('later'); side.append(d); });
+  if (!rest.length) return;
+  const b = $('button', 'more'); b.type = 'button'; b.append($('span', '', T.more(rest.length)));
+  b.onclick = () => { const next = side.querySelector('.later summary'); side.querySelectorAll('.later').forEach(d => d.classList.remove('later')); b.remove(); wire(); next.focus(); };
+  side.append(b);
+}
+
+const legend = document.getElementById('legend');
+[[T.left, LEFT], [T.right, RIGHT]].forEach(([title, groups]) => {
+  const col = $('div'); col.append($('h2', '', title)); const set = $('div', 'set');
+  groups.forEach(g => {
+    const n = all.filter(k => D.items[k].group === g && !folded.has(k)).length; if ((g === 'other' || g === 'agent') && !n) return;
+    const b = $('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'true'); b.style.setProperty('--c', `var(--${g})`);
+    b.append(sign(g), `${T[g]} (${n})`);
+    b.onclick = () => {
+      const on = b.getAttribute('aria-pressed') === 'false'; b.setAttribute('aria-pressed', String(on));
+      document.querySelectorAll(`#field [data-group="${g}"]`).forEach(d => d.classList.toggle('hide', !on)); wire();
+    };
+    set.append(b);
+  });
+  col.append(set); legend.append(col);
+});
+
+const rows = D.steps.map(step => {
+  const left = order(LEFT, step.id), right = order(RIGHT, step.id);
+  const W = step.link ? $('div', 'link', step.link) : null;
+  if (W) field.append(W);
+  const row = $('div', 'row'), L = $('div', 'side left'), R = $('div', 'side right'), S = $('div', 'step');
+  S.append($('h3', '', step.name), $('p', '', step.text));
+  if (step.who !== 'human') { S.classList.toggle('unanswered', step.who !== 'agent'); S.append($('p', 'by', step.who === 'agent' ? T.taken : T.open)); }
+  fill(L, left); fill(R, right);
+  row.append(L, S, R); field.append(row); return {S, L, R, W};
+});
+
+const notes = document.getElementById('notes'), done = all.filter(k => D.items[k].group === 'covered');
+if (done.length) { notes.append($('h2', '', T.covered)); done.forEach(k => notes.append(finding(k))); }
+
+let fresh = true;
+function wire() {
+  const svg = document.getElementById('wires'), o = field.getBoundingClientRect(), narrow = innerWidth < 1080; let out = '';
+  const at = e => { const r = e.getBoundingClientRect(); return {l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, x: (r.left + r.right) / 2 - o.left, y: (r.top + r.bottom) / 2 - o.top}; };
+  const px = n => Math.round(n) + .5; // one-pixel lines stay sharp
+  const boxes = rows.map(({S}) => at(S)), mid = px(boxes[0].x);
+  const d = narrow
+    ? `M6.5 ${px(boxes[0].y)} V${px(boxes.at(-1).y)}` + boxes.map(b => `M6.5 ${px(b.y)} H${b.l}`).join('')
+    : boxes.slice(1).map((b, i) => `M${mid} ${boxes[i].b} V${b.t}`).join('');
+  out += `<path class="thread${fresh ? ' draw' : ''}" pathLength="1" d="${d}"/>`; fresh = false;
+  rows.forEach(({S, L, R}, i) => {
+    const b = boxes[i], shown = side => [...side.children].filter(f => !f.classList.contains('hide') && !f.classList.contains('later'));
+    const tree = (list, x, from, tip) => { // one rail beside the step, one branch per finding
+      if (!list.length) return;
+      const ys = list.map(f => px(at(f.firstChild).y));
+      out += `<path class="rail" d="${from(ys)}M${x} ${Math.min(...ys, narrow ? Infinity : px(b.y))} V${Math.max(...ys, narrow ? -Infinity : px(b.y))}"/>`;
+      list.forEach((f, k) => { out += `<path class="wire${f.open ? ' on' : ''}" style="--c:${getComputedStyle(f).getPropertyValue('--c')}" d="M${x} ${ys[k]} H${tip(at(f))}"/>`; });
+    };
+    if (narrow) { const x = px(b.l + 14); tree([...shown(L), ...shown(R)], x, ys => `M${x} ${b.b} V${ys[0]}`, h => h.l + 2); return; }
+    tree(shown(L), px(b.l - 30), () => `M${b.l} ${px(b.y)} H${px(b.l - 30)}`, h => h.r);
+    tree(shown(R), px(b.r + 30), () => `M${b.r} ${px(b.y)} H${px(b.r + 30)}`, h => h.l);
+  });
+  svg.innerHTML = out;
+}
+new ResizeObserver(wire).observe(field); addEventListener('resize', wire);
+document.addEventListener('toggle', wire, true); wire();
+</script>
+</body>
+</html>

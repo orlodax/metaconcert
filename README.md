@@ -1,18 +1,35 @@
 # Metaconcert
 
-An on-demand agent workflow for Claude Code that treats cognitive bias as an
-engineering problem rather than a personality trait.
+Give it an idea, a plan, a conversation or any text. It shows you what you did not
+see, and where your reasoning bends.
 
-**Status: untested.** This is a design and a measurement instrument, not a
-validated method. It ships with a ledger because the honest thing to do with an
-untested protocol is instrument it, not advertise it. If you run it, the numbers
-are the interesting part.
+![The map of an invented plan: its steps in the middle, what the author had not seen on one side, where it does not hold on the other](docs/map.png)
+
+It is a plugin for Claude Code. Several agents read the same material, each one
+denied something different - one does not know you have an idea, one does not know why
+you believe in it, one reads as if it had already gone badly - because an agent that
+has heard your reasons tends to agree with them. A program, not an agent, puts what
+they found on a map.
+
+    /plugin install metaconcert --marketplace orlodax/metaconcert
+    /metaconcert:metaconcert analyse docs/launch-plan.md
+
+**Is it better than just asking?** On twelve plans written from real failures, it pointed at 32% of
+what later went wrong and the author had not thought of. A new session asked to critique the same plan
+pointed at 9%; three such answers put together, at 14%. The bar was fixed before the test, and the plans
+were new to the tool. It costs about $4.50 and ten minutes, against 7 cents, and it still misses two
+causes out of three. Where a text already contains the clues, a plain request does as well.
+[How it was tested, with every answer](benchmark/PROTOCOL.md).
 
 ---
 
 ## The premise
 
-Bias does not merely survive contact with an LLM. It amplifies.
+Bias does not merely survive contact with an LLM. It amplifies. And telling the model
+to disregard it does not help: in one study, a model asked to ignore misleading
+information was still swayed by it, while a copy of the model that never received it
+was not ([Christian and Mazor, 2026](https://arxiv.org/abs/2601.14553)). That is the
+reason for everything below: not asking for impartiality, but withholding.
 
 A human colleague is a lossy, high-friction channel. Hand them a bad premise and
 you get confusion, a dumb clarifying question, visible reluctance — friction that
@@ -47,14 +64,21 @@ What bias damages first is the forming of an idea, not the fixing of a bug. So
 **The reasoning path** - ideas, plans, conversations, any text. It shows you what
 you did not see and where your argument bends:
 
-    split → explorer, critic, bias reader, verifier → compare → map and report
+    split → explorer, critic, precedent, premortem, ordinary day, groundwork,
+            bias reader, verifier → compare → map and report
 
 You bring the material as it is. A member separates the problem, the idea and the
 reasons, because each reader must be denied something different:
 
 - the **explorer** gets the problem alone, and does not know you have an idea;
 - the **critic** gets the idea, without why you believe in it;
-- the **bias reader** gets everything, because a bias lives in the reasons;
+- the **precedent** gets the same, and looks up how similar undertakings ended;
+- the **premortem** gets the whole text and reads it as if it had already gone badly;
+- the **ordinary day** gets the whole text and looks for the people nobody asked: what
+  they do today instead, why they would say no, whom they call when it fails;
+- the **groundwork** gets the whole text and looks for what nobody has secured: the
+  contract that ends, the supplier that closes, the part that takes a month;
+- the **bias reader** gets the whole text too, because a bias lives in the reasons;
 - the **verifier** checks the facts the idea leans on, in the code or in sources;
 - the **comparer** then establishes, with a quote, which of the points raised you
   had already dealt with, and in a conversation which ones only the agent did.
@@ -135,16 +159,24 @@ holds the instinct back so the comparison survives.
 
 ## Install
 
-It needs Claude Code, in the terminal or in the desktop app: each member is an agent of
-its own, and a plain Claude chat cannot start agents. For every project on a machine:
+It needs Claude Code 2.1.275 or later, in the terminal or in the desktop app: each
+member is an agent of its own, and a plain Claude chat cannot start agents. In a
+Claude Code session:
+
+    /plugin install metaconcert --marketplace orlodax/metaconcert
+
+Then open a new session and call it with `/metaconcert:metaconcert`, or just ask for
+Metaconcert by name.
+
+To have it as `/metaconcert`, or to change the members, copy the files instead:
 
     git clone https://github.com/orlodax/metaconcert
     mkdir -p ~/.claude/agents ~/.claude/skills
     cp metaconcert/.claude/agents/mc-*.md ~/.claude/agents/
     cp -r metaconcert/.claude/skills/metaconcert ~/.claude/skills/
 
-Then open a new session. For one repository only, copy the same files into its own
-`.claude/`. To update, `git pull` and copy again.
+For one repository only, copy them into its own `.claude/`. To update, `git pull` and
+copy again. Use one way or the other, not both.
 
 Existing agents are untouched — the `mc-` prefix and the "never select proactively"
 clause in every description keep these out of normal routing, and the skill is
@@ -166,7 +198,11 @@ own transcript word for word instead of having the agent retell it.
 
 ## Read next
 
-- `manual.html` — every step of a run, from the clean session to the ledger
+- `benchmark/PROTOCOL.md` — how the reasoning path was tested against a plain request,
+  fixed before any result; cases, answers and judgements are beside it
+- `docs/index.html` — maps of an invented plan and of well-known texts, from a speech nobody quarrels with today to
+  two that still do; open it in a browser
+- `manual.html` — every step of a diagnosis, from the clean session to the ledger
   entry, with diagrams; open it in a browser
 - `CHEATSHEET.md` — which member controls for which failure mode, and the honest
   limits of that mapping
@@ -190,8 +226,8 @@ Run it as your default and you will hate it inside a week, abandon it, and lose
 the data. That is the realistic failure mode — not that it does not work.
 
 The reasoning path has no stops and asks nothing, so it costs tokens rather than
-attention: one agent to split, up to four to read, one to compare. Use it when
-being wrong would cost more than that. Live, it does this again for every message
+attention: one agent to split, up to eight to read, one to compare, one to draw. Use it
+when being wrong would cost more than that. Live, it does this again for every message
 that adds something, rerunning only the readers whose part changed.
 
 ## Honest limits
@@ -200,12 +236,11 @@ that adds something, rerunning only the readers whose part changed.
   mark therefore needs an exact quote, what is missing, what would change, and the
   innocent reading; and "no marks" is a valid result. That narrows the problem, it
   does not remove it.
-- **Nothing shows yet that the reasoning path beats asking one agent for a
-  critique.** In the one comparison made while building it, on a short plan with
-  six flaws planted in it, a single plain request found all six too, and most of
-  the blind spots, in a quarter of the time. What isolation should add shows where
-  flaws are not planted and the agent has helped to build the idea; that is still
-  to be measured.
+- **The test of the reasoning path was made by models.** Agents wrote the plans from documented
+  failures, and models of the same family judged the answers. It says that Metaconcert points at more of
+  what went wrong, not that a person who reads it decides better.
+- **It says a lot.** About fifty findings for a page of plan. The map puts first the ones to start from
+  and folds those that say the same; reading the rest is still work.
 - The member/bias mapping is **design intent, not measurement**. Biases do not
   partition cleanly.
 - **Five ceilings on independence, not two.** Shared priors — isolation
@@ -232,7 +267,7 @@ that adds something, rerunning only the readers whose part changed.
   pre-selected for the human's instinct having been wrong. That inflates both
   the measured divergence rate and the member-win rate. The control arm in the
   pilot design corrects for it only partially.
-- **No efficacy data exists.** The ledger is how that changes. Until it has
+- **No efficacy data exists for the diagnosis path.** The ledger is how that changes. Until it has
   thirty entries with a control arm, this is a hypothesis with good ergonomics.
 
 ## Licence
