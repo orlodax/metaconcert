@@ -30,8 +30,11 @@ in what order, and with what inputs is DISCOVERED at run time.
 
 ## PHASE 0 - DISCOVERY (always first, never skipped)
 
-1. `Glob` for `.claude/agents/mc-*.md` (project scope), then `~/.claude/agents/mc-*.md`
-   (user scope). Project wins on name collision.
+1. `Glob` for `mc-*.md` in the project's `.claude/agents/`, then in the `agents`
+   folder that came with this skill: `../../agents/` from this skill's own folder,
+   which is `~/.claude/agents/` for a skill copied by hand. The project wins on name
+   collision. Installed as a plugin, the members that came with it are started as
+   `metaconcert:mc-<name>`; use the name your list of agents shows.
 2. `Read` each. Parse its `## MEMBRANE` block for: phase, domain, receives,
    never, produces. Note also whether the file carries a `## CONTRACT PRECEDENCE`
    section: that member owes you a `### CONTRACT CONFLICTS` section in its

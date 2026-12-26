@@ -1,0 +1,41 @@
+{
+  "name": "metaconcert",
+  "version": "0.2.0",
+  "description": "Shows what a piece of reasoning missed and where a cognitive bias bends it: readers that cannot see each other examine an idea, a plan, a conversation or a text. Also diagnoses a bug nobody understands.",
+  "author": {
+    "name": "orlodax",
+    "url": "https://github.com/orlodax"
+  },
+  "homepage": "https://github.com/orlodax/metaconcert",
+  "repository": "https://github.com/orlodax/metaconcert",
+  "license": "MIT",
+  "keywords": [
+    "cognitive-bias",
+    "critical-thinking",
+    "critique",
+    "decision-making",
+    "planning",
+    "reasoning",
+    "subagents"
+  ],
+  "skills": [
+    "./.claude/skills/metaconcert"
+  ],
+  "agents": [
+    "./.claude/agents/mc-adversary.md",
+    "./.claude/agents/mc-bias-reader.md",
+    "./.claude/agents/mc-builder.md",
+    "./.claude/agents/mc-cartographer.md",
+    "./.claude/agents/mc-comparer.md",
+    "./.claude/agents/mc-critic.md",
+    "./.claude/agents/mc-diagnostician.md",
+    "./.claude/agents/mc-explorer.md",
+    "./.claude/agents/mc-falsify.md",
+    "./.claude/agents/mc-historian.md",
+    "./.claude/agents/mc-mapper.md",
+    "./.claude/agents/mc-observer.md",
+    "./.claude/agents/mc-oracle.md",
+    "./.claude/agents/mc-splitter.md",
+    "./.claude/agents/mc-verifier.md"
+  ]
+}

@@ -37,7 +37,7 @@ def outputs(session, live):
     """The latest output of each member: since the last split, or ever in a live run."""
     found = []
     for meta in (find_transcript(session).with_suffix("") / "subagents").glob("agent-*.meta.json"):
-        kind = json.loads(meta.read_text(encoding="utf-8")).get("agentType", "")
+        kind = json.loads(meta.read_text(encoding="utf-8")).get("agentType", "").rpartition(":")[2]  # a plugin puts its name before
         log = meta.with_name(meta.name.replace(".meta.json", ".jsonl"))
         if kind.startswith("mc-") and log.exists():
             entries = list(rows(log))

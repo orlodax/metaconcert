@@ -24,8 +24,10 @@ Nothing here waits for a go-ahead, and the human is never asked to separate the
 problem from the idea from the reasons: `mc-splitter` does that. Say in one line
 what is being examined, and go. Ask only when you cannot tell WHICH text is meant.
 
-Members: every `mc-*` file whose MEMBRANE says `domain: reasoning`, project scope
-winning over user scope. `domain: any` members belong to the diagnosis path and do
+Members: every `mc-*` file whose MEMBRANE says `domain: reasoning`, in the project's
+`.claude/agents/` or in the `agents` folder that came with this skill; the project
+wins. Installed as a plugin, those are started as `metaconcert:mc-<name>`: use the
+name your list of agents shows. `domain: any` members belong to the diagnosis path and do
 not run here. A new `domain: reasoning`, `phase: read` member joins on its own.
 
 ## 1. THE SOURCE IS A FILE
