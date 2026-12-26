@@ -135,10 +135,20 @@ holds the instinct back so the comparison survives.
 
 ## Install
 
-Copy `.claude/agents/mc-*.md` and `.claude/skills/metaconcert/` into a repository
-or into `~/.claude/`. Existing agents are untouched — the `mc-` prefix and the
-"never select proactively" clause in every description keep these out of normal
-routing, and the skill is `invocation: user`, so it runs only when called.
+It needs Claude Code, in the terminal or in the desktop app: each member is an agent of
+its own, and a plain Claude chat cannot start agents. For every project on a machine:
+
+    git clone https://github.com/orlodax/metaconcert
+    mkdir -p ~/.claude/agents ~/.claude/skills
+    cp metaconcert/.claude/agents/mc-*.md ~/.claude/agents/
+    cp -r metaconcert/.claude/skills/metaconcert ~/.claude/skills/
+
+Then open a new session. For one repository only, copy the same files into its own
+`.claude/`. To update, `git pull` and copy again.
+
+Existing agents are untouched — the `mc-` prefix and the "never select proactively"
+clause in every description keep these out of normal routing, and the skill is
+`invocation: user`, so it runs only when called.
 
     /metaconcert use it on what I tell you while we chat
     /metaconcert analyse the conversation we just had

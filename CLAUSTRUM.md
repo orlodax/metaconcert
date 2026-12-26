@@ -96,6 +96,7 @@ typed by hand; the row on reading outside was measured on a run that lacked only
 | Git status and recent commits | reach the member | do not |
 | Tools offered | 30 | the ones in the member's file |
 | Reading outside its folder | allowed | refused |
+| The account's email address | reaches the member | still does: Claude Code has no documented way to turn it off |
 | Text around the message | about 69,500 tokens | about 2,300 |
 
 So process isolation alone does not seal a member. The options that do: `--system-prompt-file` in
